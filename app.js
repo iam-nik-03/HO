@@ -10,6 +10,8 @@ const app = express();
 app.use(bodyParser.urlencoded({ extended: true }));
 app.set('view engine', 'ejs');
 app.use(express.static('public'));
+const expenseRoutes = require('./routes/expenseRoutes');
+app.use(expenseRoutes);
 
 // Use ejs-mate for layout support
 app.engine('ejs', ejsMate);
