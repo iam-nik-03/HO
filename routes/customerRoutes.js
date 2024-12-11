@@ -37,5 +37,12 @@ router.post('/export', customerController.exportCustomers);
 // Export Reduced Customer Data to Excel
 router.post('/exportReduced', customerController.exportReducedCustomers);
 
+// Route for selecting date
+router.get('/select-date', (req, res) => {
+  res.render('select-date'); // This page will have a date picker
+});
+
+// Route for fetching customers by selected date
+router.post('/view-customers', customerController.getCustomersByDate);
 
 module.exports = router;

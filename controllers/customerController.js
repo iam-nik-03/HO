@@ -1,6 +1,8 @@
 const Customer = require('../models/Customer');
 const xlsx = require('xlsx');
 const excel = require('exceljs');
+const moment = require('moment');
+
 
 const path = require('path');
 // Add new customer
@@ -297,5 +299,33 @@ exports.exportReducedCustomers = async (req, res) => {
   } catch (err) {
     console.error('Error exporting reduced data:', err);
     res.status(500).send('Error exporting reduced data');
+  }
+};
+
+// Controller to handle fetching customers by date
+exports.getCustomersByDate = async (req, res) => {
+  const selectedDate = req.body.date || req.query.date; // Get selected date from form or query
+  const formattedDate = moment(selectedDate).startOf('day'); // Start of the selected date
+  const endOfDay = moment(formattedDate).endOf('day'); // End of the selected date
+
+  try {
+    // Query for customers created on the selected date
+    const customers = await Customer.find({
+      createdAt: {
+        $gte: formattedDate.toDate(), // Greater than or equal to the start of the day
+        $lt: endOfDay.toDate(), // Less than the end of the day
+      }
+    });
+
+    // If customers exist for the selected date, render the page with customer data
+    if (customers.length > 0) {
+      res.render('customer-data', { customers, date: selectedDate });
+    } else {
+      // If no customers found, render page with a message
+      res.render('customer-data', { message: 'No customers found for this date.', date: selectedDate });
+    }
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('Internal Server Error');
   }
 };
