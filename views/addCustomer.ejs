@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Customer</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background-color: #f0f2f5;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      max-width: 900px;
+      margin-top: 50px;
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      
+      color: #007bff;
+    }
+    h4 {
+      margin-top: 30px;
+      color: #495057;
+      
+
+      /* text-decoration: underline; */
+    }
+    label {
+      font-weight: bold;
+      font-size: large;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+    .form-control {
+      margin-bottom: 20px;
+      padding: 10px;
+    }
+    .row {
+      margin-bottom: 25px;
+    }
+    .btn-success {
+      
+      color: white;
+      width: 100%;
+      padding: 15px;
+      font-size: 18px;
+      border-radius: 8px;
+      border: none;
+    }
+    .btn-success:hover {
+      opacity: 1;
+    }
+    .wide-dropdown {
+      width: 100%;
+    }
+    .section-divider {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 2px solid #dee2e6;
+    }
+  </style>
+  <script>
+    // Function to generate options for Sph and Cyl dropdowns
+    function generateDropdownOptions() {
+      let options = '<option value="">Select</option>';
+      
+      // Generate negative values from -15.00 to -0.25
+      for (let i = -15.00; i < 0.00; i += 0.25) {
+        options += `<option value="${i.toFixed(2)}">${i.toFixed(2)}</option>`;
+      }
+      
+      // Generate positive values from 0.00 to 15.00
+      for (let i = 0.00; i <= 15.00; i += 0.25) {
+        options += `<option value="${i.toFixed(2)}">${i.toFixed(2)}</option>`;
+      }
+      
+      return options;
+    }
+  
+    // Populate all dropdowns on page load
+    function populateDropdowns() {
+      const sphDropdowns = document.querySelectorAll('.sph-dropdown');
+      const cylDropdowns = document.querySelectorAll('.cyl-dropdown');
+      const options = generateDropdownOptions();
+      sphDropdowns.forEach(dropdown => dropdown.innerHTML = options);
+      cylDropdowns.forEach(dropdown => dropdown.innerHTML = options);
+    }
+  
+    document.addEventListener('DOMContentLoaded', populateDropdowns);
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h2>Add Customer</h2>
+    <form action="/add-customer" method="POST">
+      <!-- Basic Information -->
+      <div class="mb-3">
+        <label for="name">Name</label>
+        <input type="text" class="form-control" id="name" name="name" placeholder="Enter customer's name" required>
+      </div>
+      <div class="mb-3">
+        <label for="mobNumber">Mobile Number</label>
+        <input type="text" class="form-control" id="mobNumber" name="mobNumber" placeholder="Enter mobile number" required>
+      </div>
+
+      <!-- Gender Dropdown -->
+      <div class="mb-3">
+        <label for="gender">Gender</label>
+        <select class="form-control" id="gender" name="gender" required>
+          <option value="">Select Gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <!-- Specs Type -->
+      <div class="mb-3">
+        <label for="specsType">Specs Type</label>
+        <select class="form-control" id="specsType" name="specsType" required>
+          <option value="null">Select Frame Shape</option>
+          <option value="Rectangular">Rectangular</option>
+          <option value="Fancy Dbl Bridge">Fancy Dbl Bridge</option>
+          <option value="TR90">TR90</option>
+          <option value="Transparent">Transparent</option>
+          <option value="Supra">Supra</option>
+          <option value="Square">Square</option>
+          <option value="Round">Round</option>
+          <option value="Aviator">Aviator</option>
+          <option value="Oval">Oval</option>
+          <option value="Cat Eye">Cat Eye</option>
+          <option value="Wayfarer">Wayfarer</option>
+          <option value="Sports">Sports</option>
+        </select>
+      </div>
+
+      <!-- Lens Type -->
+      <div class="mb-3">
+        <label for="lensType">Lens Type</label>
+        <select class="form-control" id="lensType" name="lensType" required>
+          <option value="null">Select Lens Type</option>
+          <option value="CR Hardcoat">CR Hardcoat</option>
+          <option value="CRPG">CRPG</option>
+          <option value="Anti-Clare">Anti-Clare</option>
+          <option value="Blue Block">Blue Block</option>
+          <option value="Polycarbonate">Polycarbonate</option>
+        </select>
+      </div>
+
+      <!-- Right Eye (Distance) -->
+      <h4>Right Eye (Distance)</h4>
+      <div class="row">
+        <div class="col-md-4">
+          <label>Sph</label>
+          <select class="form-control sph-dropdown wide-dropdown" name="re_dist.sph"></select>
+        </div>
+        <div class="col-md-4">
+          <label>Cyl</label>
+          <select class="form-control cyl-dropdown wide-dropdown" name="re_dist.cyl"></select>
+        </div>
+        <div class="col-md-4">
+          <label>Axis</label>
+          <input type="number" class="form-control" name="re_dist.axis" placeholder="Axis" min="0" max="180">
+        </div>
+      </div>
+
+      <!-- Right Eye (Near) -->
+      <h4>Right Eye (Near)</h4>
+      <div class="row">
+        <div class="col-md-4">
+          <label>Sph</label>
+          <select class="form-control sph-dropdown wide-dropdown" name="re_near.sph"></select>
+        </div>
+        <div class="col-md-4">
+          <label>Cyl</label>
+          <select class="form-control cyl-dropdown wide-dropdown" name="re_near.cyl"></select>
+        </div>
+        <div class="col-md-4">
+          <label>Axis</label>
+          <input type="number" class="form-control" name="re_near.axis" placeholder="Axis" min="0" max="180">
+        </div>
+      </div>
+
+      <!-- Left Eye (Distance) -->
+      <h4>Left Eye (Distance)</h4>
+      <div class="row">
+        <div class="col-md-4">
+          <label>Sph</label>
+          <select class="form-control sph-dropdown wide-dropdown" name="le_dist.sph"></select>
+        </div>
+        <div class="col-md-4">
+          <label>Cyl</label>
+          <select class="form-control cyl-dropdown wide-dropdown" name="le_dist.cyl"></select>
+        </div>
+        <div class="col-md-4">
+          <label>Axis</label>
+          <input type="number" class="form-control" name="le_dist.axis" placeholder="Axis" min="0" max="180">
+        </div>
+      </div>
+
+      <!-- Left Eye (Near) -->
+      <h4>Left Eye (Near)</h4>
+      <div class="row">
+        <div class="col-md-4">
+          <label>Sph</label>
+          <select class="form-control sph-dropdown wide-dropdown" name="le_near.sph"></select>
+        </div>
+        <div class="col-md-4">
+          <label>Cyl</label>
+          <select class="form-control cyl-dropdown wide-dropdown" name="le_near.cyl"></select>
+        </div>
+        <div class="col-md-4">
+          <label>Axis</label>
+          <input type="number" class="form-control" name="le_near.axis" placeholder="Axis" min="0" max="180">
+        </div>
+      </div>
+
+      <!-- MRP Field -->
+      <div class="mb-3 mt-4">
+        <label for="mrp">MRP</label>
+        <input type="number" class="form-control" id="mrp" name="mrp" placeholder="Enter MRP" required>
+      </div>
+
+      <!-- Reference Field -->
+      <div class="mb-3">
+        <label for="reference">Reference (Optional)</label>
+        <input type="text" class="form-control" id="reference" name="reference" placeholder="Enter reference (e.g., username, email)">
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn btn-success btn-submit">Submit</button>
+      <a href="javascript:window.history.back();" class="btn btn-danger mt-4 back-btn">Back to Previous</a>
+
+    </form>
+  </div>
+</body>
+</html>

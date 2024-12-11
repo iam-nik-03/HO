@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Customer</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  
+  <style>
+    body {
+      background-color: #f7f7f7;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      color: #007bff;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .form-label {
+      font-weight: 500;
+      color: #555;
+    }
+
+    .form-control {
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-control:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    }
+
+    h5 {
+      color: #333;
+      font-weight: 600;
+      margin-top: 20px;
+    }
+
+    .btn-primary {
+      background-color: #007bff;
+      border-color: #007bff;
+      font-size: 16px;
+      padding: 12px 20px;
+      border-radius: 8px;
+    }
+
+    .btn-primary:hover {
+      background-color: #0056b3;
+      border-color: #0056b3;
+    }
+
+    .btn-secondary {
+      background-color: #6c757d;
+      border-color: #6c757d;
+      font-size: 16px;
+      padding: 12px 20px;
+      border-radius: 8px;
+    }
+
+    .btn-secondary:hover {
+      background-color: #5a6268;
+      border-color: #545b62;
+    }
+
+    .btn {
+      transition: all 0.3s ease;
+    }
+
+    .mb-3 {
+      margin-bottom: 20px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      text-decoration: underline;
+    }
+  </style>
+  <script>
+    // Function to generate options for Sph and Cyl dropdowns
+    function generateDropdownOptions() {
+      let options = '<option value="">Select</option>';
+      
+      // Generate negative values from -15.00 to -0.25
+      for (let i = -15.00; i < 0.00; i += 0.25) {
+        options += `<option value="${i.toFixed(2)}">${i.toFixed(2)}</option>`;
+      }
+      
+      // Generate positive values from 0.00 to 15.00
+      for (let i = 0.00; i <= 15.00; i += 0.25) {
+        options += `<option value="${i.toFixed(2)}">${i.toFixed(2)}</option>`;
+      }
+      
+      return options;
+    }
+  
+    // Populate all dropdowns on page load
+    function populateDropdowns() {
+      const sphDropdowns = document.querySelectorAll('.sph-dropdown');
+      const cylDropdowns = document.querySelectorAll('.cyl-dropdown');
+      const options = generateDropdownOptions();
+      sphDropdowns.forEach(dropdown => dropdown.innerHTML = options);
+      cylDropdowns.forEach(dropdown => dropdown.innerHTML = options);
+    }
+  
+    document.addEventListener('DOMContentLoaded', populateDropdowns);
+  </script>
+</head>
+
+<body>
+  <div class="container mt-5">
+    <h2>Edit Customer Details</h2>
+    <form action="/edit-customer/<%= customer._id %>" method="POST">
+      <!-- Customer Information Fields -->
+      <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control" id="name" name="name" value="<%= customer.name %>" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="mobNumber" class="form-label">Mobile Number</label>
+        <input type="text" class="form-control" id="mobNumber" name="mobNumber" value="<%= customer.mobNumber %>" required>
+      </div>
+
+      <!-- Gender Dropdown -->
+      <div class="mb-3">
+        <label for="gender" class="form-label">Gender</label>
+        <select class="form-control" id="gender" name="gender" required>
+          <option value="">Select Gender</option>
+          <option value="Male" <%= customer.gender === 'Male' ? 'selected' : '' %>>Male</option>
+          <option value="Female" <%= customer.gender === 'Female' ? 'selected' : '' %>>Female</option>
+          <option value="Other" <%= customer.gender === 'Other' ? 'selected' : '' %>>Other</option>
+        </select>
+      </div>
+
+      <!-- Reference Dropdown -->
+      <div class="mb-3">
+        <label for="reference" class="form-label">Reference</label>
+        <input type="text" class="form-control" id="reference" name="reference" value="<%= customer.reference %>">
+      </div>
+
+      <!-- Specs Type Dropdown -->
+      <div class="mb-3">
+        <label for="specsType" class="form-label">Specs Type</label>
+        <select class="form-control" id="specsType" name="specsType" required>
+          <option value="">Select Frame Shape</option>
+          <option value="Rectangular" <%= customer.specsType === 'Rectangular' ? 'selected' : '' %>>Rectangular</option>
+          <option value="Square" <%= customer.specsType === 'Square' ? 'selected' : '' %>>Square</option>
+          <option value="Transparent" <%= customer.specsType === 'Transparent' ? 'selected' : '' %>>Transparent</option>
+
+          <option value="Round" <%= customer.specsType === 'Round' ? 'selected' : '' %>>Round</option>
+          <option value="Aviator" <%= customer.specsType === 'Aviator' ? 'selected' : '' %>>Aviator</option>
+          <option value="Oval" <%= customer.specsType === 'Oval' ? 'selected' : '' %>>Oval</option>
+          <option value="Cat Eye" <%= customer.specsType === 'Cat Eye' ? 'selected' : '' %>>Cat Eye</option>
+          <option value="Wayfarer" <%= customer.specsType === 'Wayfarer' ? 'selected' : '' %>>Wayfarer</option>
+          <option value="Sports" <%= customer.specsType === 'Sports' ? 'selected' : '' %>>Sports</option>
+        </select>
+      </div>
+
+      <!-- Lens Type Dropdown -->
+      <div class="mb-3">
+        <label for="lensType" class="form-label">Lens Type</label>
+        <select class="form-control" id="lensType" name="lensType" required>
+          <option value="">Select Lens Type</option>
+          <option value="CR Hardcoat" <%= customer.lensType === 'CR Hardcoat' ? 'selected' : '' %>>CR Hardcoat</option>
+          <option value="CRPG" <%= customer.lensType === 'CRPG' ? 'selected' : '' %>>CRPG</option>
+          <option value="Anti-Clare" <%= customer.lensType === 'Anti-Clare' ? 'selected' : '' %>>Anti-Clare</option>
+          <option value="Blue Block" <%= customer.lensType === 'Blue Block' ? 'selected' : '' %>>Blue Block</option>
+          <option value="Polycarbonate" <%= customer.lensType === 'Polycarbonate' ? 'selected' : '' %>>Polycarbonate</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="mrp" class="form-label">MRP</label>
+        <input type="number" class="form-control" id="mrp" name="mrp" value="<%= customer.mrp %>" required>
+      </div>
+
+      <!-- Right Eye (Distance) -->
+      <h4>Right Eye (Distance)</h4>
+      <div class="row">
+        <div class="col-md-4">
+          <label>Sph</label>
+          <select class="form-control sph-dropdown wide-dropdown" name="re_dist.sph"></select>
+        </div>
+        <div class="col-md-4">
+          <label>Cyl</label>
+          <select class="form-control cyl-dropdown wide-dropdown" name="re_dist.cyl"></select>
+        </div>
+        <div class="col-md-4">
+          <label>Axis</label>
+          <input type="number" class="form-control" name="re_dist.axis" value="<%= customer.re_dist.axis %>" >
+        </div>
+      </div>
+
+      <!-- Right Eye (Near) -->
+      <h4>Right Eye (Near)</h4>
+      <div class="row">
+        <div class="col-md-4">
+          <label>Sph</label>
+          <select class="form-control sph-dropdown wide-dropdown" name="re_near.sph"></select>
+        </div>
+        <div class="col-md-4">
+          <label>Cyl</label>
+          <select class="form-control cyl-dropdown wide-dropdown" name="re_near.cyl"></select>
+        </div>
+        <div class="col-md-4">
+          <label>Axis</label>
+          <input type="number" class="form-control" name="re_near.axis" value="<%= customer.re_near.axis %>" >
+        </div>
+      </div>
+
+      <!-- Left Eye (Distance) -->
+      <h4>Left Eye (Distance)</h4>
+      <div class="row">
+        <div class="col-md-4">
+          <label>Sph</label>
+          <select class="form-control sph-dropdown wide-dropdown" name="le_dist.sph"></select>
+        </div>
+        <div class="col-md-4">
+          <label>Cyl</label>
+          <select class="form-control cyl-dropdown wide-dropdown" name="le_dist.cyl"></select>
+        </div>
+        <div class="col-md-4">
+          <label>Axis</label>
+          <input type="number" class="form-control" name="le_dist.axis" value="<%= customer.le_dist.axis %>" >
+        </div>
+      </div>
+
+      <!-- Left Eye (Near) -->
+      <h4>Left Eye (Near)</h4>
+      <div class="row">
+        <div class="col-md-4">
+          <label>Sph</label>
+          <select class="form-control sph-dropdown wide-dropdown" name="le_near.sph"></select>
+        </div>
+        <div class="col-md-4">
+          <label>Cyl</label>
+          <select class="form-control cyl-dropdown wide-dropdown" name="le_near.cyl"></select>
+        </div>
+        <div class="col-md-4">
+          <label>Axis</label>
+          <input type="number" class="form-control" name="le_near.axis" value="<%= customer.le_near.axis %>" >
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary mt-4">Update Customer</button>
+      <a href="javascript:window.history.back();" class="btn btn-secondary mt-4 back-btn">Back to Previous</a>
+    </form>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Income Report</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* General page styles */
+    body {
+      background: linear-gradient(to right, #f8f9fa, #e0e0e0);
+      font-family: Arial, sans-serif;
+    }
+
+    /* Animated Graph Section */
+    #incomeChart {
+      animation: fadeIn 1s ease-in;
+      height: 400px;
+    }
+
+    /* Card Style for Graphs */
+    .chart-container {
+      border: 1px solid #d1d1d1;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 15px;
+      margin: 20px 0;
+      transition: all 0.3s ease-in-out;
+    }
+
+    /* Table responsiveness */
+    .table-responsive {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <!-- Header Section -->
+    <h1 class="text-center mb-4">Monthly Income Report</h1>
+
+    <!-- Form for filtering -->
+    <form method="GET" action="/monthly-income" class="mb-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-4">
+          <label for="month" class="form-label">Select Month:</label>
+          <select name="month" id="month" class="form-select">
+            <option value="">All Months</option>
+            <% const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]; %>
+            <% monthNames.forEach((name, index) => { %>
+              <option value="<%= index + 1 %>" <%= selectedMonth == index + 1 ? "selected" : "" %>><%= name %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="year" class="form-label">Enter Year:</label>
+          <input type="number" name="year" id="year" class="form-control" value="<%= selectedYear %>" placeholder="e.g., 2023">
+        </div>
+        <div class="col-md-2 mt-5">
+          <button type="submit" class="btn btn-success w-95">Filter</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Chart Section -->
+    <div class="chart-container">
+      <canvas id="incomeChart"></canvas>
+    </div>
+
+    <!-- Table Section -->
+    <div class="table-responsive">
+      <table class="table table-striped table-bordered table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>Month</th>
+            <th>Year</th>
+            <th>Total Income (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (monthlyIncomeData.length > 0) { %>
+            <% monthlyIncomeData.forEach(data => { %>
+              <tr>
+                <td><%= monthNames[data._id.month - 1] %></td>
+                <td><%= data._id.year %></td>
+                <td>₹<%= data.total.toFixed(2) %></td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colspan="3" class="text-center">No data found for the selected filters.</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+    <!-- Back Button -->
+    <a href="javascript:window.history.back();" class="btn btn-secondary mt-4"> <i class="bi bi-arrow-left-circle"></i> Previous Page</a>
+  </div>
+
+  <!-- Chart.js Script with defensive handling -->
+  <script>
+    (function () {
+      const ctx = document.getElementById("incomeChart").getContext("2d");
+
+      // Safeguard rendering: Map server data safely
+      const monthlyIncomeData = <%- JSON.stringify(monthlyIncomeData || []) %>;
+      const labels = monthlyIncomeData.length
+        ? monthlyIncomeData.map(item => `${item._id.month}/${item._id.year}`)
+        : ['No Data'];
+      const dataValues = monthlyIncomeData.length
+        ? monthlyIncomeData.map(item => item.total)
+        : [0];
+
+      const config = {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "Total Income",
+              data: dataValues,
+              backgroundColor: "rgba(75, 192, 192, 0.6)",
+              borderColor: "rgba(75, 192, 192, 1)",
+              borderWidth: 1,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+            },
+          },
+          plugins: {
+            legend: {
+              display: true,
+            },
+          },
+        },
+      };
+
+      new Chart(ctx, config);
+    })();
+  </script>
+</body>
+</html>
