@@ -28,6 +28,30 @@
       margin-bottom: 30px;
     }
 
+    .section-title {
+      background-color: #007bff;
+      color: white;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .table {
+      margin-bottom: 30px;
+    }
+
+    .table thead {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .highlight {
+      font-weight: bold;
+      color: #28a745;
+    }
+
     .btn-back {
       background-color: #6c757d;
       color: white;
@@ -40,71 +64,12 @@
       background-color: #5a6268;
     }
 
-    /* Table Styling */
-    .table th, .table td {
-      text-align: center;
-    }
-
-    .table thead {
-      background-color: #007bff;
-      color: white;
-    }
-
-    .table th, .table td {
-      padding: 12px;
-    }
-
-    .table td {
-      font-size: 14px;
-    }
-
-    .table td:nth-child(1), .table td:nth-child(2) {
+    .total-mrp {
+      font-size: 1.2rem;
       font-weight: bold;
+      color: #0056b3;
+      text-align: right;
     }
-
-    .table td:nth-child(3), .table td:nth-child(4) {
-      font-style: italic;
-    }
-
-    .table td:nth-child(5), .table td:nth-child(6) {
-      font-style: italic;
-      color: #dc3545;
-    }
-
-    /* Optional Styling for Sections */
-    .table-section {
-      margin-bottom: 30px;
-    }
-
-    .section-title {
-      color: white;
-      font-weight: bold;
-      padding: 10px;
-      border-radius: 8px;
-      text-align: center;
-      background-color: #007bff; /* Single Background Color for Customer Name */
-      animation: fadeIn 1s ease-out;
-    }
-
-    /* Fade-in Animation */
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-
-    .alert-no-data {
-      background-color: #f8d7da;
-      color: #721c24;
-      padding: 15px;
-      border-radius: 8px;
-      text-align: center;
-      margin-top: 20px;
-    }
-
   </style>
 </head>
 
@@ -112,75 +77,84 @@
   <div class="container">
     <h2>Customer Data for <%= date %></h2>
 
-    <% let counter = 1; %> <!-- Initialize counter for customer numbers -->
+    <% let totalMRP = 0; %>
     <% if (customers && customers.length > 0) { %>
-    <!-- Customer Data Section -->
-    <% customers.forEach(customer => { %>
-    <div class="table-section">
-      <!-- Customer Number and Name Section -->
-      <div class="section-title mb-3">
-        <strong><%= counter %>. <%= customer.name %></strong> - <%= customer.createdAt.toISOString().split('T')[0] %>
-      </div>
+      <% customers.forEach((customer, index) => { %>
+        <div class="table-section">
+          <!-- Customer Header -->
+          <div class="section-title">
+            <strong><%= index + 1 %>. <%= customer.name %></strong> - 
+            <small><%= customer.createdAt.toISOString().split('T')[0] %></small>
+          </div>
+          
+          <!-- MRP Details -->
+          <p class="text-center">
+            <b>MRP (₹):</b> <span class="highlight"><%= customer.mrp %></span>
+            <% totalMRP += customer.mrp; %>
+          </p>
 
-      <!-- Prescription Data Section -->
-      <div class="section-title" style="background-color: #007bff;">Eye Prescription</div>
-      <table class="table table-bordered">
-        <thead>
-          <tr>
-            <th rowspan="2">Eye</th>
-            <th rowspan="2">Type</th>
-            <th colspan="3">Prescription</th>
-          </tr>
-          <tr>
-            <th>Sph</th>
-            <th>Cyl</th>
-            <th>Axis</th>
-          </tr>
-        </thead>
-        <tbody>
-          <!-- Right Eye Distance Prescription -->
-          <tr>
-            <td rowspan="2">Right Eye</td>
-            <td>Distance</td>
-            <td><%= customer.re_dist.sph %></td>
-            <td><%= customer.re_dist.cyl %></td>
-            <td><%= customer.re_dist.axis %></td>
-          </tr>
-          <!-- Right Eye Near Prescription -->
-          <tr>
-            <td>Near</td>
-            <td><%= customer.re_near.sph %></td>
-            <td><%= customer.re_near.cyl %></td>
-            <td><%= customer.re_near.axis %></td>
-          </tr>
-          <!-- Left Eye Distance Prescription -->
-          <tr>
-            <td rowspan="2">Left Eye</td>
-            <td>Distance</td>
-            <td><%= customer.le_dist.sph %></td>
-            <td><%= customer.le_dist.cyl %></td>
-            <td><%= customer.le_dist.axis %></td>
-          </tr>
-          <!-- Left Eye Near Prescription -->
-          <tr>
-            <td>Near</td>
-            <td><%= customer.le_near.sph %></td>
-            <td><%= customer.le_near.cyl %></td>
-            <td><%= customer.le_near.axis %></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <% counter++; %> <!-- Increment counter for each customer -->
-    <% }); %>
+          <!-- Specs and Lens -->
+          <p class="text-center">
+            <b>Specs:</b> <%= customer.specsType %> | 
+            <b>Lens:</b> <%= customer.lensType %>
+          </p>
+
+          <!-- Prescription Table -->
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th rowspan="2">Eye</th>
+                <th rowspan="2">Type</th>
+                <th colspan="3">Prescription</th>
+              </tr>
+              <tr>
+                <th>Sph</th>
+                <th>Cyl</th>
+                <th>Axis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="2">Right Eye</td>
+                <td>Distance</td>
+                <td><%= customer.re_dist.sph %></td>
+                <td><%= customer.re_dist.cyl %></td>
+                <td><%= customer.re_dist.axis %></td>
+              </tr>
+              <tr>
+                <td>Near</td>
+                <td><%= customer.re_near.sph %></td>
+                <td><%= customer.re_near.cyl %></td>
+                <td><%= customer.re_near.axis %></td>
+              </tr>
+              <tr>
+                <td rowspan="2">Left Eye</td>
+                <td>Distance</td>
+                <td><%= customer.le_dist.sph %></td>
+                <td><%= customer.le_dist.cyl %></td>
+                <td><%= customer.le_dist.axis %></td>
+              </tr>
+              <tr>
+                <td>Near</td>
+                <td><%= customer.le_near.sph %></td>
+                <td><%= customer.le_near.cyl %></td>
+                <td><%= customer.le_near.axis %></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      <% }); %>
+
+      <!-- Total MRP -->
+      <div class="total-mrp">
+        Total Amount (₹): <%= totalMRP %>
+      </div>
     <% } else { %>
-    <!-- No Data Section -->
-    <div class="alert-no-data">
-      No customer data found for this date.
-    </div>
+      <div class="alert alert-danger text-center">
+        No customer data found for this date.
+      </div>
     <% } %>
 
-    <!-- Back Button -->
     <a href="/select-date" class="btn btn-back">Back to Date Selection</a>
   </div>
 </body>
