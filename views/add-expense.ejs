@@ -1,0 +1,55 @@
+<!-- views/add-expense.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Expense - HARSHU OPTICALS</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+</head>
+
+<body>
+  <div class="container mt-5">
+    <h1 class="text-center">Add Expense</h1>
+    <form action="/expense/add-expense" method="POST">
+      <div class="mb-3">
+        <label for="month" class="form-label">Month</label>
+        <select class="form-select" name="month" required>
+          <option value="1">January</option>
+          <option value="2">February</option>
+          <option value="3">March</option>
+          <option value="4">April</option>
+          <option value="5">May</option>
+          <option value="6">June</option>
+          <option value="7">July</option>
+          <option value="8">August</option>
+          <option value="9">September</option>
+          <option value="10">October</option>
+          <option value="11">November</option>
+          <option value="12">December</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="year" class="form-label">Year</label>
+        <input type="number" name="year" class="form-control" required min="2020" max="9999">
+      </div>
+
+      <div class="mb-3">
+        <label for="type" class="form-label">Expense Type</label>
+        <input type="text" name="type" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="amount" class="form-label">Amount</label>
+        <input type="number" name="amount" class="form-control" required min="0">
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Add Expense</button>
+    </form>
+  </div>
+</body>
+
+</html>

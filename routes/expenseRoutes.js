@@ -1,11 +1,15 @@
+// routes/expenseRoutes.js
 const express = require('express');
 const router = express.Router();
 const expenseController = require('../controllers/expenseController');
 
-// Display the expense form
-router.get('/expense', expenseController.showExpenseForm);
+// Route to render the add expense form
+router.get('/add-expense', expenseController.renderAddExpenseForm);
 
-// Submit expense data
-router.post('/expense', expenseController.addExpense);
+// Route to handle the form submission (POST request)
+router.post('/add-expense', expenseController.addExpense);
+
+// Route to manage expenses (optional)
+router.get('/manage', expenseController.manageExpenses);
 
 module.exports = router;

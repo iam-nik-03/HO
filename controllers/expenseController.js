@@ -1,46 +1,43 @@
+// controllers/expenseController.js
 const Expense = require('../models/Expense');
-const Customer = require('../models/Customer');
 
-exports.showExpenseForm = async (req, res) => {
-    try {
-        // Get the total income from the financial data
-        const financialData = await Customer.aggregate([
-            { $group: { _id: null, totalIncome: { $sum: "$mrp" } } }
-        ]);
-        const totalIncome = financialData[0]?.totalIncome || 0;
-
-        // Get total expenses so far
-        const totalExpensesData = await Expense.aggregate([
-            { $group: { _id: null, totalExpenses: { $sum: "$amount" } } }
-        ]);
-        const totalExpenses = totalExpensesData[0]?.totalExpenses || 0;
-
-        // Calculate remaining income after expenses
-        const remainingIncome = totalIncome - totalExpenses;
-
-        res.render('expense', {
-            totalIncome: totalIncome.toFixed(2),
-            totalExpenses: totalExpenses.toFixed(2),
-            remainingIncome: remainingIncome.toFixed(2)
-        });
-    } catch (err) {
-        console.error(err);
-        res.status(500).send("Error fetching financial data");
-    }
+// Render the add expense form
+exports.renderAddExpenseForm = (req, res) => {
+  res.render('add-expense');  // Render the add-expense.ejs view
 };
 
-exports.addExpense = async (req, res) => {
-    try {
-        const { expenseType, amount } = req.body;
+// Handle the POST request to add an expense
+exports.addExpense = (req, res) => {
+  const { month, year, type, amount } = req.body;
 
-        // Create and save new expense
-        const newExpense = new Expense({ expenseType, amount });
-        await newExpense.save();
+  // Create a new expense
+  const newExpense = new Expense({
+    month,
+    year,
+    type,
+    amount,
+  });
 
-        // Redirect back to the expense page
-        res.redirect('/expense');
-    } catch (err) {
-        console.error(err);
-        res.status(500).send("Error adding expense");
-    }
+  // Save to the database
+  newExpense.save()
+    .then(() => {
+      // Redirect to manage expenses page or show a success message
+      res.redirect('/expense/manage');
+    })
+    .catch((err) => {
+      console.error(err);
+      res.status(500).send('Error adding expense');
+    });
+};
+
+// Render the manage expenses page (optional)
+exports.manageExpenses = (req, res) => {
+  Expense.find()
+    .then((expenses) => {
+      res.render('manage-expenses', { expenses });  // Render a list of expenses
+    })
+    .catch((err) => {
+      console.error(err);
+      res.status(500).send('Error fetching expenses');
+    });
 };
