@@ -5,49 +5,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Optical Shop Management</title>
+  <!-- Bootstrap CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
   <style>
+    /* General Body Styles */
     body {
-      background-color: #f9f9f9;
+      background-color: #f8f9fa;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      overflow-x: hidden;
       display: flex;
       flex-direction: column;
       min-height: 100vh;
     }
 
-    .container-main {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background-color: #ffffff;
-      padding: 50px;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-      max-width: 600px;
-      animation: fadeInUp 1.5s ease-out forwards;
-    }
-
-    h1 {
-      font-weight: 700;
-      color: #007bff;
-      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
-      animation: fadeIn 2s ease-out forwards;
-    }
-
-    /* Card Styling */
+    /* Card Styles */
     .card {
       border: none;
       border-radius: 12px;
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeInUp 1s ease-out;
     }
 
     .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
     }
 
     .card-title {
@@ -56,6 +38,7 @@
       font-size: 1.2rem;
     }
 
+    /* Input Fields */
     .form-control {
       border: 2px solid #007bff;
       border-radius: 8px;
@@ -73,166 +56,136 @@
       border: none;
     }
 
+    /* Buttons */
     .btn-custom {
       font-size: 1.1rem;
-      padding: 12px 25px;
+      padding: 12px 20px;
       border-radius: 8px;
+      margin: 10px 5px;
       transition: all 0.3s ease, transform 0.2s ease;
-      margin: 15px 0;
     }
 
     .btn-custom:hover {
       background-color: #0056b3;
       color: #fff;
-      transform: translateY(-2px);
+      transform: translateY(-3px);
     }
 
     .btn-success {
       background-color: #28a745;
       border: none;
-      border-radius: 8px;
-      padding: 10px;
-      font-weight: 500;
       transition: background-color 0.3s ease, transform 0.2s ease;
     }
 
     .btn-success:hover {
       background-color: #218838;
-      transform: translateY(-2px);
+      transform: translateY(-3px);
     }
 
-    .footer {
-      background-color: #007bff;
-      color: white;
-      text-align: center;
-      padding: 10px 0;
-      font-size: 0.9rem;
-      box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
-      margin-top: auto;
-    }
-
-    .footer-text {
-      animation: fadeIn 1s ease-out forwards;
-    }
-
-    .row {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-
-    .text-center a {
-      transition: transform 0.3s ease;
-    }
-
-    .text-center a:hover {
-      transform: scale(1.05);
-    }
-
-    @media (max-width: 768px) {
-      .row {
-        padding: 10px;
-      }
-
-      .container-main {
-        padding: 30px;
-      }
-    }
-
+    /* Animation */
     @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
 
-    @keyframes fadeIn {
-      to {
-        opacity: 1;
+    /* Footer */
+    .footer {
+      background-color: #007bff;
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+    @media (max-width: 768px) {
+      .btn-custom {
+        padding: 10px 15px;
+        font-size: 1rem;
       }
     }
   </style>
-
 </head>
 
 <body>
-  <div>
-    <%- include('header') %>
-  </div>
+  <!-- Header -->
+  <%- include('header') %>
 
-  <!-- Main Container -->
-  <div class="d-flex flex-column align-items-center justify-content-center bg-light">
-    <div class="container text-center">
-      <h1 class="mb-5 mt-5">Welcome to HARSHU OPTICALS</h1>
+  <!-- Main Content -->
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <h1 class="text-primary fw-bold">Welcome to HARSHU OPTICALS</h1>
+    </div>
 
-      <!-- Add New Customer Button -->
-      <a href="/add-customer" class="btn btn-primary btn-custom mb-5">Add New Customer</a>
+    <!-- Buttons -->
+    <div class="d-flex justify-content-center mb-4">
+      <a href="/add-customer" class="btn btn-primary btn-custom">Add New Customer</a>
+    </div>
 
-      <!-- Row with Two Columns for Searching by Reference and Phone Number -->
-      <div class="row justify-content-center mb-5">
-        <!-- Search by Reference -->
-        <div class="col-12 col-md-4 mb-4">
-          <div class="card shadow-sm h-100">
-            <div class="card-body">
-              <h5 class="card-title mb-4">Search by Reference</h5>
-              <form action="/search-by-reference" method="GET">
-                <div class="mb-3">
-                  <input type="text" name="reference" class="form-control" placeholder="Enter Reference Name" required>
-                </div>
-                <button type="submit" class="btn btn-success w-100">Search</button>
-              </form>
-            </div>
-          </div>
-        </div>
-
-        <!-- Search Customer Data by Phone Number -->
-        <div class="col-12 col-md-4 mb-4">
-          <div class="card shadow-sm h-100">
-            <div class="card-body">
-              <h5 class="card-title mb-4">Fetch Customer Data</h5>
-              <form action="/search-customer" method="GET">
-                <div class="input-group mb-3">
-                  <span class="input-group-text">
-                    <i class="bi bi-telephone-fill"></i>
-                  </span>
-                  <input type="text" name="mobNumber" class="form-control" placeholder="Enter Phone Number" required pattern="\d{10}" maxlength="10" minlength="4" oninput="this.value = this.value.replace(/[^0-9]/g, '');">
-                </div>
-                <button type="submit" class="btn btn-success w-100">Search</button>
-              </form>
-            </div>
+    <!-- Search Cards -->
+    <div class="row justify-content-center g-4 mb-5">
+      <!-- Search by Reference -->
+      <div class="col-12 col-md-4">
+        <div class="card h-100">
+          <div class="card-body text-center">
+            <h5 class="card-title mb-4">Search by Reference</h5>
+            <form action="/search-by-reference" method="GET">
+              <div class="mb-3">
+                <input type="text" name="reference" class="form-control" placeholder="Enter Reference Name" required>
+              </div>
+              <button type="submit" class="btn btn-success w-100">Search</button>
+            </form>
           </div>
         </div>
       </div>
 
-      <!-- View Monthly Income Button -->
+      <!-- Search by Phone Number -->
+      <div class="col-12 col-md-4">
+        <div class="card h-100">
+          <div class="card-body text-center">
+            <h5 class="card-title mb-4">Fetch Customer Data</h5>
+            <form action="/search-customer" method="GET">
+              <div class="input-group mb-3">
+                <span class="input-group-text">
+                  <i class="bi bi-telephone-fill"></i>
+                </span>
+                <input type="text" name="mobNumber" class="form-control" placeholder="Enter Phone Number" 
+                       required pattern="\d{10}" maxlength="10" minlength="4" 
+                       oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+              </div>
+              <button type="submit" class="btn btn-success w-100">Search</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analytics Button -->
+    <div class="text-center">
       <a href="/analytics" class="btn btn-warning btn-custom">Analytics</a>
-      
     </div>
 
-    <!-- Button to navigate to the date selection form -->
-    <div>
-      <a href="/select-date" class="btn btn-primary">Select Date for Customer Data</a>
+    <!-- Navigation Buttons -->
+    <div class="text-center mt-4">
+      <a href="/select-date" class="btn btn-primary btn-custom">Select Date for Customer Data</a>
+      <a href="/expense" class="btn btn-success btn-custom">Go to Expense Page</a>
     </div>
-
-    <!-- Button to Navigate to Expense Page -->
-    <div class="text-center mt-3 mb-3">
-      <a href="/expense" style="text-decoration: none;">
-        <button class="btn btn-success">
-          Go to Expense Page
-        </button>
-      </a>
-    </div>
-
   </div>
 
-  <!-- Footer (Always at the Bottom) -->
+  <!-- Footer -->
   <footer class="footer">
-    <span class="footer-text">&copy; 2024 HARSHU OPTICALS Shop Management System</span>
+    &copy; 2024 HARSHU OPTICALS Shop Management System
   </footer>
 
-  <!-- Bootstrap JS and Icons -->
+  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.js"></script>
 </body>
 
 </html>
