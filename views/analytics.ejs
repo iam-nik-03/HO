@@ -174,7 +174,7 @@
 
   <!-- Lens Type Sales Section -->
   <div class="section">
-      <h2>Lens Type Sales</h2>
+      <h2 class=" mt-3 mb-5">Lens Type Sales</h2>
       <div class="chart-container">
           <canvas id="lensTypeChart"></canvas>
       </div>
@@ -182,7 +182,7 @@
 
   <!-- Specs Type Distribution Section -->
   <div class="section">
-      <h2>Specs Type Distribution</h2>
+      <h2 class="mt-3 mb-5">Specs Type Distribution</h2>
       <div class="chart-container">
           <canvas id="specsTypeChart"></canvas>
       </div>
@@ -275,36 +275,41 @@
             }
         });
 
-       // Lens Type Sales Bar Chart
-const lensTypeCtx = document.getElementById('lensTypeChart').getContext('2d');
-const lensLabels = <%- JSON.stringify(lensTypeCount.map(lens => lens._id)) %>;
-const lensData = <%- JSON.stringify(lensTypeCount.map(lens => lens.count)) %>;
+      // Lens Type Sales Bar Chart
+      const lensTypeCtx = document.getElementById('lensTypeChart').getContext('2d');
 
-const lensThreshold = Math.max(...lensData) / 2;
+// Raw data fetched dynamically
+const lensRawData = <%- JSON.stringify(lensTypeCount) %>;
 
-// Create a gradient for each bar with attractive shades of blue
-const lensColors = lensData.map(value => {
+// Filter out null, empty, or zero values
+const filteredLensData = lensRawData.filter(lens => lens._id && lens.count > 0);
+
+// Extract labels and data after filtering
+const lensLabels = filteredLensData.map(lens => lens._id);
+const lensData = filteredLensData.map(lens => lens.count);
+
+// Generate gradient colors for the chart bars
+const lensColors = lensData.map(() => {
     const gradient = lensTypeCtx.createLinearGradient(0, 0, 0, 400);
-    // Define a gradient that transitions from light blue to dark blue
-    gradient.addColorStop(0, '#a2c2e2');  // Light Blue (low values)
-    gradient.addColorStop(0.5, '#5d89c2');  // Medium Blue (mid values)
-    gradient.addColorStop(1, '#1e3c72');  // Dark Blue (high values)
+    gradient.addColorStop(0, '#a2c2e2');
+    gradient.addColorStop(0.5, '#5d89c2');
+    gradient.addColorStop(1, '#1e3c72');
     return gradient;
 });
 
-// Create the chart instance
-const lensTypeChart = new Chart(lensTypeCtx, {
+// Render the chart
+new Chart(lensTypeCtx, {
     type: 'bar',
     data: {
         labels: lensLabels,
         datasets: [{
             label: 'Lens Type Sales',
             data: lensData,
-            backgroundColor: lensColors,  // Use the gradient colors
+            backgroundColor: lensColors,
             borderRadius: 15,
             borderWidth: 2,
             borderColor: '#ffffff',
-            hoverBorderColor: '#00000',
+            hoverBorderColor: '#000000',
             hoverBorderWidth: 3
         }]
     },
@@ -312,29 +317,18 @@ const lensTypeChart = new Chart(lensTypeCtx, {
         responsive: true,
         plugins: {
             legend: { display: false },
-            tooltip: { callbacks: { label: ctx => `${ctx.raw} sold` } }
+            tooltip: {
+                callbacks: {
+                    label: ctx => `${ctx.raw} sold`
+                }
+            }
         },
         scales: {
             x: { title: { display: true, text: 'Lens Types' } },
             y: { title: { display: true, text: 'Sales Count' } }
-        },
-        // Hover effects
-        onHover: (event, chartElement) => {
-            const dataset = lensTypeChart.data.datasets[0];
-            if (chartElement.length) {
-                // Change the background color of the hovered bar
-                const index = chartElement[0].index;
-                dataset.backgroundColor = lensColors.map((color, i) => i === index ? color : color);
-            } else {
-                // Reset the background color when not hovering
-                dataset.backgroundColor = lensColors;
-            }
-            lensTypeChart.update();
         }
     }
 });
-
-
 
 
         // Specs Type Distribution Doughnut Chart
