@@ -161,7 +161,7 @@
       <!-- Specs Type Dropdown -->
       <div class="mb-3">
         <label for="specsType" class="form-label">Specs Type</label>
-        <select class="form-control" id="specsType" name="specsType" required>
+        <select class="form-control" id="specsType" name="specsType" >
           <option value="">Select Frame Shape</option>
           <option value="Rectangular" <%= customer.specsType === 'Rectangular' ? 'selected' : '' %>>Rectangular</option>
           <option value="Square" <%= customer.specsType === 'Square' ? 'selected' : '' %>>Square</option>
@@ -179,7 +179,7 @@
       <!-- Lens Type Dropdown -->
       <div class="mb-3">
         <label for="lensType" class="form-label">Lens Type</label>
-        <select class="form-control" id="lensType" name="lensType" required>
+        <select class="form-control" id="lensType" name="lensType" >
           <option value="">Select Lens Type</option>
           <option value="CR Hardcoat" <%= customer.lensType === 'CR Hardcoat' ? 'selected' : '' %>>CR Hardcoat</option>
           <option value="CRPG" <%= customer.lensType === 'CRPG' ? 'selected' : '' %>>CRPG</option>
