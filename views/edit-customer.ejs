@@ -161,19 +161,27 @@
       <!-- Specs Type Dropdown -->
       <div class="mb-3">
         <label for="specsType" class="form-label">Specs Type</label>
-        <select class="form-control" id="specsType" name="specsType" >
+        <select class="form-control" id="specsType" name="specsType">
           <option value="">Select Frame Shape</option>
           <option value="Rectangular" <%= customer.specsType === 'Rectangular' ? 'selected' : '' %>>Rectangular</option>
-          <option value="Square" <%= customer.specsType === 'Square' ? 'selected' : '' %>>Square</option>
+          <option value="Hexagon" <%= customer.specsType === 'Hexagon' ? 'selected' : '' %>>Hexagon</option>
+          <option value="P Rect String" <%= customer.specsType === 'P Rect String' ? 'selected' : '' %>>P Rect String</option>
+          <option value="ReadyMade Supra" <%= customer.specsType === 'ReadyMade Supra' ? 'selected' : '' %>>ReadyMade Supra</option>
+          <option value="Fancy Dbl Bridge" <%= customer.specsType === 'Fancy Dbl Bridge' ? 'selected' : '' %>>Fancy Dbl Bridge</option>
+          <option value="TR90" <%= customer.specsType === 'TR90' ? 'selected' : '' %>>TR90</option>
+          <option value="Indian Frame" <%= customer.specsType === 'Indian Frame' ? 'selected' : '' %>>Indian Frame</option>
           <option value="Transparent" <%= customer.specsType === 'Transparent' ? 'selected' : '' %>>Transparent</option>
-
+          <option value="Supra" <%= customer.specsType === 'Supra' ? 'selected' : '' %>>Supra</option>
+          <option value="Square" <%= customer.specsType === 'Square' ? 'selected' : '' %>>Square</option>
           <option value="Round" <%= customer.specsType === 'Round' ? 'selected' : '' %>>Round</option>
+          <option value="Round Cateye" <%= customer.specsType === 'Round Cateye' ? 'selected' : '' %>>Round Cateye</option>
           <option value="Aviator" <%= customer.specsType === 'Aviator' ? 'selected' : '' %>>Aviator</option>
           <option value="Oval" <%= customer.specsType === 'Oval' ? 'selected' : '' %>>Oval</option>
           <option value="Cat Eye" <%= customer.specsType === 'Cat Eye' ? 'selected' : '' %>>Cat Eye</option>
           <option value="Wayfarer" <%= customer.specsType === 'Wayfarer' ? 'selected' : '' %>>Wayfarer</option>
           <option value="Sports" <%= customer.specsType === 'Sports' ? 'selected' : '' %>>Sports</option>
         </select>
+        
       </div>
 
       <!-- Lens Type Dropdown -->
@@ -191,76 +199,10 @@
 
       <div class="mb-3">
         <label for="mrp" class="form-label">MRP</label>
-        <input type="number" class="form-control" id="mrp" name="mrp" value="<%= customer.mrp %>" required>
+        <input type="number" class="form-control" id="mrp" name="mrp" value="<%= customer.mrp %>" >
       </div>
 
-      <!-- Right Eye (Distance) -->
-      <h4>Right Eye (Distance)</h4>
-      <div class="row">
-        <div class="col-md-4">
-          <label>Sph</label>
-          <select class="form-control sph-dropdown wide-dropdown" name="re_dist.sph"></select>
-        </div>
-        <div class="col-md-4">
-          <label>Cyl</label>
-          <select class="form-control cyl-dropdown wide-dropdown" name="re_dist.cyl"></select>
-        </div>
-        <div class="col-md-4">
-          <label>Axis</label>
-          <input type="number" class="form-control" name="re_dist.axis" value="<%= customer.re_dist.axis %>" >
-        </div>
-      </div>
-
-      <!-- Right Eye (Near) -->
-      <h4>Right Eye (Near)</h4>
-      <div class="row">
-        <div class="col-md-4">
-          <label>Sph</label>
-          <select class="form-control sph-dropdown wide-dropdown" name="re_near.sph"></select>
-        </div>
-        <div class="col-md-4">
-          <label>Cyl</label>
-          <select class="form-control cyl-dropdown wide-dropdown" name="re_near.cyl"></select>
-        </div>
-        <div class="col-md-4">
-          <label>Axis</label>
-          <input type="number" class="form-control" name="re_near.axis" value="<%= customer.re_near.axis %>" >
-        </div>
-      </div>
-
-      <!-- Left Eye (Distance) -->
-      <h4>Left Eye (Distance)</h4>
-      <div class="row">
-        <div class="col-md-4">
-          <label>Sph</label>
-          <select class="form-control sph-dropdown wide-dropdown" name="le_dist.sph"></select>
-        </div>
-        <div class="col-md-4">
-          <label>Cyl</label>
-          <select class="form-control cyl-dropdown wide-dropdown" name="le_dist.cyl"></select>
-        </div>
-        <div class="col-md-4">
-          <label>Axis</label>
-          <input type="number" class="form-control" name="le_dist.axis" value="<%= customer.le_dist.axis %>" >
-        </div>
-      </div>
-
-      <!-- Left Eye (Near) -->
-      <h4>Left Eye (Near)</h4>
-      <div class="row">
-        <div class="col-md-4">
-          <label>Sph</label>
-          <select class="form-control sph-dropdown wide-dropdown" name="le_near.sph"></select>
-        </div>
-        <div class="col-md-4">
-          <label>Cyl</label>
-          <select class="form-control cyl-dropdown wide-dropdown" name="le_near.cyl"></select>
-        </div>
-        <div class="col-md-4">
-          <label>Axis</label>
-          <input type="number" class="form-control" name="le_near.axis" value="<%= customer.le_near.axis %>" >
-        </div>
-      </div>
+      
 
       <button type="submit" class="btn btn-primary mt-4">Update Customer</button>
       <a href="javascript:window.history.back();" class="btn btn-secondary mt-4 back-btn">Back to Previous</a>

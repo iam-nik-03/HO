@@ -25,13 +25,13 @@ const customerSchema = new mongoose.Schema({
     cyl: { type: Number, default: 0 },
     axis: { type: Number, default: 0 }
   },
-  mrp: { type: Number, required: true },
+  mrp: { type: Number,  },
   
   // Added gender field
   gender: {
     type: String,
     enum: ['Male', 'Female', 'Other'], // Valid values for gender
-    required: true
+    
   },
 
   // String reference instead of ObjectId

@@ -215,12 +215,12 @@ select {
       let options = '<option value="">Select</option>';
       
       // Generate negative values from -15.00 to -0.25
-      for (let i = -15.00; i < 0.00; i += 0.25) {
+      for (let i = -8.00; i < 0.00; i += 0.25) {
         options += `<option value="${i.toFixed(2)}">${i.toFixed(2)}</option>`;
       }
       
       // Generate positive values from 0.00 to 15.00
-      for (let i = 0.00; i <= 15.00; i += 0.25) {
+      for (let i = 0.00; i <= 8.00; i += 0.25) {
         options += `<option value="${i.toFixed(2)}">${i.toFixed(2)}</option>`;
       }
       
@@ -255,13 +255,13 @@ select {
       </div>
       <div class="mb-3">
         <label for="mobNumber">Mobile Number</label>
-        <input type="text" class="form-control" id="mobNumber" name="mobNumber" placeholder="Enter mobile number" required>
+        <input type="text" class="form-control" id="mobNumber" name="mobNumber" placeholder="Enter mobile number" >
       </div>
 
       <!-- Gender Dropdown -->
       <div class="mb-3">
         <label for="gender">Gender</label>
-        <select class="form-control" id="gender" name="gender" required>
+        <select class="form-control" id="gender" name="gender" >
           <option value="">Select Gender</option>
           <option value="Male">Male</option>
           <option value="Female">Female</option>
@@ -272,8 +272,8 @@ select {
       <!-- Specs Type -->
       <div class="mb-3">
         <label for="specsType">Specs Type</label>
-        <select class="form-control" id="specsType" name="specsType" required>
-          <option value=" ">Select Frame Shape</option>
+        <select class="form-control" id="specsType" name="specsType" >
+          <option value="null">Select Frame Shape</option>
           <option value="Rectangular">Rectangular</option>
           <option value="Hexagon">Hexagon</option>
           <option value="P Rect String ">P Rect String</option>
@@ -297,7 +297,7 @@ select {
       <!-- Lens Type -->
       <div class="mb-3">
         <label for="lensType">Lens Type</label>
-        <select class="form-control" id="lensType" name="lensType" required>
+        <select class="form-control" id="lensType" name="lensType" >
           <option value="null">Select Lens Type</option>
           <option value="CR Hardcoat">CR Hardcoat</option>
           <option value="CRPG">CRPG</option>
@@ -378,15 +378,15 @@ select {
       <!-- MRP Field -->
       <div class="mb-3 mt-4">
         <label for="mrp">MRP</label>
-        <input type="number" class="form-control" id="mrp" name="mrp" placeholder="Enter MRP" required>
+        <input type="number" class="form-control" id="mrp" name="mrp" placeholder="Enter MRP" >
       </div>
 
       <!-- Reference Field -->
       <div class="mb-3">
         <label for="reference">Reference (Optional)</label>
-        <!-- <input type="text" class="form-control" id="reference" name="reference" placeholder="Enter reference (e.g., username, email)" value="PIA"> -->
-        <input type="text" class="form-control" id="reference" name="reference" placeholder="Enter reference (e.g., username, email)" value="">
-      </div>
+        <input type="text" class="form-control" id="reference" name="reference" placeholder="Enter reference (e.g., username, email)" value="Pipariya Camp">
+        <!-- <input type="text" class="form-control" id="reference" name="reference" placeholder="Enter reference (e.g., username, email)" value="">
+      </div> -->
 
       <!-- Submit Button -->
       <button type="submit" class="btn btn-success btn-submit" > <i class="bi bi-send-plus"></i> Submit</button>
