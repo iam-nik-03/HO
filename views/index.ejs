@@ -82,6 +82,16 @@
       transform: translateY(-3px);
     }
 
+    /* Footer */
+    .footer {
+      background-color: #007bff;
+      color: white;
+      text-align: center;
+      padding: 10px 0;
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
     /* Animation */
     @keyframes fadeInUp {
       from {
@@ -95,22 +105,70 @@
       }
     }
 
-    /* Footer */
-    .footer {
-      background-color: #007bff;
-      color: white;
-      text-align: center;
-      padding: 10px 0;
-      font-size: 0.9rem;
-      margin-top: auto;
-    }
+    /* Media Query for Small Phones (Portrait) */
+@media (max-width: 576px) {
+  .text-center h1 {
+    font-size: 1.5rem; /* Reduce heading font size */
+  }
 
-    @media (max-width: 768px) {
-      .btn-custom {
-        padding: 10px 15px;
-        font-size: 1rem;
-      }
-    }
+  .btn-custom {
+    font-size: 0.9rem; /* Adjust button font size */
+    padding: 8px 12px;
+  }
+
+  .card-title {
+    font-size: 1rem; /* Reduce card title size */
+  }
+
+  .form-control {
+    font-size: 0.9rem; /* Adjust input field size */
+  }
+
+  .container {
+    padding: 0 10px; /* Reduce container padding */
+  }
+
+  .footer {
+    font-size: 0.8rem; /* Adjust footer text size */
+  }
+}
+
+/* Media Query for Medium Phones (Landscape) */
+@media (min-width: 577px) and (max-width: 768px) {
+  .text-center h1 {
+    font-size: 1.75rem; /* Slightly larger heading */
+  }
+
+  .btn-custom {
+    font-size: 1rem; /* Adjust button font size */
+    padding: 10px 15px;
+  }
+
+  .card-title {
+    font-size: 1.1rem; /* Adjust card title size */
+  }
+
+  .container {
+    padding: 0 20px; /* Adjust container padding */
+  }
+}
+
+/* Media Query for Larger Phones */
+@media (min-width: 769px) and (max-width: 992px) {
+  .text-center h1 {
+    font-size: 2rem; /* Larger heading */
+  }
+
+  .btn-custom {
+    font-size: 1.1rem; /* Increase button font size */
+    padding: 12px 20px;
+  }
+
+  .card-title {
+    font-size: 1.2rem; /* Keep title size proportionate */
+  }
+}
+
   </style>
 </head>
 
@@ -132,7 +190,7 @@
     <!-- Search Cards -->
     <div class="row justify-content-center g-4 mb-5">
       <!-- Search by Reference -->
-      <div class="col-12 col-md-4">
+      <div class="col-12 col-md-6 col-lg-4">
         <div class="card h-100">
           <div class="card-body text-center">
             <h5 class="card-title mb-4">Search by Reference</h5>
@@ -147,7 +205,7 @@
       </div>
 
       <!-- Search by Phone Number -->
-      <div class="col-12 col-md-4">
+      <div class="col-12 col-md-6 col-lg-4">
         <div class="card h-100">
           <div class="card-body text-center">
             <h5 class="card-title mb-4">Fetch Customer Data</h5>
@@ -156,8 +214,8 @@
                 <span class="input-group-text">
                   <i class="bi bi-telephone-fill"></i>
                 </span>
-                <input type="text" name="mobNumber" class="form-control" placeholder="Enter Phone Number" 
-                       required pattern="\d{10}" maxlength="10" minlength="4" 
+                <input type="text" name="mobNumber" class="form-control" placeholder="Enter Phone Number" required 
+                       pattern="\d{10}" maxlength="10" minlength="4" 
                        oninput="this.value = this.value.replace(/[^0-9]/g, '');">
               </div>
               <button type="submit" class="btn btn-success w-100">Search</button>
