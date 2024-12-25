@@ -8,16 +8,16 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
   <style>
     body {
-      background-color: #f4f7fa;
+      background-color: #f9f9fc;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
     .container {
       background-color: #ffffff;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-      max-width: 1000px;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      max-width: 900px;
       margin: 50px auto;
     }
 
@@ -25,21 +25,34 @@
       color: #0056b3;
       font-weight: bold;
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 25px;
     }
 
-    .section-title {
+    .customer-card {
+      background-color: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .customer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       background-color: #007bff;
       color: white;
-      font-weight: bold;
-      padding: 10px;
-      border-radius: 8px;
-      text-align: center;
-      margin-bottom: 15px;
+      padding: 10px 15px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .customer-header strong {
+      font-size: 1.2rem;
     }
 
     .table {
-      margin-bottom: 30px;
+      margin-bottom: 20px;
     }
 
     .table thead {
@@ -52,23 +65,32 @@
       color: #28a745;
     }
 
-    .btn-back {
-      background-color: #6c757d;
-      color: white;
-      border-radius: 8px;
-      padding: 10px 18px;
-      margin-top: 20px;
-    }
-
-    .btn-back:hover {
-      background-color: #5a6268;
-    }
-
     .total-mrp {
       font-size: 1.2rem;
       font-weight: bold;
       color: #0056b3;
       text-align: right;
+      margin-top: 20px;
+    }
+
+    .btn-back {
+      display: inline-block;
+      background-color: #6c757d;
+      color: white;
+      border-radius: 8px;
+      padding: 10px 20px;
+      margin-top: 20px;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn-back:hover {
+      background-color: #5a6268;
+      color: white;
+    }
+
+    .alert-danger {
+      font-size: 1.1rem;
     }
   </style>
 </head>
@@ -80,27 +102,25 @@
     <% let totalMRP = 0; %>
     <% if (customers && customers.length > 0) { %>
       <% customers.forEach((customer, index) => { %>
-        <div class="table-section">
-          <!-- Customer Header -->
-          <div class="section-title">
-            <strong><%= index + 1 %>. <%= customer.name %></strong> - 
-            <small><%= customer.createdAt.toISOString().split('T')[0] %></small>
+        <div class="customer-card">
+          <div class="customer-header">
+            <strong><%= index + 1 %>. <%= customer.name %></strong>
+            <small><b>Date:</b> <%= customer.createdAt.toISOString().split('T')[0] %></small>
           </div>
-          
-          <!-- MRP Details -->
-          <p class="text-center">
-            <b>MRP (₹):</b> <span class="highlight"><%= customer.mrp %></span>
-            <% totalMRP += customer.mrp; %>
-          </p>
 
-          <!-- Specs and Lens -->
-          <p class="text-center">
-            <b>Specs:</b> <%= customer.specsType %> | 
-            <b>Lens:</b> <%= customer.lensType %>
-          </p>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <p><b>Mobile:</b> <%= customer.mobNumber %></p>
+            </div>
+            <div class="col-md-6 text-end">
+              <p><b>MRP (₹):</b> <span class="highlight"><%= customer.mrp %></span></p>
+              <% totalMRP += customer.mrp; %>
+            </div>
+          </div>
 
-          <!-- Prescription Table -->
-          <table class="table table-bordered">
+          <p><b>Specs:</b> <%= customer.specsType %> | <b>Lens:</b> <%= customer.lensType %></p>
+
+          <table class="table table-bordered text-center">
             <thead>
               <tr>
                 <th rowspan="2">Eye</th>
@@ -145,7 +165,6 @@
         </div>
       <% }); %>
 
-      <!-- Total MRP -->
       <div class="total-mrp">
         Total Amount (₹): <%= totalMRP %>
       </div>
@@ -155,7 +174,8 @@
       </div>
     <% } %>
 
-    <a href="/select-date" class="btn btn-back">Back to Date Selection</a>
+    <a href="/select-date" class="btn-back">Back to Date Selection</a>
+  
   </div>
 </body>
 
