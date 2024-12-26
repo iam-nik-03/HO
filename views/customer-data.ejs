@@ -80,8 +80,10 @@
     <% let totalMRP = 0; %>
     <% if (customers && customers.length > 0) { %>
       <% customers.forEach((customer, index) => { %>
+        
         <div class="table-section">
           <!-- Customer Header -->
+           
           <div class="section-title">
             <strong><%= index + 1 %>. <%= customer.name %></strong> - 
             <small><%= customer.createdAt.toISOString().split('T')[0] %></small>
@@ -141,7 +143,10 @@
                 <td><%= customer.le_near.axis %></td>
               </tr>
             </tbody>
+            <a href="/edit-customer/<%= customer._id %>" class="btn btn-warning  float-end mb-3"> <i class="bi bi-pencil-square"></i> Edit Customer</a>
+ 
           </table>
+          
         </div>
       <% }); %>
 
