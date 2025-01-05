@@ -7,217 +7,228 @@
   <title>Search Results</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
   <style>
-    .card {
-      margin-bottom: 30px;
-      border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    body {
+      background-color: #f9f9f9;
+      font-family: 'Arial', sans-serif;
     }
 
-    .card-header {
-      background-color: #007bff;
-      color: white;
-      font-weight: bold;
-      text-align: center;
-    }
-
-    .card-body th {
-      width: 30%;
-    }
-     .card-body #x th {
-      width: 20%;
+    .container {
+      margin-top: 40px;
     }
 
     h2 {
-      color: #007bff;
       text-align: center;
+      font-weight: 600;
       margin-bottom: 30px;
+      color: #333;
     }
 
-    #x{
+    .customer-card {
+      background: #fff;
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .customer-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-header {
+      background: linear-gradient(90deg, #007bff, #0056b3);
+      color: #fff;
+      padding: 15px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .details-table {
+      width: 100%;
+      margin-bottom: 15px;
+    }
+
+    .details-table th, .details-table td {
+      text-align: left;
+      padding: 8px;
+      vertical-align: middle;
+    }
+
+    .eye-table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 20px;
-      background-color: #f8f9fa;
+      margin-top: 15px;
     }
 
-    #x th, #x td {
-      padding: 12px;
+    .eye-table th,
+    .eye-table td {
       text-align: center;
+      padding: 10px;
       border: 1px solid #dee2e6;
     }
 
-    #x th {
+    .eye-table th {
       background-color: #007bff;
-      color: #ffffff;
-      font-weight: 600;
+      color: #fff;
     }
 
-    #x tr:hover {
-      background-color: #090909;
-      color: #dee2e6;
+    .eye-table tr:nth-child(even) {
+      background-color: #f8f9fa;
     }
 
+    .actions {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .actions button {
+      margin: 0 10px;
+      transition: all 0.3s ease;
+    }
+
+    .actions button:hover {
+      transform: translateY(-2px);
+    }
+
+    .alert {
+      margin-bottom: 30px;
+    }
   </style>
 </head>
 
-<body class="container mt-5 mb-5">
-  <h2>Reference Data </h2>
+<body>
+  <div class="container">
+    <div class="total-customers">
+      Total Customers: <%= customers.length %>
+    </div>
+    <h2>Customer Data Overview</h2>
 
-  <% if (message) { %>
-    <div class="alert alert-warning"><%= message %></div>
-  <% } else { %>
-    <% customers.forEach((customer, index) => { %>
-      <div class="card">
-        <!-- Serial Number -->
-        <div class="card-header">
-          Customer <%= index + 1 %> - Details
+    <% if (message) { %>
+      <div class="alert alert-warning text-center"><%= message %></div>
+    <% } else { %>
+      <% customers.forEach((customer, index) => { %>
+        <div class="customer-card mb-4">
+          <div class="card-header">
+            Customer <%= index + 1 %>: <%= customer.name %>
+          </div>
+          <div class="card-body">
+            <table class="details-table">
+              <tr>
+                <th>Customer ID:</th>
+                <td><%= customer._id %></td>
+              </tr>
+              <tr>
+                <th>Mobile Number:</th>
+                <td><%= customer.mobNumber %></td>
+              </tr>
+              <tr>
+                <th>Specs Type:</th>
+                <td><%= customer.specsType %></td>
+              </tr>
+              <tr>
+                <th>Lens Type:</th>
+                <td><%= customer.lensType %></td>
+              </tr>
+              <tr>
+                <th>MRP:</th>
+                <td>₹<%= customer.mrp %></td>
+              </tr>
+              <tr>
+                <th>Reference:</th>
+                <td><%= customer.reference %></td>
+              </tr>
+            </table>
+
+            <h5 class="text-center mt-4">Eye Prescription</h5>
+            <table class="eye-table">
+              <tr>
+                <th>Eye</th>
+                <th>Type</th>
+                <th>Sph</th>
+                <th>Cyl</th>
+                <th>Axis</th>
+              </tr>
+              <tr>
+                <td rowspan="2">Right Eye</td>
+                <td>Distance</td>
+                <td><%= customer.re_dist.sph %></td>
+                <td><%= customer.re_dist.cyl %></td>
+                <td><%= customer.re_dist.axis %></td>
+              </tr>
+              <tr>
+                <td>Near</td>
+                <td><%= customer.re_near.sph %></td>
+                <td><%= customer.re_near.cyl %></td>
+                <td><%= customer.re_near.axis %></td>
+              </tr>
+              <tr>
+                <td rowspan="2">Left Eye</td>
+                <td>Distance</td>
+                <td><%= customer.le_dist.sph %></td>
+                <td><%= customer.le_dist.cyl %></td>
+                <td><%= customer.le_dist.axis %></td>
+              </tr>
+              <tr>
+                <td>Near</td>
+                <td><%= customer.le_near.sph %></td>
+                <td><%= customer.le_near.cyl %></td>
+                <td><%= customer.le_near.axis %></td>
+              </tr>
+            </table>
+          </div>
         </div>
-        <div class="card-body">
-          <table class="table table-borderless">
-            <tr>
-              <th>Serial Number</th>
-              <td><%= index + 1 %></td>
-            </tr>
-            <tr>
-              <th>Customer ID</th>
-              <td><%= customer._id %></td>
-            </tr>
-            <tr>
-              <th>Name</th>
-              <td><%= customer.name %></td>
-            </tr>
-            <tr>
-              <th>Mobile Number</th>
-              <td><%= customer.mobNumber %></td>
-            </tr>
-            <tr>
-              <th>Specs Type</th>
-              <td><%= customer.specsType %></td>
-            </tr>
-            <tr>
-              <th>Lens Type</th>
-              <td><%= customer.lensType %></td>
-            </tr>
-            <tr>
-              <th>MRP</th>
-              <td>₹<%= customer.mrp %></td>
-            </tr>
-            <tr>
-              <th>Reference</th>
-              <td><%= customer.reference %></td>
-            </tr>
-          </table>
+      <% }) %>
+    <% } %>
 
-          <!-- Eye Prescription Data -->
-    <h3 class="mt-5 mb-3 text-center">Eye Prescription</h3>
-    <table id="x">
-      <tr>
-        <th>Eye</th>
-        <th>Type</th>
-        <th>Sph</th>
-        <th>Cyl</th>
-        <th>Axis</th>
-      </tr>
-      <!-- Right Eye Distance -->
-      <tr>
-        <td rowspan="2">Right Eye</td>
-        <td>Distance</td>
-        <td><%= customer.re_dist.sph %></td>
-        <td><%= customer.re_dist.cyl %></td>
-        <td><%= customer.re_dist.axis %></td>
-      </tr>
-      <!-- Right Eye Near -->
-      <tr>
-        <td>Near</td>
-        <td><%= customer.re_near.sph %></td>
-        <td><%= customer.re_near.cyl %></td>
-        <td><%= customer.re_near.axis %></td>
-      </tr>
-      <!-- Left Eye Distance -->
-      <tr>
-        <td rowspan="2">Left Eye</td>
-        <td>Distance</td>
-        <td><%= customer.le_dist.sph %></td>
-        <td><%= customer.le_dist.cyl %></td>
-        <td><%= customer.le_dist.axis %></td>
-      </tr>
-      <!-- Left Eye Near -->
-      <tr>
-        <td>Near</td>
-        <td><%= customer.le_near.sph %></td>
-        <td><%= customer.le_near.cyl %></td>
-        <td><%= customer.le_near.axis %></td>
-      </tr>
-    </table>
-</div>
-      </div>
-    <% }) %>
-  <% } %>
+    <div class="actions">
+      <a href="/" class="btn btn-secondary">Back to Home</a>
+      <button class="btn btn-success" onclick="exportToExcel()">Export Full Data</button>
+      <button class="btn btn-primary" onclick="exportReducedData()">Export Reduced Data</button>
+    </div>
+  </div>
 
- <div class="mb-5 mt-2 ">
-   <!-- Back Button -->
-   <a href="/" class="btn btn-secondary mt-2 m-5" >Back to Home</a>
-
-  
-   <!-- Export Button for Full Data -->
- <button class="btn btn-success mt-2 m-5" onclick="exportToExcel()">Export Full Data</button>
- 
- <!-- Export Button for Reduced Data -->
- <button class="btn btn-primary mt-2 m-5" onclick="exportReducedData()">Export to Distributer</button>
- 
- </div>
-<!-- Hidden Form for Full Data Export -->
-<form id="exportForm" action="/export" method="POST" style="display: none;">
-  <input type="hidden" id="customersData" name="customersData">
-</form>
-
-<!-- Hidden Form for Reduced Data Export -->
-<form id="exportReducedForm" action="/exportReduced" method="POST" style="display: none;">
-  <input type="hidden" id="reducedCustomersData" name="reducedCustomersData">
-</form>
-
-<script>
-  // Function to export full data
-  function exportToExcel() {
-    const customers = <%- JSON.stringify(customers) %>;
-    if (customers.length === 0) {
-      alert('No data to export.');
-      return;
-    }
-    const customersData = document.getElementById('customersData');
-    customersData.value = JSON.stringify(customers);
-    document.getElementById('exportForm').submit();
-  }
-
-  // Function to export reduced data
-  function exportReducedData() {
-    const customers = <%- JSON.stringify(customers) %>;
-
-    if (customers.length === 0) {
-      alert('No data to export.');
-      return;
+  <script>
+    function exportToExcel() {
+      const customers = <%- JSON.stringify(customers) %>;
+      if (customers.length === 0) {
+        alert('No data to export.');
+        return;
+      }
+      const customersData = document.getElementById('customersData');
+      customersData.value = JSON.stringify(customers);
+      document.getElementById('exportForm').submit();
     }
 
-    // Remove fields (mobNumber, mrp, updatedAt)
-    const reducedData = customers.map(customer => ({
-      _id: customer._id,
-      name: customer.name,
-      specsType: customer.specsType,
-      lensType: customer.lensType,
-      reference: customer.reference,
-      re_dist: customer.re_dist,
-      re_near: customer.re_near,
-      le_dist: customer.le_dist,
-      le_near: customer.le_near,
-      createdAt: customer.createdAt
-    }));
-
-    const reducedCustomersData = document.getElementById('reducedCustomersData');
-    reducedCustomersData.value = JSON.stringify(reducedData);
-    document.getElementById('exportReducedForm').submit();
-  }
-</script>
-
+    function exportReducedData() {
+      const customers = <%- JSON.stringify(customers) %>;
+      if (customers.length === 0) {
+        alert('No data to export.');
+        return;
+      }
+      const reducedData = customers.map(customer => ({
+        _id: customer._id,
+        name: customer.name,
+        specsType: customer.specsType,
+        lensType: customer.lensType,
+        reference: customer.reference,
+        re_dist: customer.re_dist,
+        re_near: customer.re_near,
+        le_dist: customer.le_dist,
+        le_near: customer.le_near,
+        createdAt: customer.createdAt
+      }));
+      const reducedCustomersData = document.getElementById('reducedCustomersData');
+      reducedCustomersData.value = JSON.stringify(reducedData);
+      document.getElementById('exportReducedForm').submit();
+    }
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
