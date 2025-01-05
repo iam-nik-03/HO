@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 const customerSchema = new mongoose.Schema({
   name: { type: String, required: true },
-  mobNumber: { type: String, required: true },
+  mobNumber: { type: String,},
   specsType: { type: String, required: true },
   lensType: { type: String, required: true },
   re_dist: {
