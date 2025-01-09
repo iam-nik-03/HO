@@ -160,26 +160,51 @@
 
       <!-- Specs Type Dropdown -->
       <div class="mb-3">
-        <label for="specsType" class="form-label">Specs Type</label>
-        <select class="form-control" id="specsType" name="specsType" >
+        <label for="specsType">Specs Type</label>
+        <select class="form-control" id="specsType" name="specsType" required>
           <option value="">Select Frame Shape</option>
-          <option value="Rectangular" <%= customer.specsType === 'Rectangular' ? 'selected' : '' %>>Rectangular</option>
-          <option value="Square" <%= customer.specsType === 'Square' ? 'selected' : '' %>>Square</option>
-          <option value="Transparent" <%= customer.specsType === 'Transparent' ? 'selected' : '' %>>Transparent</option>
-          <option value="TR90" <%= customer.specsType === 'TR90' ? 'selected' : '' %>>TR90</option>
-          <option value="ReadyMade S.V" <%= customer.specsType === 'ReadyMade S.V' ? 'selected' : '' %>>ReadyMade S.V</option>
-          <option value="ReadyMade Bifocal" <%= customer.specsType === 'ReadyMade Bifocal' ? 'selected' : '' %>>ReadyMade Bifocal</option>
+      
+          <!-- Common Styles -->
+          <option value="Full-Rim" <%= customer.specsType === 'Full-Rim' ? 'selected' : '' %>>Full-Rim</option>
           <option value="Supra" <%= customer.specsType === 'Supra' ? 'selected' : '' %>>Supra</option>
-
-          <option value="Round" <%= customer.specsType === 'Round' ? 'selected' : '' %>>Round</option>
-          <option value="Aviator" <%= customer.specsType === 'Aviator' ? 'selected' : '' %>>Aviator</option>
-          <option value="Oval" <%= customer.specsType === 'Oval' ? 'selected' : '' %>>Oval</option>
-          <option value="Cat Eye" <%= customer.specsType === 'Cat Eye' ? 'selected' : '' %>>Cat Eye</option>
-          <option value="Wayfarer" <%= customer.specsType === 'Wayfarer' ? 'selected' : '' %>>Wayfarer</option>
-          <option value="Sports" <%= customer.specsType === 'Sports' ? 'selected' : '' %>>Sports</option>
+          <option value="TR90" <%= customer.specsType === 'TR90' ? 'selected' : '' %>>TR90</option>
+          <option value="S TR90" <%= customer.specsType === 'S TR90' ? 'selected' : '' %>>S TR90</option>
+          <option value="Rect SteelScrew" <%= customer.specsType === 'Rect SteelScrew' ? 'selected' : '' %>>Rect SteelScrew</option>
+          <option value="P Rect String" <%= customer.specsType === 'P Rect String' ? 'selected' : '' %>>P Rect String</option>
+          <option value="Scratch-Resistant" <%= customer.specsType === 'Scratch-Resistant' ? 'selected' : '' %>>Scratch-Resistant</option>
+      
+          <!-- Shape-based Styles -->
+          <optgroup label="Shape-Based Frames">
+            <option value="Rectangular" <%= customer.specsType === 'Rectangular' ? 'selected' : '' %>>Rectangular</option>
+            <option value="Square" <%= customer.specsType === 'Square' ? 'selected' : '' %>>Square</option>
+            <option value="Round" <%= customer.specsType === 'Round' ? 'selected' : '' %>>Round</option>
+            <option value="Oval" <%= customer.specsType === 'Oval' ? 'selected' : '' %>>Oval</option>
+            <option value="Cat Eye" <%= customer.specsType === 'Cat Eye' ? 'selected' : '' %>>Cat Eye</option>
+            <option value="Round Cateye" <%= customer.specsType === 'Round Cateye' ? 'selected' : '' %>>Round Cateye</option>
+            <option value="Square Cateye" <%= customer.specsType === 'Square Cateye' ? 'selected' : '' %>>Square Cateye</option>
+            <option value="Hexagon" <%= customer.specsType === 'Hexagon' ? 'selected' : '' %>>Hexagon</option>
+            <option value="Aviator" <%= customer.specsType === 'Aviator' ? 'selected' : '' %>>Aviator</option>
+            <option value="Wayfarer" <%= customer.specsType === 'Wayfarer' ? 'selected' : '' %>>Wayfarer</option>
+            <option value="Fancy Dbl Bridge" <%= customer.specsType === 'Fancy Dbl Bridge' ? 'selected' : '' %>>Fancy Double Bridge</option>
+          </optgroup>
+      
+          <!-- Specialty Styles -->
+          <optgroup label="Specialty Frames">
+            <option value="Transparent" <%= customer.specsType === 'Transparent' ? 'selected' : '' %>>Transparent</option>
+            <option value="Sunglasses" <%= customer.specsType === 'Sunglasses' ? 'selected' : '' %>>Sunglasses</option>
+            <option value="Sports" <%= customer.specsType === 'Sports' ? 'selected' : '' %>>Sports</option>
+          </optgroup>
+      
+          <!-- Frame Brands/Types -->
+          <optgroup label="Frame Brands/Types">
+            <option value="Indian Frame" <%= customer.specsType === 'Indian Frame' ? 'selected' : '' %>>Indian Frame</option>
+            <option value="CEAT IND Frame" <%= customer.specsType === 'CEAT IND Frame' ? 'selected' : '' %>>CEAT IND Frame</option>
+            <option value="ReadyMade Supra" <%= customer.specsType === 'ReadyMade Supra' ? 'selected' : '' %>>ReadyMade Supra</option>
+            <option value="ReadyMade Supra S.V" <%= customer.specsType === 'ReadyMade Supra S.V' ? 'selected' : '' %>>ReadyMade Supra S.V</option>
+          </optgroup>
         </select>
       </div>
-
+      
       <!-- Lens Type Dropdown -->
       <div class="mb-3">
         <label for="lensType" class="form-label">Lens Type</label>
