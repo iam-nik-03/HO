@@ -274,62 +274,66 @@
                 }
             }
         });
+// Lens Type Sales Bar Chart
+        const lensTypeCtx = document.getElementById('lensTypeChart').getContext('2d');
 
-      // Lens Type Sales Bar Chart
-      const lensTypeCtx = document.getElementById('lensTypeChart').getContext('2d');
+        // Raw data fetched dynamically
+        const lensRawData = <%- JSON.stringify(lensTypeCount) %>;
 
-// Raw data fetched dynamically
-const lensRawData = <%- JSON.stringify(lensTypeCount) %>;
+        // Filter out null, empty, or zero values
+        const filteredLensData = lensRawData.filter(lens => lens._id && lens.count > 0);
 
-// Filter out null, empty, or zero values
-const filteredLensData = lensRawData.filter(lens => lens._id && lens.count > 0);
+        // Extract labels and data after filtering
+        const lensLabels = filteredLensData.map(lens => lens._id);
+        const lensData = filteredLensData.map(lens => lens.count);
 
-// Extract labels and data after filtering
-const lensLabels = filteredLensData.map(lens => lens._id);
-const lensData = filteredLensData.map(lens => lens.count);
+        // Generate gradient colors for the chart bars
+        const lensColors = lensData.map(() => {
+            const gradient = lensTypeCtx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, '#a2c2e2'); // Light Blue
+            gradient.addColorStop(0.5, '#5d89c2'); // Medium Blue
+            gradient.addColorStop(1, '#1e3c72'); // Dark Blue
+            return gradient;
+        });
 
-// Generate gradient colors for the chart bars
-const lensColors = lensData.map(() => {
-    const gradient = lensTypeCtx.createLinearGradient(0, 0, 0, 400);
-    gradient.addColorStop(0, '#a2c2e2');
-    gradient.addColorStop(0.5, '#5d89c2');
-    gradient.addColorStop(1, '#1e3c72');
-    return gradient;
-});
-
-// Render the chart
-new Chart(lensTypeCtx, {
-    type: 'bar',
-    data: {
-        labels: lensLabels,
-        datasets: [{
-            label: 'Lens Type Sales',
-            data: lensData,
-            backgroundColor: lensColors,
-            borderRadius: 15,
-            borderWidth: 2,
-            borderColor: '#ffffff',
-            hoverBorderColor: '#000000',
-            hoverBorderWidth: 3
-        }]
-    },
-    options: {
-        responsive: true,
-        plugins: {
-            legend: { display: false },
-            tooltip: {
-                callbacks: {
-                    label: ctx => `${ctx.raw} sold`
+        // Render the chart
+        new Chart(lensTypeCtx, {
+            type: 'bar',
+            data: {
+                labels: lensLabels,
+                datasets: [{
+                    label: 'Lens Type Sales',
+                    data: lensData,
+                    backgroundColor: lensColors,
+                    borderRadius: 15,
+                    borderWidth: 2,
+                    borderColor: '#ffffff',
+                    hoverBorderColor: '#000000',
+                    hoverBorderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => `${ctx.raw} sold`
+                        }
+                    }
+                },
+                scales: {
+                    x: { 
+                        title: { display: true, text: 'Lens Types' },
+                        ticks: { color: '#000' }
+                    },
+                    y: { 
+                        title: { display: true, text: 'Sales Count' },
+                        ticks: { color: '#000', stepSize: 10 }
+                    }
                 }
             }
-        },
-        scales: {
-            x: { title: { display: true, text: 'Lens Types' } },
-            y: { title: { display: true, text: 'Sales Count' } }
-        }
-    }
-});
-
+        });
 
         // Specs Type Distribution Doughnut Chart
 const specsTypeCtx = document.getElementById('specsTypeChart').getContext('2d');
