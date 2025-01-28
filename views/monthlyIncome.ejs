@@ -80,21 +80,29 @@
             <th>Total Income (₹)</th>
           </tr>
         </thead>
-        <tbody>
-          <% if (monthlyIncomeData.length > 0) { %>
-            <% monthlyIncomeData.forEach(data => { %>
-              <tr>
-                <td><%= monthNames[data._id.month - 1] %></td>
-                <td><%= data._id.year %></td>
-                <td>₹<%= data.total.toFixed(2) %></td>
-              </tr>
-            <% }) %>
-          <% } else { %>
-            <tr>
-              <td colspan="3" class="text-center">No data found for the selected filters.</td>
-            </tr>
-          <% } %>
-        </tbody>
+        <%
+  // Helper function for formatting numbers with commas
+  function formatNumber(num) {
+    return num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+%>
+<tbody>
+  <% if (monthlyIncomeData.length > 0) { %>
+    <% monthlyIncomeData.forEach(data => { %>
+      <tr>
+        <td><%= monthNames[data._id.month - 1] %></td>
+        <td><%= data._id.year %></td>
+        <td>₹<%= formatNumber(data.total) %></td>
+      </tr>
+    <% }) %>
+  <% } else { %>
+    <tr>
+      <td colspan="3" class="text-center">No data found for the selected filters.</td>
+    </tr>
+  <% } %>
+</tbody>
+
+        
       </table>
     </div>
     <!-- Back Button -->
