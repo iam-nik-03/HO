@@ -302,7 +302,7 @@
 
         // Render the chart
         new Chart(lensTypeCtx, {
-            type: 'bar',
+            type: 'line',
             data: {
                 labels: lensLabels,
                 datasets: [{
@@ -311,7 +311,7 @@
                     backgroundColor: lensColors,
                     borderRadius: 15,
                     borderWidth: 2,
-                    borderColor: '#ffffff',
+                    borderColor: '#0303fc',
                     hoverBorderColor: '#000000',
                     hoverBorderWidth: 3
                 }]
@@ -333,7 +333,7 @@
                     },
                     y: { 
                         title: { display: true, text: 'Sales Count' },
-                        ticks: { color: '#000', stepSize: 10 }
+                        ticks: { color: '#000', stepSize: 45 }
                     }
                 }
             }

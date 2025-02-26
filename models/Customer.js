@@ -3,8 +3,8 @@ const mongoose = require('mongoose');
 const customerSchema = new mongoose.Schema({
   name: { type: String, required: true },
   mobNumber: { type: String},
-  specsType: { type: String, required: true },
-  lensType: { type: String, required: true },
+  specsType: { type: String },
+  lensType: { type: String},
   re_dist: {
     sph: { type: Number, default: 0 },
     cyl: { type: Number, default: 0 },
