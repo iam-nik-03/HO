@@ -11,28 +11,28 @@
 
   <style>
     :root {
-      --primary-color: #fcb045;
-      --secondary-color: #fd1d1d;
-      --accent-color: #ffcc70;
-      --light-bg: #fffdf5;
-      --dark-text: #2c2c2c;
-      --light-text: #7f7f7f;
-      --success-color: #ffe066;
-      --warning-color: #ff6f61;
+      --primary-color: #6C63FF;
+      --secondary-color: #4A42D1;
+      --accent-color: #FF6584;
+      --light-bg: #F9F9FF;
+      --dark-text: #2D3748;
+      --light-text: #718096;
+      --success-color: #4FD1C5;
+      --warning-color: #F6AD55;
       --border-radius: 12px;
-      --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --box-shadow: 0 10px 30px rgba(108, 99, 255, 0.1);
       --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
   
     body {
-      background-color: #fffaf0;
+      background-color: var(--light-bg);
       font-family: 'Poppins', sans-serif;
       color: var(--dark-text);
       padding: 20px;
     }
   
     .edit-container {
-      max-width: 900px;
+      max-width: 1200px;
       margin: 30px auto;
       background: white;
       border-radius: var(--border-radius);
@@ -74,7 +74,7 @@
       font-weight: 600;
       margin: 25px 0 20px;
       padding-bottom: 8px;
-      border-bottom: 2px solid #ffe8d6;
+      border-bottom: 2px solid rgba(108, 99, 255, 0.1);
       display: flex;
       align-items: center;
     }
@@ -101,14 +101,14 @@
     .form-control, .form-select {
       padding: 12px 15px;
       border-radius: 8px;
-      border: 1px solid #f5dcb4;
+      border: 1px solid #E2E8F0;
       transition: var(--transition);
       box-shadow: none;
     }
   
     .form-control:focus, .form-select:focus {
-      border-color: var(--accent-color);
-      box-shadow: 0 0 0 0.25rem rgba(255, 204, 112, 0.25);
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.25rem rgba(108, 99, 255, 0.1);
     }
   
     .btn-submit {
@@ -122,13 +122,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 15px rgba(255, 174, 66, 0.4);
+      box-shadow: 0 4px 15px rgba(108, 99, 255, 0.2);
       color: white;
     }
   
     .btn-submit:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(255, 136, 0, 0.45);
+      box-shadow: 0 6px 20px rgba(108, 99, 255, 0.3);
       color: white;
     }
   
@@ -150,7 +150,7 @@
     }
   
     .btn-back:hover {
-      background: #fff3cd;
+      background: rgba(108, 99, 255, 0.05);
       color: var(--secondary-color);
     }
   
@@ -159,11 +159,11 @@
     }
   
     .prescription-section {
-      background-color: #fff7e6;
+      background-color: rgba(108, 99, 255, 0.03);
       border-radius: var(--border-radius);
       padding: 20px;
       margin-bottom: 20px;
-      border: 1px solid #ffe6b3;
+      border: 1px solid rgba(108, 99, 255, 0.1);
     }
   
     .prescription-title {
@@ -176,12 +176,12 @@
   
     .prescription-title i {
       margin-right: 10px;
-      color: var(--accent-color);
+      color: var(--primary-color);
     }
   
     select {
       appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%237f7f7f' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23718096' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 12px center;
       background-size: 16px;
@@ -222,43 +222,44 @@
     .form-section:nth-child(7) { animation-delay: 0.8s; }
     .form-section:nth-child(8) { animation-delay: 0.9s; }
   
-    .floating-label-group {
-      position: relative;
-      margin-bottom: 20px;
+    /* Floating circles background */
+    .floating-circle {
+      position: fixed;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--primary-light), transparent 70%);
+      opacity: 0.1;
+      z-index: -1;
     }
   
-    .floating-label {
-      position: absolute;
-      top: 12px;
-      left: 15px;
-      color: var(--light-text);
-      transition: var(--transition);
-      pointer-events: none;
-      background: white;
-      padding: 0 5px;
-      font-size: 0.9rem;
+    .circle-1 {
+      width: 300px;
+      height: 300px;
+      top: -100px;
+      right: -100px;
     }
   
-    .form-control:focus ~ .floating-label,
-    .form-control:not(:placeholder-shown) ~ .floating-label {
-      top: -10px;
-      left: 10px;
-      font-size: 0.75rem;
-      color: var(--primary-color);
-      background: white;
+    .circle-2 {
+      width: 200px;
+      height: 200px;
+      bottom: -50px;
+      left: -50px;
+      background: radial-gradient(circle, var(--accent-color), transparent 70%);
     }
   </style>
   
 </head>
 
 <body>
+  <div class="floating-circle circle-1"></div>
+  <div class="floating-circle circle-2"></div>
+
   <div class="edit-container">
     <div class="edit-header">
       <h2><i class="bi bi-pencil-square"></i> Edit Customer: <%= customer.name %></h2>
     </div>
 
     <form action="/edit-customer/<%= customer._id %>" method="POST" class="edit-body">
-      <!-- Basic Information Section -->
+      <!-- Personal Information Section -->
       <div class="form-section">
         <h4 class="section-title"><i class="bi bi-person-vcard"></i> Personal Information</h4>
         
@@ -303,16 +304,17 @@
         <div class="row">
           <div class="col-md-6 mb-3">
             <label for="specsType" class="form-label"><i class="bi bi-box-seam"></i> Frame Type</label>
-            <select class="form-select" id="specsType" name="specsType" required>
-              <option value="" disabled>Select Frame Type</option>
+            <select class="form-select" id="specsType" name="specsType">
+              <option value="" disabled <%= !customer.specsType ? 'selected' : '' %>>Select Frame Type</option>
               <optgroup label="Popular Styles">
                 <option value="Full-Rim" <%= customer.specsType === 'Full-Rim' ? 'selected' : '' %>>Full-Rim</option>
                 <option value="Supra" <%= customer.specsType === 'Supra' ? 'selected' : '' %>>Supra</option>
                 <option value="TR90" <%= customer.specsType === 'TR90' ? 'selected' : '' %>>TR90</option>
                 <option value="S TR90" <%= customer.specsType === 'S TR90' ? 'selected' : '' %>>S TR90</option>
-                <option value="Rect SteelScrew" <%= customer.specsType === 'Rect SteelScrew' ? 'selected' : '' %>>Rect SteelScrew</option>
+                <option value="Rect SteelLock" <%= customer.specsType === 'Rect SteelLock' ? 'selected' : '' %>>Rect SteelLock</option>
                 <option value="P Rect String" <%= customer.specsType === 'P Rect String' ? 'selected' : '' %>>P Rect String</option>
                 <option value="Scratch-Resistant" <%= customer.specsType === 'Scratch-Resistant' ? 'selected' : '' %>>Scratch-Resistant</option>
+                <option value="Premium CAcetate" <%= customer.specsType === 'Premium CAcetate' ? 'selected' : '' %>>Premium CAcetate</option>
               </optgroup>
               <optgroup label="Shape-Based Styles">
                 <option value="Rectangular" <%= customer.specsType === 'Rectangular' ? 'selected' : '' %>>Rectangular</option>
@@ -326,13 +328,15 @@
                 <option value="Aviator" <%= customer.specsType === 'Aviator' ? 'selected' : '' %>>Aviator</option>
                 <option value="Wayfarer" <%= customer.specsType === 'Wayfarer' ? 'selected' : '' %>>Wayfarer</option>
                 <option value="Fancy Dbl Bridge" <%= customer.specsType === 'Fancy Dbl Bridge' ? 'selected' : '' %>>Fancy Double Bridge</option>
+                <option value="Pre Metal" <%= customer.specsType === 'Pre Metal' ? 'selected' : '' %>>Pre Metal</option>
+                <option value="Frameless" <%= customer.specsType === 'Frameless' ? 'selected' : '' %>>Frameless</option>
               </optgroup>
-              <optgroup label="Specialty Styles">
+              <optgroup label="Specialty Frames">
                 <option value="Transparent" <%= customer.specsType === 'Transparent' ? 'selected' : '' %>>Transparent</option>
                 <option value="Sunglasses" <%= customer.specsType === 'Sunglasses' ? 'selected' : '' %>>Sunglasses</option>
                 <option value="Sports" <%= customer.specsType === 'Sports' ? 'selected' : '' %>>Sports</option>
               </optgroup>
-              <optgroup label="Frame Brands/Types">
+              <optgroup label="Brands & Types">
                 <option value="Indian Frame" <%= customer.specsType === 'Indian Frame' ? 'selected' : '' %>>Indian Frame</option>
                 <option value="CEAT IND Frame" <%= customer.specsType === 'CEAT IND Frame' ? 'selected' : '' %>>CEAT IND Frame</option>
                 <option value="ReadyMade Supra" <%= customer.specsType === 'ReadyMade Supra' ? 'selected' : '' %>>ReadyMade Supra</option>
@@ -343,13 +347,33 @@
           
           <div class="col-md-6 mb-3">
             <label for="lensType" class="form-label"><i class="bi bi-circle-square"></i> Lens Type</label>
-            <select class="form-select" id="lensType" name="lensType">
-              <option value="" disabled>Select Lens Type</option>
-              <option value="CR Hardcoat" <%= customer.lensType === 'CR Hardcoat' ? 'selected' : '' %>>CR Hardcoat</option>
-              <option value="CRPG" <%= customer.lensType === 'CRPG' ? 'selected' : '' %>>CRPG</option>
-              <option value="Anti-Clare" <%= customer.lensType === 'Anti-Clare' ? 'selected' : '' %>>Anti-Clare</option>
-              <option value="Blue Block" <%= customer.lensType === 'Blue Block' ? 'selected' : '' %>>Blue Block</option>
-              <option value="Polycarbonate" <%= customer.lensType === 'Polycarbonate' ? 'selected' : '' %>>Polycarbonate</option>
+            <select class="form-select" id="lensType" name="lensType" required>
+              <option value="" disabled <%= !customer.lensType ? 'selected' : '' %>>Select Lens Type</option>
+              <optgroup label="Standard Lenses">
+                <option value="CR Hardcoat" <%= customer.lensType === 'CR Hardcoat' ? 'selected' : '' %>>CR Hardcoat</option>
+                <option value="CRPG" <%= customer.lensType === 'CRPG' ? 'selected' : '' %>>CRPG</option>
+              </optgroup>
+              <optgroup label="Anti-Reflective & Blue Light">
+                <option value="Anti-Clare" <%= customer.lensType === 'Anti-Clare' ? 'selected' : '' %>>Anti-Glare</option>
+                <option value="Blue Block" <%= customer.lensType === 'Blue Block' ? 'selected' : '' %>>Blue Block</option>
+                <option value="Blue Block Anti-Fog" <%= customer.lensType === 'Blue Block Anti-Fog' ? 'selected' : '' %>>Blue Block Anti-Fog</option>
+                <option value="BlueBlock+PG" <%= customer.lensType === 'BlueBlock+PG' ? 'selected' : '' %>>BlueBlock+PG</option>
+              </optgroup>
+              <optgroup label="Progressive Lenses">
+                <option value="Prog CRHD" <%= customer.lensType === 'Prog CRHD' ? 'selected' : '' %>>Prog CRHD</option>
+                <option value="Prog CRPG" <%= customer.lensType === 'Prog CRPG' ? 'selected' : '' %>>Prog CRPG</option>
+                <option value="Prog ARC" <%= customer.lensType === 'Prog ARC' ? 'selected' : '' %>>Prog ARC</option>
+                <option value="Prog BlueBlock" <%= customer.lensType === 'Prog BlueBlock' ? 'selected' : '' %>>Prog BlueBlock</option>
+                <option value="Prog BlueBlock + PG" <%= customer.lensType === 'Prog BlueBlock + PG' ? 'selected' : '' %>>Prog BlueBlock + PG</option>
+                <option value="Prog Poly BlueBlock" <%= customer.lensType === 'Prog Poly BlueBlock' ? 'selected' : '' %>>Prog Poly BlueBlock</option>
+              </optgroup>
+              <optgroup label="Polycarbonate Lenses">
+                <option value="Poly CRHD" <%= customer.lensType === 'Poly CRHD' ? 'selected' : '' %>>Poly CRHD</option>
+                <option value="Poly CRPG" <%= customer.lensType === 'Poly CRPG' ? 'selected' : '' %>>Poly CRPG</option>
+                <option value="Poly ARC" <%= customer.lensType === 'Poly ARC' ? 'selected' : '' %>>Poly ARC</option>
+                <option value="Poly BlueCut" <%= customer.lensType === 'Poly BlueCut' ? 'selected' : '' %>>Poly BlueCut</option>
+                <option value="Poly Prog BlueCut+PG" <%= customer.lensType === 'Poly Prog BlueCut+PG' ? 'selected' : '' %>>Poly Prog BlueCut+PG</option>
+              </optgroup>
             </select>
           </div>
         </div>
@@ -419,7 +443,7 @@
       <!-- Left Eye Prescription -->
       <div class="form-section">
         <div class="prescription-section">
-          <h5 class="prescription-title"><i class="bi bi-eye"></i> Left Eye Prescription</h5>
+          <h5 class="prescription-title"><i class="bi bi-eye-fill"></i> Left Eye Prescription</h5>
           
           <div class="row">
             <div class="col-md-6">
@@ -562,5 +586,4 @@
     });
   </script>
 </body>
-
 </html>

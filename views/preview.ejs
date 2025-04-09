@@ -11,21 +11,28 @@
 
   <style>
     :root {
-      --primary-color: #4361ee;
-      --secondary-color: #3f37c9;
-      --accent-color: #4895ef;
-      --light-bg: #f8f9fa;
-      --dark-text: #212529;
-      --light-text: #6c757d;
-      --success-color: #4cc9f0;
-      --warning-color: #f72585;
-      --border-radius: 12px;
-      --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --primary-50: #e6f0ff;
+      --primary-100: #cce0ff;
+      --primary-200: #99c2ff;
+      --primary-300: #66a3ff;
+      --primary-400: #3385ff;
+      --primary-500: #0066ff;
+      --primary-600: #0052cc;
+      --primary-700: #003d99;
+      --primary-800: #002966;
+      --primary-900: #001433;
+      --light-bg: #f8fafc;
+      --dark-text: #1e293b;
+      --light-text: #64748b;
+      --success-color: #22c55e;
+      --warning-color: #ef4444;
+      --border-radius: 10px;
+      --box-shadow: 0 4px 20px rgba(0, 102, 255, 0.1);
       --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     body {
-      background-color: #f5f7fa;
+      background-color: var(--light-bg);
       font-family: 'Poppins', sans-serif;
       color: var(--dark-text);
       padding: 20px;
@@ -39,6 +46,7 @@
       box-shadow: var(--box-shadow);
       overflow: hidden;
       animation: fadeIn 0.6s ease-out;
+      border: 1px solid var(--primary-100);
     }
 
     @keyframes fadeIn {
@@ -47,7 +55,7 @@
     }
 
     .details-header {
-      background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
       color: white;
       padding: 25px 30px;
       position: relative;
@@ -63,6 +71,7 @@
 
     .details-header h2 i {
       margin-right: 15px;
+      color: var(--primary-200);
     }
 
     .details-body {
@@ -70,11 +79,11 @@
     }
 
     .section-title {
-      color: var(--primary-color);
+      color: var(--primary-600);
       font-weight: 600;
       margin: 25px 0 20px;
       padding-bottom: 8px;
-      border-bottom: 2px solid #f0f0f0;
+      border-bottom: 2px solid var(--primary-100);
       display: flex;
       align-items: center;
     }
@@ -82,14 +91,16 @@
     .section-title i {
       margin-right: 12px;
       font-size: 1.3rem;
+      color: var(--primary-400);
     }
 
     .info-card {
       background-color: white;
       border-radius: var(--border-radius);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 4px 12px rgba(0, 102, 255, 0.05);
       margin-bottom: 25px;
       overflow: hidden;
+      border: 1px solid var(--primary-50);
     }
 
     .info-table {
@@ -98,18 +109,18 @@
     }
 
     .info-table th {
-      background-color: #f8fafc;
-      color: var(--primary-color);
+      background-color: var(--primary-50);
+      color: var(--primary-700);
       font-weight: 600;
       text-align: left;
       padding: 15px 20px;
       width: 30%;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--primary-100);
     }
 
     .info-table td {
       padding: 15px 20px;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--primary-100);
       background-color: white;
     }
 
@@ -123,13 +134,14 @@
       border-collapse: collapse;
       margin: 25px 0;
       background-color: white;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 4px 12px rgba(0, 102, 255, 0.05);
       border-radius: var(--border-radius);
       overflow: hidden;
+      border: 1px solid var(--primary-50);
     }
 
     .prescription-table th {
-      background-color: var(--primary-color);
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
       color: white;
       font-weight: 500;
       padding: 15px;
@@ -139,7 +151,7 @@
     .prescription-table td {
       padding: 15px;
       text-align: center;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--primary-100);
     }
 
     .prescription-table tr:last-child td {
@@ -147,11 +159,11 @@
     }
 
     .prescription-table tr:nth-child(even) td {
-      background-color: #f8fafc;
+      background-color: var(--primary-50);
     }
 
     .prescription-table tr:hover td {
-      background-color: #f0f4ff;
+      background-color: var(--primary-100);
     }
 
     .btn-action {
@@ -162,6 +174,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      border: none;
     }
 
     .btn-action i {
@@ -170,63 +183,66 @@
 
     .btn-back {
       background-color: white;
-      color: var(--primary-color);
-      border: 1px solid var(--primary-color);
+      color: var(--primary-600);
+      border: 1px solid var(--primary-300);
     }
 
     .btn-back:hover {
-      background-color: #f0f4ff;
+      background-color: var(--primary-50);
+      color: var(--primary-700);
+      border-color: var(--primary-400);
     }
 
     .btn-edit {
-      background-color: var(--accent-color);
+      background: linear-gradient(135deg, var(--primary-400), var(--primary-500));
       color: white;
-      box-shadow: 0 4px 15px rgba(72, 149, 239, 0.3);
+      box-shadow: 0 4px 15px rgba(0, 102, 255, 0.2);
     }
 
     .btn-edit:hover {
-      background-color: #3a7bc8;
-      color: white;
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(72, 149, 239, 0.4);
+      box-shadow: 0 6px 20px rgba(0, 102, 255, 0.3);
     }
 
     .btn-delete {
-      background-color: #f72585;
+      background: linear-gradient(135deg, #f87171, #ef4444);
       color: white;
-      box-shadow: 0 4px 15px rgba(247, 37, 133, 0.2);
+      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2);
     }
 
     .btn-delete:hover {
-      background-color: #d91a6d;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(247, 37, 133, 0.3);
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.3);
     }
 
     .pin-form {
-      background-color: #fff9fb;
+      background-color: #fff5f5;
       border-radius: var(--border-radius);
       padding: 25px;
       margin-top: 20px;
-      border: 1px solid #ffeef2;
+      border: 1px solid #fed7d7;
     }
 
     .form-control {
       padding: 12px 15px;
       border-radius: 8px;
-      border: 1px solid #e0e0e0;
+      border: 1px solid var(--primary-200);
       transition: var(--transition);
     }
 
     .form-control:focus {
-      border-color: var(--accent-color);
-      box-shadow: 0 0 0 0.25rem rgba(72, 149, 239, 0.15);
+      border-color: var(--primary-400);
+      box-shadow: 0 0 0 0.25rem rgba(0, 102, 255, 0.15);
     }
 
     .badge-pill {
       padding: 8px 12px;
       border-radius: 20px;
       font-weight: 500;
+      background-color: var(--primary-100);
+      color: var(--primary-700);
     }
 
     .timestamp {
@@ -234,10 +250,23 @@
       color: var(--light-text);
     }
 
+    .timestamp i {
+      color: var(--primary-400);
+    }
+
     .action-buttons {
       display: flex;
       justify-content: space-between;
       margin-bottom: 25px;
+      gap: 15px;
+    }
+
+    .text-success {
+      color: var(--success-color) !important;
+    }
+
+    .text-danger {
+      color: var(--warning-color) !important;
     }
 
     @media (max-width: 768px) {
@@ -295,7 +324,7 @@
           <tr>
             <th>Gender</th>
             <td>
-              <span class="badge bg-primary badge-pill">
+              <span class="badge badge-pill">
                 <%= customer.gender %>
               </span>
             </td>
@@ -303,7 +332,7 @@
           <tr>
             <th>Mobile Number</th>
             <td>
-              <a href="tel:<%= customer.mobNumber %>" class="text-decoration-none">
+              <a href="tel:<%= customer.mobNumber %>" class="text-decoration-none" style="color: var(--primary-600);">
                 <i class="bi bi-telephone"></i> <%= customer.mobNumber %>
               </a>
             </td>
@@ -347,7 +376,7 @@
           <tbody>
             <!-- Right Eye Distance -->
             <tr>
-              <td rowspan="2" class="fw-bold">Right Eye</td>
+              <td rowspan="2" class="fw-bold" style="color: var(--primary-700);">Right Eye</td>
               <td>Distance</td>
               <td><%= customer.re_dist.sph %></td>
               <td><%= customer.re_dist.cyl %></td>
@@ -362,7 +391,7 @@
             </tr>
             <!-- Left Eye Distance -->
             <tr>
-              <td rowspan="2" class="fw-bold">Left Eye</td>
+              <td rowspan="2" class="fw-bold" style="color: var(--primary-700);">Left Eye</td>
               <td>Distance</td>
               <td><%= customer.le_dist.sph %></td>
               <td><%= customer.le_dist.cyl %></td>

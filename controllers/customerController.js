@@ -59,7 +59,7 @@ exports.getCustomerDetails = async (req, res) => {
   try {
     const customer = await Customer.findById(customerId);
     if (customer) {
-      res.render('customer-details', { customer });
+      res.render('preview', { customer });
     } else {
       res.status(404).send('Customer not found');
     }

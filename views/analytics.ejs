@@ -3,386 +3,649 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enhanced Analytics Dashboard</title>
+    <title>Vision Analytics Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        /* Global Styles */
+        :root {
+            --primary: #4361ee;
+            --primary-light: #6c7ce0;
+            --secondary: #4cc9f0;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4ad66d;
+            --warning: #f8961e;
+            --gray: #6c757d;
+        }
+
         body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(to bottom, #e3f2fd, #bbdefb);
-            max-width: 80%;
-            margin: 0 100px 0 180px;
-            padding: 20px;
-            box-sizing: border-box;
-            color: #333;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8f9fa;
+            color: var(--dark);
+            line-height: 1.6;
         }
 
-        h1 {
-            font-size: 2.5em;
-            color: #333;
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .back-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.25rem;
+            border-radius: 50px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.2);
+        }
+
+        .analytics-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            background-color: white;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .analytics-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header {
+            background-color: white;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 1.25rem 1.5rem;
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .kpi-card {
+            padding: 1.5rem;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
             text-align: center;
-            margin-bottom: 30px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
         }
 
-        h2 {
-            color: #333;
-            font-size: 1.8em;
-            margin-bottom: 20px;
-            text-align: center;
+        .kpi-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
 
-        .section {
-            padding-top: 20px;
-            padding-bottom: 50px;
-            margin: 40px 0;
-            border-radius: 15px;
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
-            background: #ffffff;
-            border: 1px solid #c5cae9; /* Subtle blue border */
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0.5rem 0;
         }
 
-        .section p {
-            font-size: 1.1em;
-            color: #333;
-            text-align: center;
-            margin-bottom: 20px;
+        .kpi-label {
+            font-size: 0.95rem;
+            color: var(--gray);
+            font-weight: 500;
         }
 
         .chart-container {
             position: relative;
-            margin: 0 auto;
-            padding: 20px;
+            height: 350px;
             width: 100%;
-            max-width: 600px;
-            border-radius: 10px;
-            background: rgba(0, 0, 0, 0.05);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 1rem 0;
         }
 
-        canvas {
-            display: block;
-            width: 100% !important;
-            height: auto !important;
-            border-radius: 10px;
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
         }
 
-        /* Responsive Design */
-        @media (max-width: 1024px) {
-            h1 {
-                font-size: 2.2em;
-            }
+        .data-table th, .data-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
 
-            h2 {
-                font-size: 1.6em;
-            }
+        .data-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--primary);
+        }
 
-            .section {
-                padding: 15px;
-            }
+        .data-table tr:hover {
+            background-color: #f1f3f5;
+        }
 
-            .chart-container {
-                max-width: 500px;
-            }
+        .btn-primary {
+            background-color: var(--primary);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.2);
+        }
+
+        .badge-count {
+            background-color: var(--accent);
+            color: white;
+            border-radius: 50px;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
         }
 
         @media (max-width: 768px) {
-            h1 {
-                font-size: 2em;
+            .dashboard-container {
+                padding: 1.5rem;
             }
-
-            h2 {
-                font-size: 1.4em;
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
             }
-
-            .section {
-                padding: 15px;
+            
+            .dashboard-title {
+                font-size: 1.8rem;
             }
-
-            .section p {
-                font-size: 1em;
+            
+            .kpi-grid {
+                grid-template-columns: 1fr;
             }
-
+            
             .chart-container {
-                max-width: 90%;
+                height: 300px;
             }
         }
 
-        @media (max-width: 480px) {
-            h1 {
-                font-size: 1.8em;
+        /* Animation for cards */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
             }
-
-            h2 {
-                font-size: 1.2em;
-            }
-
-            .section {
-                padding: 10px;
-            }
-
-            .section p {
-                font-size: 0.9em;
-            }
-
-            .chart-container {
-                max-width: 100%;
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
         }
 
-        /* Hover effects for sections */
-        .section:hover {
-            transform: scale(1.05);
-            transition: transform 0.3s ease-in-out;
+        .analytics-card {
+            animation: fadeInUp 0.6s ease forwards;
         }
+
+        /* Delay animations for each card */
+        .analytics-card:nth-child(1) { animation-delay: 0.1s; }
+        .analytics-card:nth-child(2) { animation-delay: 0.2s; }
+        .analytics-card:nth-child(3) { animation-delay: 0.3s; }
+        .analytics-card:nth-child(4) { animation-delay: 0.4s; }
     </style>
-  
-
 </head>
 <body>
-    <a href="javascript:window.history.back();" class="btn btn-secondary mt-4"> <i class="bi bi-arrow-left-circle"></i> Previous Page</a>
-    <div class="container">
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1 class="dashboard-title"><i class="bi bi-bar-chart-line"></i> Vision Analytics</h1>
+            <a href="javascript:window.history.back();" class="btn back-btn">
+                <i class="bi bi-arrow-left"></i> Back
+            </a>
+        </div>
 
-        <h1>Analytics</h1>
-        <div class="section">
-            <h2>Financial Overview</h2>
-            
-            <p><strong>💰 Total Income:</strong> ₹<%= totalIncome.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %> 💸</p>
-            <p><strong>Average Selling Price:</strong> ₹<%= avgSellingPrice.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></p>
-            
-            <div class="chart-container">
-                <canvas id="financialOverviewChart"></canvas>
+        <!-- Financial Overview Section -->
+        <div class="analytics-card">
+            <div class="card-header">
+                <i class="bi bi-cash-stack"></i> Financial Performance
             </div>
-            
-            <!-- Add Monthly Income Page Button -->
-            <div style="text-align: center; margin-top: 20px;">
-                <a href="/monthly-income" style="text-decoration: none;">
-                    <button style="background-color: #42a5f5; color: white; padding: 10px 20px; font-size: 16px; border: none; border-radius: 5px; cursor: pointer;">
-                        View Monthly Income
-                    </button>
-                </a>
+            <div class="card-body">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Total Revenue</div>
+                        <div class="kpi-value">₹<%= totalIncome.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></div>
+                        <div><i class="bi bi-currency-rupee"></i> All-time sales</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-label">Average Order Value</div>
+                        <div class="kpi-value">₹<%= avgSellingPrice.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></div>
+                        <div><i class="bi bi-graph-up"></i> Per transaction</div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="financialChart"></canvas>
+                </div>
+                
+                <div class="text-center mt-3">
+                    <a href="/monthly-income" class="btn btn-primary">
+                        <i class="bi bi-calendar-week"></i> View Monthly Breakdown
+                    </a>
+                </div>
             </div>
         </div>
-        
-        
 
-  <!-- Gender Distribution Section -->
-  <div class="section">
-      <h2>Gender Distribution</h2>
-      <div class="chart-container">
-          <canvas id="genderChart"></canvas>
-      </div>
-  </div>
+        <!-- Customer Insights Section -->
+        <div class="analytics-card">
+            <div class="card-header">
+                <i class="bi bi-people-fill"></i> Customer Demographics
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="genderChart"></canvas>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Gender</th>
+                                <th>Customers</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <%
+                                const totalCustomers = maleCount + femaleCount + otherCount;
+                                const malePercent = totalCustomers > 0 ? ((maleCount / totalCustomers) * 100).toFixed(1) : 0;
+                                const femalePercent = totalCustomers > 0 ? ((femaleCount / totalCustomers) * 100).toFixed(1) : 0;
+                                const otherPercent = totalCustomers > 0 ? ((otherCount / totalCustomers) * 100).toFixed(1) : 0;
+                            %>
+                            <tr>
+                                <td><i class="bi bi-gender-male" style="color: var(--primary);"></i> Male</td>
+                                <td><%= maleCount %></td>
+                                <td><%= malePercent %>%</td>
+                            </tr>
+                            <tr>
+                                <td><i class="bi bi-gender-female" style="color: var(--accent);"></i> Female</td>
+                                <td><%= femaleCount %></td>
+                                <td><%= femalePercent %>%</td>
+                            </tr>
+                            <tr>
+                                <td><i class="bi bi-gender-trans" style="color: var(--secondary);"></i> Other</td>
+                                <td><%= otherCount %></td>
+                                <td><%= otherPercent %>%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
 
-  <!-- Lens Type Sales Section -->
-  <div class="section">
-      <h2 class=" mt-3 mb-5">Lens Type Sales</h2>
-      <div class="chart-container">
-          <canvas id="lensTypeChart"></canvas>
-      </div>
-  </div>
-
-  <!-- Specs Type Distribution Section -->
-  <div class="section">
-      <h2 class="mt-3 mb-5">Specs Type Distribution</h2>
-      <div class="chart-container">
-          <canvas id="specsTypeChart"></canvas>
-      </div>
-  </div>
-
-
+        <!-- Product Performance Section -->
+        <div class="analytics-card">
+            <div class="card-header">
+                <i class="bi bi-eyeglasses"></i> Product Analytics
+            </div>
+            <div class="card-body">
+                <ul class="nav nav-tabs" id="productTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="lens-tab" data-bs-toggle="tab" data-bs-target="#lens-tab-pane" type="button" role="tab">
+                            Lens Types <span class="badge-count"><%= lensTypeCount.filter(l => l._id).length %></span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs-tab-pane" type="button" role="tab">
+                            Eyewear Types <span class="badge-count"><%= specsTypeCount.filter(s => s._id).length %></span>
+                        </button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content" id="productTabsContent">
+                    <div class="tab-pane fade show active" id="lens-tab-pane" role="tabpanel">
+                        <div class="chart-container mt-3">
+                            <canvas id="lensChart"></canvas>
+                        </div>
+                        
+                        <div class="table-responsive mt-3">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Lens Type</th>
+                                        <th>Units Sold</th>
+                                        <th>Percentage</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <%
+                                        const totalLensSales = lensTypeCount.reduce((sum, lens) => sum + (lens.count || 0), 0);
+                                        lensTypeCount.filter(lens => lens._id).forEach(lens => {
+                                            const percent = totalLensSales > 0 ? ((lens.count / totalLensSales) * 100).toFixed(1) : 0;
+                                    %>
+                                    <tr>
+                                        <td><%= lens._id %></td>
+                                        <td><%= lens.count %></td>
+                                        <td><%= percent %>%</td>
+                                    </tr>
+                                    <% }); %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="specs-tab-pane" role="tabpanel">
+                        <div class="chart-container mt-3">
+                            <canvas id="specsChart"></canvas>
+                        </div>
+                        
+                        <div class="table-responsive mt-3">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Eyewear Type</th>
+                                        <th>Units Sold</th>
+                                        <th>Percentage</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <%
+                                        const totalSpecsSales = specsTypeCount.reduce((sum, spec) => sum + (spec.count || 0), 0);
+                                        specsTypeCount.filter(spec => spec._id).forEach(spec => {
+                                            const percent = totalSpecsSales > 0 ? ((spec.count / totalSpecsSales) * 100).toFixed(1) : 0;
+                                    %>
+                                    <tr>
+                                        <td><%= spec._id %></td>
+                                        <td><%= spec.count %></td>
+                                        <td><%= percent %>%</td>
+                                    </tr>
+                                    <% }); %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
-      <script>
-        // Financial Overview Bar Chart with Enhanced Styling
-        const financialOverviewCtx = document.getElementById('financialOverviewChart').getContext('2d');
-        const gradient = financialOverviewCtx.createLinearGradient(0, 0, 0, 400);
-        gradient.addColorStop(0, '#42a5f5');
-        gradient.addColorStop(1, '#66bb6a');
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Helper function to safely parse JSON data
+        function parseData(data) {
+            try {
+                return JSON.parse(data);
+            } catch (e) {
+                console.error("Error parsing data:", e);
+                return [];
+            }
+        }
 
-        new Chart(financialOverviewCtx, {
+        // Financial Chart - Bar Chart
+        const financialCtx = document.getElementById('financialChart').getContext('2d');
+        const financialChart = new Chart(financialCtx, {
             type: 'bar',
             data: {
-                labels: ['Total Income', 'Avg Selling Price'],
+                labels: ['Total Revenue', 'Average Order Value'],
                 datasets: [{
-                    label: 'Financial Overview',
+                    label: 'Amount (₹)',
                     data: [<%= totalIncome %>, <%= avgSellingPrice %>],
-                    backgroundColor: gradient,
-                    borderRadius: 15,
-                    borderWidth: 2,
-                    borderColor: '#ffffff',
-                    hoverBackgroundColor: '#1e88e5',
-                    hoverBorderColor: '#000000',
-                    hoverBorderWidth: 3
+                    backgroundColor: [
+                        'rgba(67, 97, 238, 0.7)',
+                        'rgba(76, 201, 240, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(67, 97, 238, 1)',
+                        'rgba(76, 201, 240, 1)'
+                    ],
+                    borderWidth: 1,
+                    borderRadius: 8
                 }]
             },
             options: {
                 responsive: true,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        backgroundColor: 'rgba(0,0,0,0.7)',
-                        titleColor: '#ffffff',
-                        bodyColor: '#ffffff',
-                        callbacks: { label: ctx => `₹ ${ctx.raw.toFixed(2)}` }
-                    }
-                },
-                scales: {
-                    x: {
-                        title: {
-                            display: true,
-                            text: 'Metrics',
-                            font: { size: 16, weight: 'bold', family: 'Arial', color: '#333' }
-                        },
-                        grid: { display: false }
-                    },
-                    y: {
-                        title: {
-                            display: true,
-                            text: 'Amount (₹)',
-                            font: { size: 16, weight: 'bold', family: 'Arial', color: '#333' }
-                        },
-                        grid: { borderColor: '#ddd', borderWidth: 1 },
-                        ticks: {
-                            beginAtZero: true,
-                            font: { size: 14, family: 'Arial', weight: 'bold', color: '#333' }
-                        }
-                    }
-                },
-                animation: {
-                    duration: 1000,
-                    easing: 'easeOutQuad'
-                }
-            }
-        });
-
-        // Gender Distribution Pie Chart
-        const genderCtx = document.getElementById('genderChart').getContext('2d');
-        new Chart(genderCtx, {
-            type: 'pie',
-            data: {
-                labels: ['Male', 'Female', 'Other'],
-                datasets: [{
-                    label: 'Gender Distribution',
-                    data: [<%= maleCount %>, <%= femaleCount %>, <%= otherCount %>],
-                    backgroundColor: ['#42a5f5', '#f06292', '#ffca28'],
-                    hoverOffset: 4
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: { position: 'top' },
-                }
-            }
-        });
-// Lens Type Sales Bar Chart
-        const lensTypeCtx = document.getElementById('lensTypeChart').getContext('2d');
-
-        // Raw data fetched dynamically
-        const lensRawData = <%- JSON.stringify(lensTypeCount) %>;
-
-        // Filter out null, empty, or zero values
-        const filteredLensData = lensRawData.filter(lens => lens._id && lens.count > 0);
-
-        // Extract labels and data after filtering
-        const lensLabels = filteredLensData.map(lens => lens._id);
-        const lensData = filteredLensData.map(lens => lens.count);
-
-        // Generate gradient colors for the chart bars
-        const lensColors = lensData.map(() => {
-            const gradient = lensTypeCtx.createLinearGradient(0, 0, 0, 400);
-            gradient.addColorStop(0, '#a2c2e2'); // Light Blue
-            gradient.addColorStop(0.5, '#5d89c2'); // Medium Blue
-            gradient.addColorStop(1, '#1e3c72'); // Dark Blue
-            return gradient;
-        });
-
-        // Render the chart
-        new Chart(lensTypeCtx, {
-            type: 'line',
-            data: {
-                labels: lensLabels,
-                datasets: [{
-                    label: 'Lens Type Sales',
-                    data: lensData,
-                    backgroundColor: lensColors,
-                    borderRadius: 15,
-                    borderWidth: 2,
-                    borderColor: '#0303fc',
-                    hoverBorderColor: '#000000',
-                    hoverBorderWidth: 3
-                }]
-            },
-            options: {
-                responsive: true,
+                maintainAspectRatio: false,
                 plugins: {
                     legend: { display: false },
                     tooltip: {
                         callbacks: {
-                            label: ctx => `${ctx.raw} sold`
+                            label: function(context) {
+                                return '₹' + context.raw.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '₹' + value.toLocaleString('en-IN');
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Gender Chart - Doughnut Chart
+        const genderCtx = document.getElementById('genderChart').getContext('2d');
+        const genderChart = new Chart(genderCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Male', 'Female', 'Other'],
+                datasets: [{
+                    data: [<%= maleCount %>, <%= femaleCount %>, <%= otherCount %>],
+                    backgroundColor: [
+                        'rgba(67, 97, 238, 0.7)',
+                        'rgba(247, 37, 133, 0.7)',
+                        'rgba(76, 201, 240, 0.7)'
+                    ],
+                    borderWidth: 1,
+                    hoverOffset: 20
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { 
+                        position: 'right',
+                        labels: {
+                            padding: 20,
+                            usePointStyle: true,
+                            font: {
+                                size: 13
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const percent = total > 0 ? (context.raw / total * 100).toFixed(1) : 0;
+                                return `${context.label}: ${context.raw} (${percent}%)`;
+                            }
+                        }
+                    }
+                },
+                cutout: '65%'
+            }
+        });
+
+        // Lens Type Chart - Horizontal Bar Chart
+        const lensCtx = document.getElementById('lensChart').getContext('2d');
+        
+        // Create lens data arrays safely
+        const lensLabels = [
+            <% lensTypeCount.filter(l => l._id).forEach((lens, index) => { %>
+                '<%= lens._id %>'<%= index < lensTypeCount.filter(l => l._id).length - 1 ? ',' : '' %>
+            <% }); %>
+        ];
+        
+        const lensData = [
+            <% lensTypeCount.filter(l => l._id).forEach((lens, index) => { %>
+                <%= lens.count %><%= index < lensTypeCount.filter(l => l._id).length - 1 ? ',' : '' %>
+            <% }); %>
+        ];
+
+        const lensChart = new Chart(lensCtx, {
+            type: 'bar',
+            data: {
+                labels: lensLabels,
+                datasets: [{
+                    label: 'Units Sold',
+                    data: lensData,
+                    backgroundColor: [
+                        'rgba(67, 97, 238, 0.7)',
+                        'rgba(111, 99, 236, 0.7)',
+                        'rgba(59, 149, 255, 0.7)',
+                        'rgba(39, 125, 161, 0.7)'
+                    ],
+                    borderWidth: 1,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `${context.raw} units sold`;
+                            }
                         }
                     }
                 },
                 scales: {
                     x: { 
-                        title: { display: true, text: 'Lens Types' },
-                        ticks: { color: '#000' }
+                        beginAtZero: true,
+                        grid: {
+                            display: false
+                        }
                     },
-                    y: { 
-                        title: { display: true, text: 'Sales Count' },
-                        ticks: { color: '#000', stepSize: 45 }
+                    y: {
+                        grid: {
+                            display: false
+                        }
                     }
                 }
             }
         });
 
-        // Specs Type Distribution Doughnut Chart
-const specsTypeCtx = document.getElementById('specsTypeChart').getContext('2d');
-const specsLabels = <%- JSON.stringify(specsTypeCount.map(spec => spec._id)) %>;
-const specsData = <%- JSON.stringify(specsTypeCount.map(spec => spec.count)) %>;
+        // Specs Type Chart - Bar Chart
+        const specsCtx = document.getElementById('specsChart').getContext('2d');
+        
+        // Create specs data arrays safely
+        const specsLabels = [
+            <% specsTypeCount.filter(s => s._id).forEach((spec, index) => { %>
+                '<%= spec._id %>'<%= index < specsTypeCount.filter(s => s._id).length - 1 ? ',' : '' %>
+            <% }); %>
+        ];
+        
+        const specsData = [
+            <% specsTypeCount.filter(s => s._id).forEach((spec, index) => { %>
+                <%= spec.count %><%= index < specsTypeCount.filter(s => s._id).length - 1 ? ',' : '' %>
+            <% }); %>
+        ];
 
-// Define an expanded array of vibrant, appealing colors for each section
-const vibrantColors = [
-    '#1e88e5', // Blue
-    '#ab47bc', // Purple
-    '#ff7043', // Coral
-    '#0288d1', // Deep Blue
-    '#7e57c2', // Light Purple
-    '#00bcd4', // Cyan
-    '#8e24aa', // Magenta
-    '#43a047', // Green
-    '#ff9800', // Orange
-    '#f44336', // Bright Red
-    '#3f51b5', // Indigo
-    '#c2185b', // Pink
-    '#009688', // Teal
-    '#ffeb3b', // Yellow
-    '#9c27b0', // Deep Purple
-    '#607d8b'  // Blue-Grey
-];
+        const specsChart = new Chart(specsCtx, {
+            type: 'bar',
+            data: {
+                labels: specsLabels,
+                datasets: [{
+                    label: 'Units Sold',
+                    data: specsData,
+                    backgroundColor: [
+                        'rgba(247, 37, 133, 0.7)',
+                        'rgba(248, 150, 30, 0.7)',
+                        'rgba(239, 35, 60, 0.7)'
+                    ],
+                    borderWidth: 1,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `${context.raw} units sold`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            display: false
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
 
-// Create the doughnut chart with different vibrant colors for each section
-new Chart(specsTypeCtx, {
-    type: 'doughnut',
-    data: {
-        labels: specsLabels,
-        datasets: [{
-            data: specsData,
-            backgroundColor: vibrantColors.slice(0, specsData.length),  // Use the first 'n' vibrant colors
-            hoverOffset: 4  // Slight offset on hover for better visual effect
-        }]
-    },
-    options: {
-        responsive: true,
-        plugins: {
-            legend: { position: 'top' }
-        }
-    }
-});
+        // Resize charts when tab changes
+        document.getElementById('lens-tab').addEventListener('shown.bs.tab', function() {
+            lensChart.resize();
+        });
 
+        document.getElementById('specs-tab').addEventListener('shown.bs.tab', function() {
+            specsChart.resize();
+        });
     </script>
 </body>
 </html>

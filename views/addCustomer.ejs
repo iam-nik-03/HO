@@ -3,66 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Add Customer | OptiVision</title>
+  <title>Add New Customer</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --primary-color: #4361ee;
-      --secondary-color: #3f37c9;
-      --accent-color: #4895ef;
-      --light-bg: #f8f9fa;
-      --dark-text: #212529;
-      --light-text: #6c757d;
-      --success-color: #4cc9f0;
-      --warning-color: #f72585;
-      --border-radius: 12px;
-      --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-    }
+  --primary-color: #3b82f6;  /* Blue-500 */
+  --secondary-color: #1e3a8a;  /* Blue-900 */
+  --accent-color: #93c5fd;  /* Blue-300 */
+  --light-bg: #f0f6ff;
+  --dark-text: #1e293b;
+  --light-text: #64748b;
+  --danger-color: #ef4444;  /* Red-500 */
+  --border-radius: 12px;
+  --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --transition: all 0.3s ease;
+}
+
 
     body {
-      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+      background-color: #f0f3f5;
       font-family: 'Poppins', sans-serif;
       color: var(--dark-text);
-      min-height: 100vh;
-      padding: 20px;
-      animation: fadeIn 0.6s ease-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
     }
 
     .form-container {
       max-width: 1000px;
-      margin: 30px auto;
+      margin: 40px auto;
       background: white;
       border-radius: var(--border-radius);
       box-shadow: var(--box-shadow);
       overflow: hidden;
-      animation: slideUp 0.8s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      animation: fadeIn 0.6s ease-out;
     }
 
-    @keyframes slideUp {
-      from { 
-        transform: translateY(50px);
-        opacity: 0;
-      }
-      to { 
-        transform: translateY(0);
-        opacity: 1;
-      }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .form-header {
-      background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
       color: white;
       padding: 25px 30px;
-      position: relative;
+      text-align: center;
     }
 
     .form-header h2 {
@@ -71,35 +57,20 @@
       font-size: 1.8rem;
       display: flex;
       align-items: center;
+      justify-content: center;
     }
 
     .form-header h2 i {
-      margin-right: 12px;
-      font-size: 1.5rem;
+      margin-right: 15px;
     }
 
     .form-body {
       padding: 30px;
     }
 
-    .section-title {
-      color: var(--primary-color);
-      font-weight: 600;
-      margin: 25px 0 15px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #f0f0f0;
-      display: flex;
-      align-items: center;
-    }
-
-    .section-title i {
-      margin-right: 10px;
-      font-size: 1.2rem;
-    }
-
     .form-label {
       font-weight: 500;
-      color: var(--dark-text);
+      color: var(--secondary-color);
       margin-bottom: 8px;
       display: flex;
       align-items: center;
@@ -107,8 +78,7 @@
 
     .form-label i {
       margin-right: 8px;
-      font-size: 0.9rem;
-      color: var(--light-text);
+      color: var(--primary-color);
     }
 
     .form-control, .form-select {
@@ -116,98 +86,84 @@
       border-radius: 8px;
       border: 1px solid #e0e0e0;
       transition: var(--transition);
-      box-shadow: none;
-      height: auto;
+      margin-bottom: 20px;
     }
 
     .form-control:focus, .form-select:focus {
-      border-color: var(--accent-color);
-      box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.15);
-    }
-
-    .input-group-text {
-      background-color: #f8f9fa;
-      border-radius: 8px 0 0 8px;
-    }
-
-    .eye-section {
-      background-color: #f8fafc;
-      border-radius: var(--border-radius);
-      padding: 20px;
-      margin-bottom: 20px;
-      border: 1px solid #e2e8f0;
-    }
-
-    .eye-section-title {
-      font-weight: 600;
-      color: var(--secondary-color);
-      margin-bottom: 15px;
-      display: flex;
-      align-items: center;
-    }
-
-    .eye-section-title i {
-      margin-right: 10px;
-      color: var(--accent-color);
-    }
-
-    .btn-submit {
-      background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-      border: none;
-      padding: 12px 30px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      border-radius: 8px;
-      transition: var(--transition);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
-    }
-
-    .btn-submit:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
-    }
-
-    .btn-submit i {
-      margin-right: 8px;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.25rem rgba(42, 157, 143, 0.15);
     }
 
     .btn-back {
-      background: white;
+      background-color: white;
       color: var(--primary-color);
       border: 1px solid var(--primary-color);
       padding: 10px 20px;
-      border-radius: 8px;
+      border-radius: var(--border-radius);
       font-weight: 500;
       transition: var(--transition);
       display: inline-flex;
       align-items: center;
+      margin-bottom: 20px;
     }
 
     .btn-back:hover {
-      background: #f0f4ff;
-      color: var(--secondary-color);
+      background-color: #f0f4ff;
     }
 
     .btn-back i {
       margin-right: 8px;
     }
 
-    .form-footer {
+    .prescription-section {
+      background-color: #f8fafc;
+      border-radius: var(--border-radius);
+      padding: 20px;
+      margin-bottom: 25px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .section-title {
+      color: var(--secondary-color);
+      font-weight: 600;
+      margin-bottom: 15px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-top: 30px;
-      padding-top: 20px;
-      border-top: 1px solid #eee;
+    }
+
+    .section-title i {
+      margin-right: 10px;
+      color: var(--primary-color);
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-weight: 600;
+      border-radius: var(--border-radius);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 20px;
+      width: 100%;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(42, 157, 143, 0.3);
+    }
+
+    .btn-submit i {
+      margin-right: 8px;
     }
 
     /* Custom select dropdown arrow */
     select {
       appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236c757d' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%232a9d8f' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 12px center;
       background-size: 16px;
@@ -216,185 +172,104 @@
     /* Responsive adjustments */
     @media (max-width: 768px) {
       .form-container {
-        margin: 15px auto;
+        margin: 20px auto;
       }
       
       .form-body {
         padding: 20px;
       }
       
-      .eye-section {
-        padding: 15px;
+      .btn-submit {
+        width: 100%;
       }
-      
-      .form-footer {
-        flex-direction: column-reverse;
-        gap: 15px;
-      }
-    }
-
-    /* Animation for form sections */
-    .form-section {
-      animation: fadeInSection 0.5s ease-out forwards;
-      opacity: 0;
-    }
-
-    @keyframes fadeInSection {
-      to {
-        opacity: 1;
-      }
-    }
-
-    /* Generate sequential delays for sections */
-    .form-section:nth-child(1) { animation-delay: 0.2s; }
-    .form-section:nth-child(2) { animation-delay: 0.3s; }
-    .form-section:nth-child(3) { animation-delay: 0.4s; }
-    .form-section:nth-child(4) { animation-delay: 0.5s; }
-    .form-section:nth-child(5) { animation-delay: 0.6s; }
-    .form-section:nth-child(6) { animation-delay: 0.7s; }
-    .form-section:nth-child(7) { animation-delay: 0.8s; }
-    .form-section:nth-child(8) { animation-delay: 0.9s; }
-
-    /* Custom radio buttons */
-    .form-check-input:checked {
-      background-color: var(--primary-color);
-      border-color: var(--primary-color);
-    }
-
-    /* Floating labels effect */
-    .floating-label-group {
-      position: relative;
-      margin-bottom: 20px;
-    }
-
-    .floating-label {
-      position: absolute;
-      top: 12px;
-      left: 15px;
-      color: var(--light-text);
-      transition: var(--transition);
-      pointer-events: none;
-      background: white;
-      padding: 0 5px;
-      font-size: 0.9rem;
-    }
-
-    .form-control:focus ~ .floating-label,
-    .form-control:not(:placeholder-shown) ~ .floating-label {
-      top: -10px;
-      left: 10px;
-      font-size: 0.75rem;
-      color: var(--primary-color);
-      background: white;
-    }
-
-    /* Tooltip styling */
-    .info-tooltip {
-      color: var(--light-text);
-      margin-left: 5px;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .info-tooltip:hover {
-      color: var(--primary-color);
-    }
-
-    /* Custom range slider */
-    .form-range::-webkit-slider-thumb {
-      background: var(--primary-color);
-    }
-
-    .form-range::-moz-range-thumb {
-      background: var(--primary-color);
-    }
-
-    .form-range::-ms-thumb {
-      background: var(--primary-color);
     }
   </style>
 </head>
 <body>
   <div class="form-container">
     <div class="form-header">
-      <h2><i class="bi bi-person-plus-fill"></i> New Customer Registration</h2>
+      <h2><i class="bi bi-person-plus"></i> Add New Customer</h2>
     </div>
 
-    <form action="/add-customer" method="POST" class="form-body">
-      <!-- Navigation Back Button -->
-      <div class="mb-4">
-        <button type="button" onclick="window.history.back();" class="btn-back">
-          <i class="bi bi-arrow-left"></i> Back
-        </button>
-      </div>
+    <div class="form-body">
+      <button type="button" onclick="window.history.back();" class="btn-back">
+        <i class="bi bi-arrow-left"></i> Back
+      </button>
 
-      <!-- Basic Information Section -->
-      <div class="form-section">
-        <h4 class="section-title"><i class="bi bi-person-vcard"></i> Personal Information</h4>
-        
+      <form action="/add-customer" method="POST">
+        <!-- Basic Information -->
         <div class="row">
-          <div class="col-md-6 mb-3">
+          <div class="col-md-6">
             <label for="name" class="form-label"><i class="bi bi-person"></i> Full Name</label>
-            <input type="text" class="form-control" id="name" name="name" placeholder="John Doe" required>
+            <input type="text" class="form-control" id="name" name="name" placeholder="Customer's full name" required>
           </div>
-          
-          <div class="col-md-6 mb-3">
+          <div class="col-md-6">
             <label for="mobNumber" class="form-label"><i class="bi bi-phone"></i> Mobile Number</label>
-            <div class="input-group">
-              <span class="input-group-text">+91</span>
-              <input type="tel" class="form-control" id="mobNumber" name="mobNumber" placeholder="9876543210" required>
-            </div>
+            <input type="text" class="form-control" id="mobNumber" name="mobNumber" placeholder="Mobile number" required>
           </div>
         </div>
 
         <div class="row">
-          <div class="col-md-6 mb-3">
+          <div class="col-md-6">
             <label for="gender" class="form-label"><i class="bi bi-gender-ambiguous"></i> Gender</label>
             <select class="form-select" id="gender" name="gender" required>
               <option value="" selected disabled>Select Gender</option>
               <option value="Male">Male</option>
               <option value="Female">Female</option>
               <option value="Other">Other</option>
-              <option value="Prefer not to say">Prefer not to say</option>
             </select>
           </div>
-          
-          
+          <div class="col-md-6">
+            <label for="reference" class="form-label"><i class="bi bi-person-badge"></i> Reference</label>
+            <input type="text" class="form-control" id="reference" name="reference" value="" placeholder="Reference">
+          </div>
         </div>
-      </div>
 
-      <!-- Eyewear Selection Section -->
-      <div class="form-section">
-        <h4 class="section-title"><i class="bi bi-eyeglasses"></i> Eyewear Selection</h4>
-        
+        <!-- Eyewear Selection -->
         <div class="row">
-          <div class="col-md-6 mb-3">
-            <label for="specsType" class="form-label"><i class="bi bi-box-seam"></i> Frame Type</label>
+          <div class="col-md-6">
+            <label for="specsType" class="form-label"><i class="bi bi-eyeglasses"></i> Frame Type</label>
             <select class="form-select" id="specsType" name="specsType">
               <option value="" selected disabled>Select Frame Type</option>
               <optgroup label="Popular Styles">
                 <option value="Full-Rim">Full-Rim</option>
                 <option value="Supra">Supra</option>
                 <option value="TR90">TR90</option>
-                <option value="Frameless">Frameless</option>
+                <option value="S TR90">S TR90</option>
+                <option value="Rect SteelLock">Rect SteelLock</option>
+                <option value="P Rect String">P Rect String</option>
+                <option value="Scratch-Resistant">Scratch-Resistant</option>
+                <option value="Premium CAcetate">Premium CAcetate</option>
               </optgroup>
               <optgroup label="Shape-Based Styles">
                 <option value="Rectangular">Rectangular</option>
                 <option value="Square">Square</option>
                 <option value="Round">Round</option>
+                <option value="Oval">Oval</option>
+                <option value="Cat Eye">Cat Eye</option>
+                <option value="Round Cateye">Round Cateye</option>
+                <option value="Square Cateye">Square Cateye</option>
+                <option value="Hexagon">Hexagon</option>
                 <option value="Aviator">Aviator</option>
                 <option value="Wayfarer">Wayfarer</option>
+                <option value="Fancy Dbl Bridge">Fancy Double Bridge</option>
+                <option value="Pre Metal">Pre Metal</option>
+                <option value="Frameless">Frameless</option>
               </optgroup>
-              <optgroup label="Specialty Styles">
+              <optgroup label="Specialty Frames">
+                <option value="Transparent">Transparent</option>
                 <option value="Sunglasses">Sunglasses</option>
                 <option value="Sports">Sports</option>
-                <option value="Safety Googgle">Safety Goggle</option>
-                <option value="Kid Flex">Kid Flex</option>
+              </optgroup>
+              <optgroup label="Brands & Types">
+                <option value="Indian Frame">Indian Frame</option>
+                <option value="CEAT IND Frame">CEAT IND Frame</option>
+                <option value="ReadyMade Supra">ReadyMade Supra</option>
+                <option value="ReadyMade Supra S.V">ReadyMade Supra S.V</option>
               </optgroup>
             </select>
           </div>
-          
-          <div class="col-md-6 mb-3">
+          <div class="col-md-6">
             <label for="lensType" class="form-label"><i class="bi bi-circle-square"></i> Lens Type</label>
             <select class="form-select" id="lensType" name="lensType" required>
               <option value="" selected disabled>Select Lens Type</option>
@@ -402,228 +277,161 @@
                 <option value="CR Hardcoat">CR Hardcoat</option>
                 <option value="CRPG">CRPG</option>
               </optgroup>
-              <optgroup label="Premium Lenses">
+              <optgroup label="Anti-Reflective & Blue Light">
                 <option value="Anti-Clare">Anti-Glare</option>
                 <option value="Blue Block">Blue Block</option>
                 <option value="Blue Block Anti-Fog">Blue Block Anti-Fog</option>
+                <option value="BlueBlock+PG">BlueBlock+PG</option>
               </optgroup>
               <optgroup label="Progressive Lenses">
                 <option value="Prog CRHD">Prog CRHD</option>
                 <option value="Prog CRPG">Prog CRPG</option>
                 <option value="Prog ARC">Prog ARC</option>
+                <option value="Prog BlueBlock">Prog BlueBlock</option>
+                <option value="Prog BlueBlock + PG">Prog BlueBlock + PG</option>
+                <option value="Prog Poly BlueBlock">Prog Poly BlueBlock</option>
+              </optgroup>
+              <optgroup label="Polycarbonate Lenses">
+                <option value="Poly CRHD">Poly CRHD</option>
+                <option value="Poly CRPG">Poly CRPG</option>
+                <option value="Poly ARC">Poly ARC</option>
+                <option value="Poly BlueCut">Poly BlueCut</option>
+                <option value="Poly Prog BlueCut+PG">Poly Prog BlueCut+PG</option>
               </optgroup>
             </select>
           </div>
         </div>
-      </div>
-<!-- Right Eye Prescription -->
-<div class="form-section">
-  <div class="eye-section">
-    <h5 class="eye-section-title"><i class="bi bi-eye-fill"></i> Right Eye Prescription</h5>
 
-    <div class="row">
-      <div class="col-md-6">
-        <h6 class="text-muted mb-3"><i class="bi bi-arrow-right-circle"></i> Distance Vision</h6>
-        <div class="row">
-          <div class="col-md-4 mb-3">
-            <label class="form-label">Sph</label>
-            <select class="form-select sph-dropdown" name="re_dist.sph"></select>
-          </div>
-          <div class="col-md-4 mb-3">
-            <label class="form-label">Cyl</label>
-            <select class="form-select cyl-dropdown" name="re_dist.cyl"></select>
-          </div>
-          <div class="col-md-4 mb-3">
-            <label class="form-label">Axis</label>
-            <input type="number" class="form-control" name="re_dist.axis" placeholder="0-180" min="0" max="180">
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6">
-        <h6 class="text-muted mb-3"><i class="bi bi-book"></i> Near Vision</h6>
-        <div class="row">
-          <div class="col-md-4 mb-3">
-            <label class="form-label">Sph</label>
-            <select class="form-select sph-dropdown" name="re_near.sph"></select>
-          </div>
-          <div class="col-md-4 mb-3">
-            <label class="form-label">Cyl</label>
-            <select class="form-select cyl-dropdown" name="re_near.cyl"></select>
-          </div>
-          <div class="col-md-4 mb-3">
-            <label class="form-label">Axis</label>
-            <input type="number" class="form-control" name="re_near.axis" placeholder="0-180" min="0" max="180">
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Left Eye Prescription -->
-<div class="form-section">
-  <div class="eye-section">
-    <h5 class="eye-section-title"><i class="bi bi-eye"></i> Left Eye Prescription</h5>
-
-    <div class="row">
-      <div class="col-md-6">
-        <h6 class="text-muted mb-3"><i class="bi bi-arrow-right-circle"></i> Distance Vision</h6>
-        <div class="row">
-          <div class="col-md-4 mb-3">
-            <label class="form-label">Sph</label>
-            <select class="form-select sph-dropdown" name="le_dist.sph"></select>
-          </div>
-          <div class="col-md-4 mb-3">
-            <label class="form-label">Cyl</label>
-            <select class="form-select cyl-dropdown" name="le_dist.cyl"></select>
-          </div>
-          <div class="col-md-4 mb-3">
-            <label class="form-label">Axis</label>
-            <input type="number" class="form-control" name="le_dist.axis" placeholder="0-180" min="0" max="180">
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6">
-        <h6 class="text-muted mb-3"><i class="bi bi-book"></i> Near Vision</h6>
-        <div class="row">
-          <div class="col-md-4 mb-3">
-            <label class="form-label">Sph</label>
-            <select class="form-select sph-dropdown" name="le_near.sph"></select>
-          </div>
-          <div class="col-md-4 mb-3">
-            <label class="form-label">Cyl</label>
-            <select class="form-select cyl-dropdown" name="le_near.cyl"></select>
-          </div>
-          <div class="col-md-4 mb-3">
-            <label class="form-label">Axis</label>
-            <input type="number" class="form-control" name="le_near.axis" placeholder="0-180" min="0" max="180">
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- SlimSelect CSS & JS -->
-<link href="https://cdn.jsdelivr.net/npm/slim-select@2.6.1/dist/slimselect.min.css" rel="stylesheet" />
-<script src="https://cdn.jsdelivr.net/npm/slim-select@2.6.1/dist/slimselect.min.js"></script>
-
-<script>
-  function generateDropdownOptions(min, max, step) {
-    let options = `<option value="">Select</option>`;
-    for (let value = min; value <= max; value += step) {
-      const fixed = value.toFixed(2);
-      options += `<option value="${fixed}">${fixed}</option>`;
-    }
-    return options;
-  }
-
-  function populateDropdowns() {
-    const sphDropdowns = document.querySelectorAll('select.sph-dropdown');
-    const cylDropdowns = document.querySelectorAll('select.cyl-dropdown');
-
-    const sphOptions = generateDropdownOptions(-12, 12, 0.25);
-    const cylOptions = generateDropdownOptions(-6, 6, 0.25);
-
-    // Populate SPH
-    sphDropdowns.forEach(dropdown => {
-      dropdown.innerHTML = sphOptions;
-    });
-
-    // Populate CYL
-    cylDropdowns.forEach(dropdown => {
-      dropdown.innerHTML = cylOptions;
-    });
-
-    // Initialize SlimSelect for all
-    document.querySelectorAll('select.sph-dropdown, select.cyl-dropdown').forEach(dropdown => {
-      new SlimSelect({
-        select: dropdown,
-        settings: {
-          searchPlaceholder: 'Search prescription...',
-          searchText: 'No results',
-          searchingText: 'Searching...'
-        }
-      });
-    });
-  }
-
-  document.addEventListener('DOMContentLoaded', populateDropdowns);
-</script>
-
-      <!-- Additional Information -->
-      <div class="form-section">
-        <h4 class="section-title"><i class="bi bi-receipt"></i> Order Details</h4>
-        
-        <div class="row">
-          <div class="col-md-6 mb-3">
-            <label for="mrp" class="form-label"><i class="bi bi-tag"></i> MRP</label>
-            <div class="input-group">
-              <span class="input-group-text">₹</span>
-              <input type="number" class="form-control" id="mrp" name="mrp" placeholder="Enter amount" required>
+      <!-- Eye Prescription Section -->
+<h3 class="section-title mt-3 mb-3"><i class="bi bi-eyeglasses"></i>  Eye Prescription </h3>
+        <div class="prescription-section">
+         
+          <h4 class="section-title"><i class="bi bi-eye-fill"></i> Right Eye Prescription</h4>
+          <div class="row">
+            <div class="col-md-6">
+              <h5><i class="bi bi-arrow-right"></i> Distance Vision</h5>
+              <div class="row">
+                <div class="col-md-4">
+                  <label>Sph</label>
+                  <select class="form-select sph-dropdown" name="re_dist.sph"></select>
+                </div>
+                <div class="col-md-4">
+                  <label>Cyl</label>
+                  <select class="form-select cyl-dropdown" name="re_dist.cyl"></select>
+                </div>
+                <div class="col-md-4">
+                  <label>Axis</label>
+                  <input type="number" class="form-control" name="re_dist.axis" placeholder="0-180" min="0" max="180">
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <h5><i class="bi bi-book"></i> Near Vision</h5>
+              <div class="row">
+                <div class="col-md-4">
+                  <label>Sph</label>
+                  <select class="form-select sph-dropdown" name="re_near.sph"></select>
+                </div>
+                <div class="col-md-4">
+                  <label>Cyl</label>
+                  <select class="form-select cyl-dropdown" name="re_near.cyl"></select>
+                </div>
+                <div class="col-md-4">
+                  <label>Axis</label>
+                  <input type="number" class="form-control" name="re_near.axis" placeholder="0-180" min="0" max="180">
+                </div>
+              </div>
             </div>
           </div>
-          
-          <div class="col-md-6 mb-3">
-            <label for="reference" class="form-label"><i class="bi bi-person-badge"></i> Reference (Optional)</label>
-            <input type="text" class="form-control" id="reference" name="reference" placeholder="Salesperson name or code">
+        </div>
+
+        <div class="prescription-section">
+          <h4 class="section-title"><i class="bi bi-eye"></i> Left Eye Prescription</h4>
+          <div class="row">
+            <div class="col-md-6">
+              <h5><i class="bi bi-arrow-right"></i> Distance Vision</h5>
+              <div class="row">
+                <div class="col-md-4">
+                  <label>Sph</label>
+                  <select class="form-select sph-dropdown" name="le_dist.sph"></select>
+                </div>
+                <div class="col-md-4">
+                  <label>Cyl</label>
+                  <select class="form-select cyl-dropdown" name="le_dist.cyl"></select>
+                </div>
+                <div class="col-md-4">
+                  <label>Axis</label>
+                  <input type="number" class="form-control" name="le_dist.axis" placeholder="0-180" min="0" max="180">
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <h5><i class="bi bi-book"></i> Near Vision</h5>
+              <div class="row">
+                <div class="col-md-4">
+                  <label>Sph</label>
+                  <select class="form-select sph-dropdown" name="le_near.sph"></select>
+                </div>
+                <div class="col-md-4">
+                  <label>Cyl</label>
+                  <select class="form-select cyl-dropdown" name="le_near.cyl"></select>
+                </div>
+                <div class="col-md-4">
+                  <label>Axis</label>
+                  <input type="number" class="form-control" name="le_near.axis" placeholder="0-180" min="0" max="180">
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        
-        <div class="mb-3">
-          <label for="notes" class="form-label"><i class="bi bi-pencil-square"></i> Additional Notes</label>
-          <textarea class="form-control" id="notes" name="notes" rows="2" placeholder="Any special instructions..."></textarea>
-        </div>
-      </div>
 
-      <!-- Form Footer with Submit Button -->
-      <div class="form-footer">
-        <button type="button" onclick="window.history.back();" class="btn-back">
-          <i class="bi bi-x-circle"></i> Cancel
+        <!-- Pricing -->
+        <div class="row">
+          <div class="col-md-6">
+            <label for="mrp" class="form-label"><i class="bi bi-tag"></i> MRP</label>
+            <input type="number" class="form-control" id="mrp" name="mrp" placeholder="Enter amount" required>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-submit">
+          <i class="bi bi-save"></i> Save Customer
         </button>
-        
-        <button type="submit" class="btn btn-primary btn-submit">
-          <i class="bi bi-check-circle"></i> Submit Order
-        </button>
-      </div>
-    </form>
+      </form>
+    </div>
   </div>
 
   <script>
-   
-    // Add input masking for phone number
-    document.getElementById('mobNumber').addEventListener('input', function(e) {
-      let value = e.target.value.replace(/\D/g, '');
-      if (value.length > 10) value = value.substring(0, 10);
-      e.target.value = value;
-    });
-
-    // Add form validation before submission
-    document.querySelector('form').addEventListener('submit', function(e) {
-      const phone = document.getElementById('mobNumber').value;
-      if (phone.length !== 10) {
-        e.preventDefault();
-        alert('Please enter a valid 10-digit mobile number');
-        document.getElementById('mobNumber').focus();
+    // Function to generate options for Sph and Cyl dropdowns
+    function generateDropdownOptions() {
+      let options = '<option value="" selected disabled>Select</option>';
+      
+      // Generate negative values from -15.00 to -0.25
+      for (let i = -15.00; i <= -0.25; i += 0.25) {
+        options += `<option value="${i.toFixed(2)}">${i.toFixed(2)}</option>`;
       }
       
-      // Additional validation can be added here
-    });
-
-    // Add animation to form sections as they come into view
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = 1;
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.form-section').forEach(section => {
-      observer.observe(section);
-    });
+      // Add 0.00 option
+      options += '<option value="0.00">0.00 (Plano)</option>';
+      
+      // Generate positive values from +0.25 to +15.00
+      for (let i = 0.25; i <= 15.00; i += 0.25) {
+        options += `<option value="${i.toFixed(2)}">+${i.toFixed(2)}</option>`;
+      }
+      
+      return options;
+    }
+  
+    // Populate all dropdowns on page load
+    function populateDropdowns() {
+      const sphDropdowns = document.querySelectorAll('.sph-dropdown');
+      const cylDropdowns = document.querySelectorAll('.cyl-dropdown');
+      const options = generateDropdownOptions();
+      sphDropdowns.forEach(dropdown => dropdown.innerHTML = options);
+      cylDropdowns.forEach(dropdown => dropdown.innerHTML = options);
+    }
+  
+    document.addEventListener('DOMContentLoaded', populateDropdowns);
   </script>
 </body>
 </html>
