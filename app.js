@@ -17,7 +17,7 @@ app.use("/", analyticsRoutes);
 // MongoDB connection
 mongoose
   // .connect("mongodb://127.0.0.1:27017/opticalShopDBCamp",
-  .connect("mongodb://127.0.0.1:27017/opticalShopDB", {
+  .connect("mongodb://127.0.0.1:27017/opticalShop", {
     useNewUrlParser: true,
     useUnifiedTopology: true,
   })

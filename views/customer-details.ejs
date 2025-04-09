@@ -4,281 +4,428 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Customer Details</title>
+  <title><%= customer.name %> | Customer Details</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* Custom Styles */
-body {
-  background-color: #eaeff1; /* Softer background color */
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
+    :root {
+      --primary-color: #4361ee;
+      --secondary-color: #3f37c9;
+      --accent-color: #4895ef;
+      --light-bg: #f8f9fa;
+      --dark-text: #212529;
+      --light-text: #6c757d;
+      --success-color: #4cc9f0;
+      --warning-color: #f72585;
+      --border-radius: 12px;
+      --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
 
-.container {
-  background-color: #ffffff;
-  padding: 25px 35px;
-  border-radius: 12px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-  max-width: 1100px;
-  margin: 50px auto;
-}
+    body {
+      background-color: #f5f7fa;
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark-text);
+      padding: 20px;
+    }
 
-h2 {
-  color: #0056b3;
-  font-weight: bold;
-  text-align: center;
-  margin-bottom: 20px;
-}
+    .details-container {
+      max-width: 1200px;
+      margin: 30px auto;
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      overflow: hidden;
+      animation: fadeIn 0.6s ease-out;
+    }
 
-.table th,
-.table td {
-  vertical-align: middle;
-  text-align: left;
-  padding: 12px;
-}
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-.table th {
-  background-color: #0056b3;
-  color: white;
-}
+    .details-header {
+      background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+      color: white;
+      padding: 25px 30px;
+      position: relative;
+    }
 
-.table td {
-  background-color: #f2f9ff;
-}
+    .details-header h2 {
+      margin: 0;
+      font-weight: 600;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+    }
 
-.btn-back {
-  background-color: #0056b3;
-  color: white;
-  border-radius: 8px;
-  padding: 10px 18px;
-  text-decoration: none;
-  font-weight: bold;
-  display: inline-block;
-  margin-top: 20px;
-}
+    .details-header h2 i {
+      margin-right: 15px;
+    }
 
-.btn-back:hover {
-  background-color: #004494;
-}
+    .details-body {
+      padding: 30px;
+    }
 
-.prescription-table th,
-.prescription-table td {
-  text-align: center;
-}
+    .section-title {
+      color: var(--primary-color);
+      font-weight: 600;
+      margin: 25px 0 20px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+    }
 
-.prescription-table th {
-  background-color: #0056b3;
-  color: white;
-}
+    .section-title i {
+      margin-right: 12px;
+      font-size: 1.3rem;
+    }
 
-.prescription-table td {
-  background-color: #f2f9ff;
-}
+    .info-card {
+      background-color: white;
+      border-radius: var(--border-radius);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      margin-bottom: 25px;
+      overflow: hidden;
+    }
 
-#x {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 25px 0;
-  background-color: #ffffff;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
-}
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
 
-#x th,
-#x td {
-  padding: 10px;
-  text-align: center;
-  border: 1px solid #ced4da;
-}
+    .info-table th {
+      background-color: #f8fafc;
+      color: var(--primary-color);
+      font-weight: 600;
+      text-align: left;
+      padding: 15px 20px;
+      width: 30%;
+      border-bottom: 1px solid #e2e8f0;
+    }
 
-#x th {
-  background-color: #0056b3;
-  color: white;
-  font-weight: bold;
-}
+    .info-table td {
+      padding: 15px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      background-color: white;
+    }
 
-#x tr:hover {
-  background-color: #004494;
-  color: #ffffff;
-}
+    .info-table tr:last-child th,
+    .info-table tr:last-child td {
+      border-bottom: none;
+    }
 
-.hover-reveal {
-  position: relative;
-  cursor: pointer; /* Indicates interactivity */
-}
+    .prescription-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 25px 0;
+      background-color: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+    }
 
-.hidden-content {
-  display: none; /* Hidden until hover */
-}
+    .prescription-table th {
+      background-color: var(--primary-color);
+      color: white;
+      font-weight: 500;
+      padding: 15px;
+      text-align: center;
+    }
 
-.hover-reveal:hover .hidden-content {
-  display: inline; /* Show the hidden text when hovered */
-}
+    .prescription-table td {
+      padding: 15px;
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+    }
 
-/* Button styles for better responsiveness */
-.btn-success,
-.btn-warning,
-.btn-secondary,
-.btn-danger {
-  border-radius: 5px;
-  transition: background-color 0.2s ease-in-out;
-}
+    .prescription-table tr:last-child td {
+      border-bottom: none;
+    }
 
-.btn-success:hover {
-  background-color: #008c46;
-}
+    .prescription-table tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
 
-.btn-warning:hover {
-  background-color: #e0a800;
-}
+    .prescription-table tr:hover td {
+      background-color: #f0f4ff;
+    }
 
-.btn-secondary:hover {
-  background-color: #545b62;
-}
+    .btn-action {
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-weight: 500;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-.btn-danger:hover {
-  background-color: #c82333;
-}
+    .btn-action i {
+      margin-right: 8px;
+    }
 
-/* Responsive design */
-@media (max-width: 768px) {
-  .container {
-    padding: 20px;
-    margin: 20px;
-  }
+    .btn-back {
+      background-color: white;
+      color: var(--primary-color);
+      border: 1px solid var(--primary-color);
+    }
 
-  h2 {
-    font-size: 1.8rem;
-  }
+    .btn-back:hover {
+      background-color: #f0f4ff;
+    }
 
-  #x th,
-  #x td {
-    font-size: 0.9rem;
-  }
+    .btn-edit {
+      background-color: var(--accent-color);
+      color: white;
+      box-shadow: 0 4px 15px rgba(72, 149, 239, 0.3);
+    }
 
-  .btn-back {
-    padding: 8px 15px;
-  }
+    .btn-edit:hover {
+      background-color: #3a7bc8;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(72, 149, 239, 0.4);
+    }
 
-  .table th,
-  .table td {
-    padding: 8px;
-  }
-}
+    .btn-delete {
+      background-color: #f72585;
+      color: white;
+      box-shadow: 0 4px 15px rgba(247, 37, 133, 0.2);
+    }
 
+    .btn-delete:hover {
+      background-color: #d91a6d;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(247, 37, 133, 0.3);
+    }
+
+    .pin-form {
+      background-color: #fff9fb;
+      border-radius: var(--border-radius);
+      padding: 25px;
+      margin-top: 20px;
+      border: 1px solid #ffeef2;
+    }
+
+    .form-control {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 0.25rem rgba(72, 149, 239, 0.15);
+    }
+
+    .badge-pill {
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .timestamp {
+      font-size: 0.9rem;
+      color: var(--light-text);
+    }
+
+    .action-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 25px;
+    }
+
+    @media (max-width: 768px) {
+      .details-container {
+        margin: 15px auto;
+      }
+      
+      .details-body {
+        padding: 20px;
+      }
+      
+      .info-table th, 
+      .info-table td,
+      .prescription-table th,
+      .prescription-table td {
+        padding: 12px 15px;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .btn-action {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 
-<body class="container mt-5">
- <div class="div">
-  <a href="/" class="btn btn-success"> <i class="bi bi-arrow-left-circle"></i> Back to Home</a>
-  <a href="/edit-customer/<%= customer._id %>" class="btn btn-warning  float-end"> <i class="bi bi-pencil-square"></i> Edit Customer</a>
- </div>
+<body>
+  <div class="details-container">
+    <div class="details-header">
+      <h2><i class="bi bi-person-badge"></i> Customer Details</h2>
+    </div>
 
- 
-  <h2 class="mb-5 mt-5">Customer Details</h2>
-
-    <!-- Customer Information Table -->
-    <table class="table table-bordered">
-      <tr>
-        <th>Name</th>
-        <td><%= customer.name %></td>
-      </tr>
-      <tr>
-        <th>Gender</th>
-        <td><%= customer.gender %></td>
-      </tr>
-      <tr>
-        <th>Mobile Number</th>
-        <td><%= customer.mobNumber %></td>
-      </tr>
-      <tr>
-        <th>Reference</th>
-        <td><%= customer.reference %></td>
-      </tr>
-      <tr>
-        <th>Specs Type</th>
-        <td ><%= customer.specsType %></td>
-      </tr>
-      <tr>
-        <th>Lens Type</th>
-        <td><%= customer.lensType %></td>
-      </tr>
-      <tr>
-        <th>MRP</th>
-        <td class="hover-reveal">
-          <span class="hidden-content">₹<%= customer.mrp %></span>
-        </td>
-      </tr>
-      
-    </table>
-<!-- Eye Prescription Data -->
-    <h3 class="mt-5">Eye Prescription</h3>
-    <table id="x">
-      <tr>
-        <th>Eye</th>
-        <th>Type</th>
-        <th>Sph</th>
-        <th>Cyl</th>
-        <th>Axis</th>
-      </tr>
-      <!-- Right Eye Distance -->
-      <tr>
-        <td rowspan="2">Right Eye</td>
-        <td>Distance</td>
-        <td><%= customer.re_dist.sph %></td>
-        <td><%= customer.re_dist.cyl %></td>
-        <td><%= customer.re_dist.axis %></td>
-      </tr>
-      <!-- Right Eye Near -->
-      <tr>
-        <td>Near</td>
-        <td><%= customer.re_near.sph %></td>
-        <td><%= customer.re_near.cyl %></td>
-        <td><%= customer.re_near.axis %></td>
-      </tr>
-      <!-- Left Eye Distance -->
-      <tr>
-        <td rowspan="2">Left Eye</td>
-        <td>Distance</td>
-        <td><%= customer.le_dist.sph %></td>
-        <td><%= customer.le_dist.cyl %></td>
-        <td><%= customer.le_dist.axis %></td>
-      </tr>
-      <!-- Left Eye Near -->
-      <tr>
-        <td>Near</td>
-        <td><%= customer.le_near.sph %></td>
-        <td><%= customer.le_near.cyl %></td>
-        <td><%= customer.le_near.axis %></td>
-      </tr>
-    </table>
-
-    <!-- Timestamp Information -->
-    <h4 class="mt-5">Timestamp Information</h4>
-    <table class="table table-bordered ">
-      <tr>
-        <th>Created At</th>
-        <td><%= new Date(customer.createdAt).toLocaleString() %></td>
-      </tr>
-      <tr>
-        <th>Last Updated</th>
-        <td><%= new Date(customer.updatedAt).toLocaleString() %></td>
-      </tr>
-    </table>
-
-    <!-- Back Button -->
-    <a href="javascript:window.history.back();" class="btn btn-secondary mt-4"> <i class="bi bi-arrow-left-circle"></i> Back to Customer List</a>
-
-    <!-- Delete Button with Pin Confirmation -->
-    <h4 class="mt-5">Delete Customer</h4>
-    <form action="/delete-customer/<%= customer._id %>" method="POST" class="mt-3">
-      <div class="mb-3">
-        <label for="pin" class="form-label">Enter Pin to Delete Customer</label>
-        <input type="password" name="pin" id="pin" class="form-control" required placeholder="Enter deletion pin">
+    <div class="details-body">
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <a href="/" class="btn btn-action btn-back">
+          <i class="bi bi-arrow-left-circle"></i> Back to Home
+        </a>
+        <a href="/edit-customer/<%= customer._id %>" class="btn btn-action btn-edit">
+          <i class="bi bi-pencil-square"></i> Edit Customer
+        </a>
       </div>
-      <button type="submit" class="btn btn-danger"> <i class="bi bi-trash"></i> Delete Customer</button>
-    </form>
+
+      <!-- Customer Information Card -->
+      <div class="info-card">
+        <table class="info-table">
+          <tr>
+            <th>Name</th>
+            <td><%= customer.name %></td>
+          </tr>
+          <tr>
+            <th>Gender</th>
+            <td>
+              <span class="badge bg-primary badge-pill">
+                <%= customer.gender %>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th>Mobile Number</th>
+            <td>
+              <a href="tel:<%= customer.mobNumber %>" class="text-decoration-none">
+                <i class="bi bi-telephone"></i> <%= customer.mobNumber %>
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <th>Reference</th>
+            <td><%= customer.reference || 'N/A' %></td>
+          </tr>
+          <tr>
+            <th>Frame Type</th>
+            <td><%= customer.specsType %></td>
+          </tr>
+          <tr>
+            <th>Lens Type</th>
+            <td><%= customer.lensType %></td>
+          </tr>
+          <tr>
+            <th>MRP</th>
+            <td>
+              <span class="fw-bold text-success">
+                ₹<%= customer.mrp.toLocaleString('en-IN') %>
+              </span>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Eye Prescription Section -->
+      <h3 class="section-title"><i class="bi bi-eyeglasses"></i> Eye Prescription</h3>
+      <div class="info-card">
+        <table class="prescription-table">
+          <thead>
+            <tr>
+              <th>Eye</th>
+              <th>Type</th>
+              <th>Sph</th>
+              <th>Cyl</th>
+              <th>Axis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Right Eye Distance -->
+            <tr>
+              <td rowspan="2" class="fw-bold">Right Eye</td>
+              <td>Distance</td>
+              <td><%= customer.re_dist.sph %></td>
+              <td><%= customer.re_dist.cyl %></td>
+              <td><%= customer.re_dist.axis %></td>
+            </tr>
+            <!-- Right Eye Near -->
+            <tr>
+              <td>Near</td>
+              <td><%= customer.re_near.sph %></td>
+              <td><%= customer.re_near.cyl %></td>
+              <td><%= customer.re_near.axis %></td>
+            </tr>
+            <!-- Left Eye Distance -->
+            <tr>
+              <td rowspan="2" class="fw-bold">Left Eye</td>
+              <td>Distance</td>
+              <td><%= customer.le_dist.sph %></td>
+              <td><%= customer.le_dist.cyl %></td>
+              <td><%= customer.le_dist.axis %></td>
+            </tr>
+            <!-- Left Eye Near -->
+            <tr>
+              <td>Near</td>
+              <td><%= customer.le_near.sph %></td>
+              <td><%= customer.le_near.cyl %></td>
+              <td><%= customer.le_near.axis %></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Timestamp Information -->
+      <h3 class="section-title"><i class="bi bi-clock-history"></i> Timestamps</h3>
+      <div class="info-card">
+        <table class="info-table">
+          <tr>
+            <th>Created At</th>
+            <td>
+              <span class="timestamp">
+                <i class="bi bi-calendar-plus"></i> <%= new Date(customer.createdAt).toLocaleString() %>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <th>Last Updated</th>
+            <td>
+              <span class="timestamp">
+                <i class="bi bi-arrow-repeat"></i> <%= new Date(customer.updatedAt).toLocaleString() %>
+              </span>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Delete Customer Section -->
+      <h3 class="section-title text-danger"><i class="bi bi-exclamation-triangle"></i> Danger Zone</h3>
+      <div class="pin-form">
+        <form action="/delete-customer/<%= customer._id %>" method="POST">
+          <div class="mb-3">
+            <label for="pin" class="form-label fw-bold">Enter PIN to confirm deletion</label>
+            <input type="password" name="pin" id="pin" class="form-control" 
+                   required placeholder="Enter security PIN" autocomplete="off">
+            <div class="form-text text-danger mt-2">
+              <i class="bi bi-info-circle"></i> This action cannot be undone. All customer data will be permanently deleted.
+            </div>
+          </div>
+          <div class="d-flex justify-content-end">
+            <a href="javascript:window.history.back();" class="btn btn-action btn-back me-3">
+              <i class="bi bi-arrow-left-circle"></i> Cancel
+            </a>
+            <button type="submit" class="btn btn-action btn-delete">
+              <i class="bi bi-trash"></i> Delete Customer
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
