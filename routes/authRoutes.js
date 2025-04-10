@@ -53,45 +53,36 @@ router.get('/verify-2fa', (req, res) => {
   }
 });
 
-// 2FA Verification Handler
-router.post('/verify-2fa', [
-  check('token').notEmpty().withMessage('Verification code is required')
-], async (req, res) => {
-  const errors = validationResult(req);
-  if (!errors.isEmpty()) {
-    req.flash('error', errors.array()[0].msg);
-    return res.redirect('/auth/verify-2fa');
-  }
-
-  try {
-    const verified = speakeasy.totp.verify({
-      secret: req.session.temp2FASecret,
-      encoding: 'base32',
-      token: req.body.token,
-      window: 1
-    });
-
-    if (verified) {
-      // Save 2FA secret to user if it's their first time
-      if (!req.user.twoFactorSecret) {
-        req.user.twoFactorSecret = req.session.temp2FASecret;
-        await req.user.save();
-      }
+router.get('/verify-2fa', (req, res) => {
+    // Generate QR code only if user is setting up 2FA for the first time
+    if (req.user && !req.user.twoFactorSecret) {
+      const secret = speakeasy.generateSecret({ name: `YourApp:${req.user.email}` });
       
-      req.session.twoFactorVerified = true;
-      delete req.session.temp2FASecret;
-      return res.redirect('/');
+      // Generate QR code as data URL
+      QRCode.toDataURL(secret.otpauth_url, (err, qrCode) => {
+        if (err) {
+          console.error('QR code generation failed:', err);
+          return res.redirect('/auth/login');
+        }
+        
+        // Save the secret temporarily (you'll save it permanently after verification)
+        req.session.temp2FASecret = secret.base32;
+        
+        // Render the template with both secret and QR code
+        res.render('auth/verify-2fa', { 
+          qrCode, 
+          secret: secret.base32,
+          user: req.user 
+        });
+      });
     } else {
-      req.flash('error', 'Invalid verification code');
-      return res.redirect('/auth/verify-2fa');
+      // For regular 2FA verification (not initial setup)
+      res.render('auth/verify-2fa', { 
+        qrCode: null, // Explicitly set to null when not needed
+        user: req.user 
+      });
     }
-  } catch (err) {
-    console.error(err);
-    req.flash('error', 'Error verifying code');
-    return res.redirect('/auth/verify-2fa');
-  }
-});
-
+  });
 // Biometric Verification Page
 router.get('/verify-biometric', (req, res) => {
   if (!req.isAuthenticated() || !req.session.twoFactorVerified) {
