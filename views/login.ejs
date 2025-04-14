@@ -3,324 +3,306 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VisionPlus | Optical Management System</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>HARSHU OPTICALS | Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     :root {
-      --primary: #3a5a8a;       /* Deep blue for optical professionalism */
-      --secondary: #ff7e5f;     /* Coral accent */
-      --accent: #6d8cc0;        /* Lighter blue for highlights */
-      --light: #f8f9fa;
-      --dark: #2c3e50;
-      --success: #28a745;
-      --danger: #dc3545;
-      --text-light: #ecf0f1;
-    }
-    
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+      --electric-blue: #00b4ff;
+      --neon-blue: #0066ff;
+      --cyber-blue: #0095ff;
+      --glow-blue: #00e1ff;
     }
     
     body {
-      font-family: 'Poppins', sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      background: linear-gradient(135deg, #000428, #004e92);
       min-height: 100vh;
-      background-image: url('https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      position: relative;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
     }
-    
-    body::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(42, 67, 101, 0.85);
-      z-index: 0;
-    }
-    
-    .login-container {
-      width: 100%;
-      max-width: 440px;
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: 16px;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
-      overflow: hidden;
-      margin: 20px;
-      position: relative;
-      z-index: 1;
-      backdrop-filter: blur(5px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      transform-style: preserve-3d;
-      perspective: 1000px;
-    }
-    
-    .login-header {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: white;
-      padding: 30px;
-      text-align: center;
-      position: relative;
-      clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
-    }
-    
-    .login-header h2 {
-      font-weight: 600;
-      font-size: 26px;
-      letter-spacing: 0.5px;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    }
-    
-    .login-header p {
-      font-weight: 300;
-      font-size: 14px;
-      opacity: 0.9;
-      margin-top: 5px;
-    }
-    
-    .login-body {
-      padding: 35px;
-    }
-    
-    .logo {
-      width: 90px;
-      height: 90px;
-      margin: -65px auto 20px;
-      display: block;
-      background: white;
+
+    /* Floating Icons */
+    .floating-icon {
+      position: fixed;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      padding: 15px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-      border: 3px solid white;
-      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      background: rgba(0, 180, 255, 0.2);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(0, 180, 255, 0.4);
+      z-index: 1;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(0, 180, 255, 0.2);
+    }
+    
+    .floating-icon:hover {
+      background: var(--electric-blue);
+      transform: scale(1.1);
+      box-shadow: 0 0 15px var(--electric-blue);
+    }
+    
+    .location-icon { bottom: 20px; left: 20px; }
+    .instagram-icon { top: 20px; right: 20px; }
+    .facebook-icon { top: 70px; right: 20px; }
+    .whatsapp-icon { bottom: 20px; right: 20px; }
+
+    /* Rest of your existing CSS */
+    .login-container {
+      max-width: 420px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 180, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(5px);
+      background: rgba(255, 255, 255, 0.1);
       z-index: 2;
     }
     
-    .logo img {
-      width: 100%;
-      height: auto;
+    .login-header {
+      background: linear-gradient(135deg, var(--electric-blue), var(--neon-blue));
+      clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+      padding-bottom: 3rem !important;
     }
     
-    .form-group {
-      margin-bottom: 22px;
-      position: relative;
+    .logo {
+      width: 80px;
+      height: 80px;
+      margin-top: -50px;
+      border: 3px solid white;
+      background: linear-gradient(45deg, var(--cyber-blue), var(--glow-blue));
+      box-shadow: 0 0 15px rgba(0, 225, 255, 0.5);
+      transition: all 0.3s ease;
     }
     
-    .form-group label {
-      display: block;
-      margin-bottom: 8px;
-      font-weight: 500;
-      color: var(--dark);
-      font-size: 14px;
+    .logo:hover {
+      transform: scale(1.1) rotate(10deg);
+      box-shadow: 0 0 25px rgba(0, 225, 255, 0.8);
     }
     
     .form-control {
-      width: 100%;
-      padding: 14px 45px 14px 15px;
-      border: 1px solid #e0e5eb;
-      border-radius: 8px;
-      font-size: 15px;
-      transition: all 0.3s;
-      background-color: #f9f9f9;
+      border: 2px solid rgba(0, 180, 255, 0.3);
+      background: rgba(255, 255, 255, 0.8);
+      transition: all 0.3s ease;
     }
     
     .form-control:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(58, 90, 138, 0.15);
-      outline: none;
-      background-color: white;
+      border-color: var(--electric-blue);
+      box-shadow: 0 0 0 3px rgba(0, 180, 255, 0.2);
+      background: white;
     }
     
-    .input-icon {
-      position: absolute;
-      right: 15px;
-      top: 40px;
-      color: #95a5a6;
-      font-size: 16px;
-    }
-    
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 14px;
+    .btn-login {
+      background: linear-gradient(to right, var(--electric-blue), var(--neon-blue));
       border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s;
-      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
     }
     
-    .btn-primary {
-      background: linear-gradient(to right, var(--primary), var(--accent));
-      color: white;
-      box-shadow: 0 4px 15px rgba(58, 90, 138, 0.3);
-    }
-    
-    .btn-primary:hover {
-      background: linear-gradient(to right, #2d476f, #5a7cb5);
+    .btn-login:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(58, 90, 138, 0.4);
+      box-shadow: 0 5px 15px rgba(0, 102, 255, 0.4);
     }
     
-    .btn-primary:active {
+    .btn-login:active {
       transform: translateY(0);
     }
     
-    .error-message {
-      background: #f8d7da;
-      color: var(--danger);
-      padding: 12px 15px;
-      border-radius: 8px;
-      margin-bottom: 20px;
-      font-size: 14px;
-      border-left: 4px solid var(--danger);
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .btn-login::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        to bottom right,
+        rgba(255, 255, 255, 0.3),
+        rgba(255, 255, 255, 0)
+      );
+      transform: rotate(30deg);
+      transition: all 0.3s ease;
     }
     
-    .error-message i {
-      font-size: 16px;
-    }
-    
-    .forgot-password {
-      text-align: right;
-      margin-top: -15px;
-      margin-bottom: 25px;
-    }
-    
-    .forgot-password a {
-      color: #7f8c8d;
-      font-size: 13px;
-      text-decoration: none;
-      transition: all 0.3s;
-      font-weight: 500;
-    }
-    
-    .forgot-password a:hover {
-      color: var(--primary);
-      text-decoration: underline;
-    }
-    
-    .footer-text {
-      text-align: center;
-      margin-top: 25px;
-      color: #7f8c8d;
-      font-size: 13px;
-      line-height: 1.5;
+    .btn-login:hover::after {
+      left: 100%;
     }
     
     .eye-icon {
-      position: absolute;
-      right: 15px;
-      top: 40px;
       cursor: pointer;
-      color: #95a5a6;
-      font-size: 16px;
-      z-index: 3;
+      color: var(--neon-blue);
+      transition: all 0.3s ease;
     }
     
-    .remember-me {
-      display: flex;
-      align-items: center;
-      margin-bottom: 20px;
+    .eye-icon:hover {
+      color: var(--glow-blue);
+      transform: scale(1.1);
     }
     
-    .remember-me input {
-      margin-right: 10px;
+    .forgot-link {
+      color: var(--glow-blue) !important;
+      text-decoration: none;
+      transition: all 0.3s ease;
     }
     
-    .remember-me label {
-      font-size: 14px;
-      color: #7f8c8d;
-      cursor: pointer;
+    .forgot-link:hover {
+      color: white !important;
+      text-shadow: 0 0 5px rgba(0, 225, 255, 0.8);
     }
     
-    @media (max-width: 480px) {
+    .footer-text {
+      color: rgba(255, 255, 255, 0.7);
+      text-shadow: 0 0 5px rgba(0, 180, 255, 0.3);
+    }
+    
+    @media (max-width: 576px) {
       .login-container {
-        margin: 15px;
+        margin: 0 15px;
       }
-      
-      .login-body {
-        padding: 25px;
-      }
-      
-      .logo {
-        width: 80px;
-        height: 80px;
-        margin: -60px auto 15px;
+      .floating-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
       }
     }
   </style>
 </head>
-<body>
-  <div class="login-container">
-    <div class="login-header">
-      <h2>VisionPlus Pro</h2>
-      <p>Optical Shop Management System</p>
+<body class="d-flex justify-content-center align-items-center p-3">
+ <!-- Floating Icons - Large Size -->
+<a href="https://maps.app.goo.gl/TqGmoC6jovhUqDVK8" 
+class="floating-icon location-icon" 
+title="Our Location"
+target="_blank"
+rel="noopener noreferrer">
+<i class="fas fa-map-marker-alt fa-2x"></i>
+</a>
+<a href="#" 
+class="floating-icon instagram-icon" 
+title="Instagram"
+target="_blank"
+rel="noopener noreferrer">
+<i class="fab fa-instagram fa-2x"></i>
+</a>
+<a href="#" 
+class="floating-icon facebook-icon" 
+title="Facebook"
+target="_blank"
+rel="noopener noreferrer">
+<i class="fab fa-facebook-f fa-2x"></i>
+</a>
+<a href="#" 
+class="floating-icon whatsapp-icon" 
+title="WhatsApp"
+target="_blank"
+rel="noopener noreferrer">
+<i class="fab fa-whatsapp fa-2x"></i>
+</a>
+
+<style>
+/* Floating Icons - Large Size */
+.floating-icon {
+ position: fixed;
+ width: 70px;  /* Increased from 40px */
+ height: 70px; /* Increased from 40px */
+ border-radius: 50%;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: white;
+ background: rgba(0, 180, 255, 0.3); /* Slightly more visible */
+ backdrop-filter: blur(5px);
+ border: 2px solid rgba(0, 180, 255, 0.6); /* Thicker border */
+ z-index: 1;
+ transition: all 0.3s ease;
+ box-shadow: 0 0 15px rgba(0, 180, 255, 0.4); /* Stronger shadow */
+}
+
+.floating-icon:hover {
+ background: #00b4ff;
+ transform: scale(1.15); /* Slightly larger hover effect */
+ box-shadow: 0 0 25px #00b4ff;
+}
+
+.location-icon { bottom: 25px; left: 25px; }
+.instagram-icon { top: 25px; right: 25px; }
+.facebook-icon { top: 110px; right: 25px; } /* Increased spacing */
+.whatsapp-icon { bottom: 25px; right: 25px; }
+
+@media (max-width: 576px) {
+ .floating-icon {
+   width: 60px;
+   height: 60px;
+   font-size: 1.5rem !important; /* Ensures icons stay large on mobile */
+ }
+ .facebook-icon { top: 95px; } /* Adjusted for mobile */
+}
+</style>
+
+  <!-- Login Container -->
+  <div class="login-container w-100">
+    <div class="login-header text-white text-center p-4">
+      <h2 class="mb-1 fw-bold">HARSHU OPTICALS</h2>
+      <p class="mb-0">Next-Gen Optical Experience</p>
     </div>
     
-    <div class="login-body">
-      <div class="logo">
-        <!-- Optical glasses icon -->
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="var(--primary)">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2-9V8c0-.55-.45-1-1-1s-1 .45-1 1v3c0 .55.45 1 1 1s1-.45 1-1zm6 0V8c0-.55-.45-1-1-1s-1 .45-1 1v3c0 .55.45 1 1 1s1-.45 1-1zm-2 5c0-1.1-.9-2-2-2s-2 .9-2 2v1h4v-1z"/>
-        </svg>
+    <div class="p-4">
+      <div class="logo rounded-circle mx-auto d-flex justify-content-center align-items-center">
+        <i class="fas fa-glasses fs-3 text-white"></i>
       </div>
       
       <% if (error) { %>
-        <div class="error-message">
-          <i class="fas fa-exclamation-circle"></i>
+        <div class="alert alert-danger d-flex align-items-center mb-3">
+          <i class="fas fa-exclamation-circle me-2"></i>
           <span><%= error %></span>
         </div>
       <% } %>
       
       <form action="/login" method="POST">
-        <div class="form-group">
-          <label for="username">Username</label>
-          <input type="text" id="username" name="username" class="form-control" placeholder="Enter your username" required>
-          <i class="fas fa-user input-icon"></i>
+        <div class="mb-3 position-relative">
+          <label for="username" class="form-label fw-medium text-white">Username</label>
+          <div class="input-group">
+            <input type="text" class="form-control" id="username" name="username" placeholder="Enter username" required>
+            <span class="input-group-text bg-transparent border-0">
+              <i class="fas fa-user text-primary"></i>
+            </span>
+          </div>
         </div>
         
-        <div class="form-group">
-          <label for="password">Password</label>
-          <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
-          <i class="fas fa-lock input-icon"></i>
-          <span class="eye-icon" onclick="togglePassword()"><i class="far fa-eye"></i></span>
+        <div class="mb-3 position-relative">
+          <label for="password" class="form-label fw-medium text-white">Password</label>
+          <div class="input-group">
+            <input type="password" class="form-control" id="password" name="password" placeholder="Enter password" required>
+            <span class="input-group-text bg-transparent border-0 eye-icon" onclick="togglePassword()">
+              <i class="far fa-eye"></i>
+            </span>
+          </div>
         </div>
         
-        <div class="remember-me">
-          <input type="checkbox" id="remember" name="remember">
-          <label for="remember">Remember me</label>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="remember" name="remember">
+            <label class="form-check-label text-white" for="remember">Remember me</label>
+          </div>
+          <a href="#" class="forgot-link small">Forgot password?</a>
         </div>
         
-        <div class="forgot-password">
-          <a href="#"><i class="fas fa-key"></i> Forgot password?</a>
-        </div>
-        
-        <button type="submit" class="btn btn-primary">
-          <i class="fas fa-sign-in-alt"></i> Login
+        <button type="submit" class="btn btn-login text-white w-100 py-2 mb-3 fw-bold">
+          <i class="fas fa-sign-in-alt me-2"></i> LOGIN
         </button>
+        
+        <div class="text-center footer-text small">
+          &copy; 2025 Harshu Opticals Pvt Ltd.<br>
+          <small>v2.4.1</small>
+        </div>
       </form>
-      
-      <div class="footer-text">
-        &copy; 2023 VisionPlus Optical Management System<br>
-        <small>v2.4.1</small>
-      </div>
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     function togglePassword() {
       const passwordInput = document.getElementById('password');
@@ -328,27 +310,12 @@
       
       if (passwordInput.type === 'password') {
         passwordInput.type = 'text';
-        eyeIcon.classList.remove('fa-eye');
-        eyeIcon.classList.add('fa-eye-slash');
+        eyeIcon.classList.replace('fa-eye', 'fa-eye-slash');
       } else {
         passwordInput.type = 'password';
-        eyeIcon.classList.remove('fa-eye-slash');
-        eyeIcon.classList.add('fa-eye');
+        eyeIcon.classList.replace('fa-eye-slash', 'fa-eye');
       }
     }
-    
-    // Add subtle animation on load
-    document.addEventListener('DOMContentLoaded', () => {
-      const loginContainer = document.querySelector('.login-container');
-      loginContainer.style.opacity = '0';
-      loginContainer.style.transform = 'translateY(20px)';
-      
-      setTimeout(() => {
-        loginContainer.style.transition = 'all 0.4s ease-out';
-        loginContainer.style.opacity = '1';
-        loginContainer.style.transform = 'translateY(0)';
-      }, 100);
-    });
   </script>
 </body>
 </html>

@@ -387,113 +387,95 @@
           </div>
         </div>
       </div>
-
-      <!-- Right Eye Prescription -->
-      <div class="form-section">
-        <div class="prescription-section">
-          <h5 class="prescription-title"><i class="bi bi-eye-fill"></i> Right Eye Prescription</h5>
-          
-          <div class="row">
-            <div class="col-md-6">
-              <h6 class="text-muted mb-3"><i class="bi bi-arrow-right-circle"></i> Distance Vision</h6>
-              <div class="row">
-                <div class="col-md-4 mb-3">
-                  <label class="form-label">Sph</label>
-                  <select class="form-select sph-dropdown" name="re_dist.sph">
-                    <option value="<%= customer.re_dist.sph %>" selected><%= customer.re_dist.sph %></option>
-                  </select>
-                </div>
-                <div class="col-md-4 mb-3">
-                  <label class="form-label">Cyl</label>
-                  <select class="form-select cyl-dropdown" name="re_dist.cyl">
-                    <option value="<%= customer.re_dist.cyl %>" selected><%= customer.re_dist.cyl %></option>
-                  </select>
-                </div>
-                <div class="col-md-4 mb-3">
-                  <label class="form-label">Axis</label>
-                  <input type="number" class="form-control" name="re_dist.axis" value="<%= customer.re_dist.axis %>">
-                </div>
-              </div>
-            </div>
-            
-            <div class="col-md-6">
-              <h6 class="text-muted mb-3"><i class="bi bi-book"></i> Near Vision</h6>
-              <div class="row">
-                <div class="col-md-4 mb-3">
-                  <label class="form-label">Sph</label>
-                  <select class="form-select sph-dropdown" name="re_near.sph">
-                    <option value="<%= customer.re_near.sph %>" selected><%= customer.re_near.sph %></option>
-                  </select>
-                </div>
-                <div class="col-md-4 mb-3">
-                  <label class="form-label">Cyl</label>
-                  <select class="form-select cyl-dropdown" name="re_near.cyl">
-                    <option value="<%= customer.re_near.cyl %>" selected><%= customer.re_near.cyl %></option>
-                  </select>
-                </div>
-                <div class="col-md-4 mb-3">
-                  <label class="form-label">Axis</label>
-                  <input type="number" class="form-control" name="re_near.axis" value="<%= customer.re_near.axis %>">
-                </div>
-              </div>
-            </div>
+<!-- Right Eye Prescription -->
+<div class="form-section">
+  <div class="prescription-section">
+    <h5 class="prescription-title"><i class="bi bi-eye-fill"></i> Right Eye Prescription</h5>
+    
+    <div class="row">
+      <div class="col-md-6">
+        <h6 class="text-muted mb-3"><i class="bi bi-arrow-right-circle"></i> Distance Vision</h6>
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Sph</label>
+            <input type="text" class="form-control" name="re_dist.sph" value="<%= customer.re_dist.sph %>">
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Cyl</label>
+            <input type="text" class="form-control" name="re_dist.cyl" value="<%= customer.re_dist.cyl %>">
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Axis</label>
+            <input type="number" class="form-control" name="re_dist.axis" value="<%= customer.re_dist.axis %>">
           </div>
         </div>
       </div>
-
-      <!-- Left Eye Prescription -->
-      <div class="form-section">
-        <div class="prescription-section">
-          <h5 class="prescription-title"><i class="bi bi-eye-fill"></i> Left Eye Prescription</h5>
-          
-          <div class="row">
-            <div class="col-md-6">
-              <h6 class="text-muted mb-3"><i class="bi bi-arrow-right-circle"></i> Distance Vision</h6>
-              <div class="row">
-                <div class="col-md-4 mb-3">
-                  <label class="form-label">Sph</label>
-                  <select class="form-select sph-dropdown" name="le_dist.sph">
-                    <option value="<%= customer.le_dist.sph %>" selected><%= customer.le_dist.sph %></option>
-                  </select>
-                </div>
-                <div class="col-md-4 mb-3">
-                  <label class="form-label">Cyl</label>
-                  <select class="form-select cyl-dropdown" name="le_dist.cyl">
-                    <option value="<%= customer.le_dist.cyl %>" selected><%= customer.le_dist.cyl %></option>
-                  </select>
-                </div>
-                <div class="col-md-4 mb-3">
-                  <label class="form-label">Axis</label>
-                  <input type="number" class="form-control" name="le_dist.axis" value="<%= customer.le_dist.axis %>">
-                </div>
-              </div>
-            </div>
-            
-            <div class="col-md-6">
-              <h6 class="text-muted mb-3"><i class="bi bi-book"></i> Near Vision</h6>
-              <div class="row">
-                <div class="col-md-4 mb-3">
-                  <label class="form-label">Sph</label>
-                  <select class="form-select sph-dropdown" name="le_near.sph">
-                    <option value="<%= customer.le_near.sph %>" selected><%= customer.le_near.sph %></option>
-                  </select>
-                </div>
-                <div class="col-md-4 mb-3">
-                  <label class="form-label">Cyl</label>
-                  <select class="form-select cyl-dropdown" name="le_near.cyl">
-                    <option value="<%= customer.le_near.cyl %>" selected><%= customer.le_near.cyl %></option>
-                  </select>
-                </div>
-                <div class="col-md-4 mb-3">
-                  <label class="form-label">Axis</label>
-                  <input type="number" class="form-control" name="le_near.axis" value="<%= customer.le_near.axis %>">
-                </div>
-              </div>
-            </div>
+      
+      <div class="col-md-6">
+        <h6 class="text-muted mb-3"><i class="bi bi-book"></i> Near Vision</h6>
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Sph</label>
+            <input type="text" class="form-control" name="re_near.sph" value="<%= customer.re_near.sph %>">
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Cyl</label>
+            <input type="text" class="form-control" name="re_near.cyl" value="<%= customer.re_near.cyl %>">
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Axis</label>
+            <input type="number" class="form-control" name="re_near.axis" value="<%= customer.re_near.axis %>">
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</div>
 
+<!-- Left Eye Prescription -->
+<div class="form-section">
+  <div class="prescription-section">
+    <h5 class="prescription-title"><i class="bi bi-eye-fill"></i> Left Eye Prescription</h5>
+    
+    <div class="row">
+      <div class="col-md-6">
+        <h6 class="text-muted mb-3"><i class="bi bi-arrow-right-circle"></i> Distance Vision</h6>
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Sph</label>
+            <input type="text" class="form-control" name="le_dist.sph" value="<%= customer.le_dist.sph %>">
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Cyl</label>
+            <input type="text" class="form-control" name="le_dist.cyl" value="<%= customer.le_dist.cyl %>">
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Axis</label>
+            <input type="number" class="form-control" name="le_dist.axis" value="<%= customer.le_dist.axis %>">
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <h6 class="text-muted mb-3"><i class="bi bi-book"></i> Near Vision</h6>
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Sph</label>
+            <input type="text" class="form-control" name="le_near.sph" value="<%= customer.le_near.sph %>">
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Cyl</label>
+            <input type="text" class="form-control" name="le_near.cyl" value="<%= customer.le_near.cyl %>">
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Axis</label>
+            <input type="number" class="form-control" name="le_near.axis" value="<%= customer.le_near.axis %>">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
       <!-- Form Actions -->
       <div class="form-section d-flex justify-content-between mt-4">
         <a href="javascript:window.history.back();" class="btn-back">

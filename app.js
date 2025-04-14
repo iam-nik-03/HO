@@ -47,7 +47,10 @@ app.get("/", (req, res) => res.render("index"));
 // Protected routes
 app.use("/", customerRoutes);
 
+
+
 app.use("/analytics", analyticsRoutes);
+
 
 
 // Start the server
