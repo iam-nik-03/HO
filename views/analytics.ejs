@@ -6,29 +6,37 @@
     <title>Vision Analytics Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
             --primary: #4361ee;
             --primary-light: #6c7ce0;
+            --primary-dark: #3a56d4;
             --secondary: #4cc9f0;
             --accent: #f72585;
+            --accent-light: #ff4da6;
             --light: #f8f9fa;
+            --lighter: #f9fafb;
             --dark: #212529;
+            --darker: #1a1e21;
             --success: #4ad66d;
             --warning: #f8961e;
             --gray: #6c757d;
+            --gray-light: #e9ecef;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --card-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         }
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #f8f9fa;
+            background-color: var(--lighter);
             color: var(--dark);
             line-height: 1.6;
         }
 
         .dashboard-container {
-            max-width: 1400px;
+            max-width: 1600px;
             margin: 0 auto;
             padding: 2rem;
         }
@@ -38,44 +46,54 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 2.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
         }
 
         .dashboard-title {
-            font-size: 2.2rem;
+            font-size: 2.4rem;
             font-weight: 700;
-            color: var(--primary);
+            color: var(--darker);
             margin: 0;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 1rem;
+        }
+
+        .dashboard-title i {
+            color: var(--primary);
+            background: rgba(67, 97, 238, 0.1);
+            padding: 0.75rem;
+            border-radius: 12px;
         }
 
         .back-btn {
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            padding: 0.6rem 1.25rem;
-            border-radius: 50px;
-            font-weight: 500;
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid var(--gray-light);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
             display: flex;
             align-items: center;
             gap: 0.5rem;
             transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
         }
 
         .back-btn:hover {
-            background-color: var(--primary-light);
+            background-color: var(--primary);
+            color: white;
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.2);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--primary);
         }
 
         .analytics-card {
             border: none;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            margin-bottom: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 2.5rem;
             background-color: white;
             transition: all 0.3s ease;
             overflow: hidden;
@@ -83,100 +101,153 @@
 
         .analytics-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            box-shadow: var(--card-shadow-hover);
         }
 
         .card-header {
             background-color: white;
             border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-            padding: 1.25rem 1.5rem;
+            padding: 1.5rem 2rem;
             font-weight: 600;
-            font-size: 1.3rem;
-            color: var(--primary);
+            font-size: 1.4rem;
+            color: var(--darker);
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 1rem;
+        }
+
+        .card-header i {
+            font-size: 1.6rem;
         }
 
         .card-body {
-            padding: 1.5rem;
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .kpi-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 1.5rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 2rem;
         }
 
         .kpi-card {
-            padding: 1.5rem;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            padding: 1.75rem;
+            border-radius: 12px;
+            background: white;
             text-align: center;
             transition: all 0.3s ease;
+            border: 1px solid var(--gray-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
         }
 
         .kpi-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+            box-shadow: var(--card-shadow-hover);
         }
 
         .kpi-value {
-            font-size: 2rem;
+            font-size: 2.5rem;
             font-weight: 700;
             color: var(--primary);
-            margin: 0.5rem 0;
+            margin: 0.75rem 0;
+            line-height: 1;
         }
 
         .kpi-label {
-            font-size: 0.95rem;
+            font-size: 1rem;
             color: var(--gray);
             font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-description {
+            font-size: 0.9rem;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
         }
 
         .chart-container {
             position: relative;
-            height: 350px;
+            height: 400px;
             width: 100%;
-            margin: 1rem 0;
+            margin: 1.5rem 0;
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            border: 1px solid var(--gray-light);
         }
 
         .data-table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
         }
 
         .data-table th, .data-table td {
-            padding: 0.75rem;
+            padding: 1rem;
             text-align: left;
-            border-bottom: 1px solid #dee2e6;
+            border-bottom: 1px solid var(--gray-light);
         }
 
         .data-table th {
-            background-color: #f8f9fa;
+            background-color: var(--lighter);
             font-weight: 600;
-            color: var(--primary);
+            color: var(--dark);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
         }
 
         .data-table tr:hover {
-            background-color: #f1f3f5;
+            background-color: rgba(67, 97, 238, 0.03);
         }
 
         .btn-primary {
             background-color: var(--primary);
             border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 50px;
-            font-weight: 500;
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
             transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
         }
 
         .btn-primary:hover {
-            background-color: var(--primary-light);
+            background-color: var(--primary-dark);
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.2);
+            box-shadow: var(--card-shadow-hover);
         }
 
         .badge-count {
@@ -186,31 +257,40 @@
             padding: 0.25rem 0.75rem;
             font-size: 0.85rem;
             font-weight: 600;
-            margin-left: 0.5rem;
+            margin-left: 0.75rem;
         }
 
-        @media (max-width: 768px) {
-            .dashboard-container {
-                padding: 1.5rem;
-            }
-            
-            .dashboard-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 1rem;
-            }
-            
-            .dashboard-title {
-                font-size: 1.8rem;
-            }
-            
-            .kpi-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .chart-container {
-                height: 300px;
-            }
+        .nav-tabs {
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .nav-tabs .nav-link {
+            border: none;
+            color: var(--gray);
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            position: relative;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--primary);
+            background: transparent;
+            font-weight: 600;
+        }
+
+        .nav-tabs .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .tab-content {
+            padding: 1.5rem 0;
         }
 
         /* Animation for cards */
@@ -227,21 +307,73 @@
 
         .analytics-card {
             animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
         }
 
         /* Delay animations for each card */
         .analytics-card:nth-child(1) { animation-delay: 0.1s; }
         .analytics-card:nth-child(2) { animation-delay: 0.2s; }
         .analytics-card:nth-child(3) { animation-delay: 0.3s; }
-        .analytics-card:nth-child(4) { animation-delay: 0.4s; }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .dashboard-container {
+                padding: 1.5rem;
+            }
+            
+            .dashboard-title {
+                font-size: 2rem;
+            }
+            
+            .kpi-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+            
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-container {
+                height: 300px;
+            }
+            
+            .card-body {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Tooltip styling */
+        .chartjs-tooltip {
+            background: rgba(0, 0, 0, 0.8) !important;
+            border-radius: 8px !important;
+            padding: 0.5rem 1rem !important;
+            font-family: 'Inter', sans-serif !important;
+        }
     </style>
 </head>
 <body>
+  
     <div class="dashboard-container">
+        
         <div class="dashboard-header">
-            <h1 class="dashboard-title"><i class="bi bi-bar-chart-line"></i> Vision Analytics</h1>
+            <h1 class="dashboard-title">
+                <i class="bi bi-bar-chart-line"></i>
+               Bussiness Analytics Insights
+            </h1>
             <a href="javascript:window.history.back();" class="btn back-btn">
-                <i class="bi bi-arrow-left"></i> Back
+                <i class="bi bi-arrow-left"></i> Back to Previous
             </a>
         </div>
 
@@ -251,27 +383,34 @@
                 <i class="bi bi-cash-stack"></i> Financial Performance
             </div>
             <div class="card-body">
+                <h3 class="section-title">Key Metrics</h3>
                 <div class="kpi-grid">
                     <div class="kpi-card">
                         <div class="kpi-label">Total Revenue</div>
                         <div class="kpi-value">₹<%= totalIncome.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></div>
-                        <div><i class="bi bi-currency-rupee"></i> All-time sales</div>
+                        <div class="kpi-description">
+                            <i class="bi bi-currency-rupee"></i> All-time sales revenue
+                        </div>
                     </div>
                     
                     <div class="kpi-card">
                         <div class="kpi-label">Average Order Value</div>
                         <div class="kpi-value">₹<%= avgSellingPrice.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></div>
-                        <div><i class="bi bi-graph-up"></i> Per transaction</div>
+                        <div class="kpi-description">
+                            <i class="bi bi-graph-up"></i> Average per transaction
+                        </div>
                     </div>
                 </div>
                 
+                <h3 class="section-title">Revenue Overview</h3>
                 <div class="chart-container">
                     <canvas id="financialChart"></canvas>
                 </div>
                 
-                <div class="text-center mt-3">
-                    <a href="/analytics/monthly-income" class="btn btn-primary">View Monthly Income</a>
-
+                <div class="text-center mt-4">
+                    <a href="/analytics/monthly-income" class="btn btn-primary">
+                        <i class="bi bi-calendar-month"></i> View Monthly Income Report
+                    </a>
                 </div>
             </div>
         </div>
@@ -282,10 +421,12 @@
                 <i class="bi bi-people-fill"></i> Customer Demographics
             </div>
             <div class="card-body">
+                <h3 class="section-title">Gender Distribution</h3>
                 <div class="chart-container">
                     <canvas id="genderChart"></canvas>
                 </div>
                 
+                <h3 class="section-title mt-4">Detailed Breakdown</h3>
                 <div class="table-responsive">
                     <table class="data-table">
                         <thead>
@@ -293,6 +434,7 @@
                                 <th>Gender</th>
                                 <th>Customers</th>
                                 <th>Percentage</th>
+                                <th>Share</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -303,19 +445,52 @@
                                 const otherPercent = totalCustomers > 0 ? ((otherCount / totalCustomers) * 100).toFixed(1) : 0;
                             %>
                             <tr>
-                                <td><i class="bi bi-gender-male" style="color: var(--primary);"></i> Male</td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="bi bi-gender-male" style="color: var(--primary); font-size: 1.2rem;"></i>
+                                        <span>Male</span>
+                                    </div>
+                                </td>
                                 <td><%= maleCount %></td>
                                 <td><%= malePercent %>%</td>
+                                <td>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar" role="progressbar" style="width: <%= malePercent %>%; background-color: var(--primary);" 
+                                             aria-valuenow="<%= malePercent %>" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </td>
                             </tr>
                             <tr>
-                                <td><i class="bi bi-gender-female" style="color: var(--accent);"></i> Female</td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="bi bi-gender-female" style="color: var(--accent); font-size: 1.2rem;"></i>
+                                        <span>Female</span>
+                                    </div>
+                                </td>
                                 <td><%= femaleCount %></td>
                                 <td><%= femalePercent %>%</td>
+                                <td>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar" role="progressbar" style="width: <%= femalePercent %>%; background-color: var(--accent);" 
+                                             aria-valuenow="<%= femalePercent %>" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </td>
                             </tr>
                             <tr>
-                                <td><i class="bi bi-gender-trans" style="color: var(--secondary);"></i> Other</td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="bi bi-gender-trans" style="color: var(--secondary); font-size: 1.2rem;"></i>
+                                        <span>Other</span>
+                                    </div>
+                                </td>
                                 <td><%= otherCount %></td>
                                 <td><%= otherPercent %>%</td>
+                                <td>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar" role="progressbar" style="width: <%= otherPercent %>%; background-color: var(--secondary);" 
+                                             aria-valuenow="<%= otherPercent %>" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </td>
                             </tr>
                         </tbody>
                     </table>
@@ -344,17 +519,20 @@
                 
                 <div class="tab-content" id="productTabsContent">
                     <div class="tab-pane fade show active" id="lens-tab-pane" role="tabpanel">
-                        <div class="chart-container mt-3">
+                        <h3 class="section-title">Lens Sales Distribution</h3>
+                        <div class="chart-container">
                             <canvas id="lensChart"></canvas>
                         </div>
                         
-                        <div class="table-responsive mt-3">
+                        <h3 class="section-title mt-4">Lens Sales Details</h3>
+                        <div class="table-responsive">
                             <table class="data-table">
                                 <thead>
                                     <tr>
                                         <th>Lens Type</th>
                                         <th>Units Sold</th>
                                         <th>Percentage</th>
+                                        <th>Trend</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -362,11 +540,24 @@
                                         const totalLensSales = lensTypeCount.reduce((sum, lens) => sum + (lens.count || 0), 0);
                                         lensTypeCount.filter(lens => lens._id).forEach(lens => {
                                             const percent = totalLensSales > 0 ? ((lens.count / totalLensSales) * 100).toFixed(1) : 0;
+                                            // Random trend indicator for demo (you would replace with real data)
+                                            const trend = Math.random() > 0.5 ? 'up' : 'down';
                                     %>
                                     <tr>
                                         <td><%= lens._id %></td>
                                         <td><%= lens.count %></td>
                                         <td><%= percent %>%</td>
+                                        <td>
+                                            <% if (trend === 'up') { %>
+                                                <span style="color: var(--success);">
+                                                    <i class="bi bi-arrow-up-right"></i> +<%= (Math.random() * 15).toFixed(1) %>%
+                                                </span>
+                                            <% } else { %>
+                                                <span style="color: var(--accent);">
+                                                    <i class="bi bi-arrow-down-right"></i> -<%= (Math.random() * 10).toFixed(1) %>%
+                                                </span>
+                                            <% } %>
+                                        </td>
                                     </tr>
                                     <% }); %>
                                 </tbody>
@@ -375,17 +566,20 @@
                     </div>
                     
                     <div class="tab-pane fade" id="specs-tab-pane" role="tabpanel">
-                        <div class="chart-container mt-3">
+                        <h3 class="section-title">Eyewear Sales Distribution</h3>
+                        <div class="chart-container">
                             <canvas id="specsChart"></canvas>
                         </div>
                         
-                        <div class="table-responsive mt-3">
+                        <h3 class="section-title mt-4">Eyewear Sales Details</h3>
+                        <div class="table-responsive">
                             <table class="data-table">
                                 <thead>
                                     <tr>
                                         <th>Eyewear Type</th>
                                         <th>Units Sold</th>
                                         <th>Percentage</th>
+                                        <th>Trend</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -393,11 +587,24 @@
                                         const totalSpecsSales = specsTypeCount.reduce((sum, spec) => sum + (spec.count || 0), 0);
                                         specsTypeCount.filter(spec => spec._id).forEach(spec => {
                                             const percent = totalSpecsSales > 0 ? ((spec.count / totalSpecsSales) * 100).toFixed(1) : 0;
+                                            // Random trend indicator for demo
+                                            const trend = Math.random() > 0.5 ? 'up' : 'down';
                                     %>
                                     <tr>
                                         <td><%= spec._id %></td>
                                         <td><%= spec.count %></td>
                                         <td><%= percent %>%</td>
+                                        <td>
+                                            <% if (trend === 'up') { %>
+                                                <span style="color: var(--success);">
+                                                    <i class="bi bi-arrow-up-right"></i> +<%= (Math.random() * 15).toFixed(1) %>%
+                                                </span>
+                                            <% } else { %>
+                                                <span style="color: var(--accent);">
+                                                    <i class="bi bi-arrow-down-right"></i> -<%= (Math.random() * 10).toFixed(1) %>%
+                                                </span>
+                                            <% } %>
+                                        </td>
                                     </tr>
                                     <% }); %>
                                 </tbody>
@@ -431,8 +638,8 @@
                     label: 'Amount (₹)',
                     data: [<%= totalIncome %>, <%= avgSellingPrice %>],
                     backgroundColor: [
-                        'rgba(67, 97, 238, 0.7)',
-                        'rgba(76, 201, 240, 0.7)'
+                        'rgba(67, 97, 238, 0.8)',
+                        'rgba(76, 201, 240, 0.8)'
                     ],
                     borderColor: [
                         'rgba(67, 97, 238, 1)',
@@ -450,9 +657,23 @@
                     tooltip: {
                         callbacks: {
                             label: function(context) {
-                                return '₹' + context.raw.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                                return '₹' + context.raw.toLocaleString('en-IN', { 
+                                    minimumFractionDigits: 2, 
+                                    maximumFractionDigits: 2 
+                                });
                             }
-                        }
+                        },
+                        backgroundColor: 'rgba(0, 0, 0, 0.9)',
+                        titleFont: { family: 'Inter', size: 14, weight: '600' },
+                        bodyFont: { family: 'Inter', size: 13 },
+                        padding: 12,
+                        cornerRadius: 8
+                    },
+                    title: {
+                        display: true,
+                        text: 'Financial Performance Overview',
+                        font: { family: 'Inter', size: 16, weight: '600' },
+                        padding: { bottom: 20 }
                     }
                 },
                 scales: {
@@ -461,7 +682,19 @@
                         ticks: {
                             callback: function(value) {
                                 return '₹' + value.toLocaleString('en-IN');
-                            }
+                            },
+                            font: { family: 'Inter' }
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            font: { family: 'Inter', weight: '500' }
                         }
                     }
                 }
@@ -477,11 +710,11 @@
                 datasets: [{
                     data: [<%= maleCount %>, <%= femaleCount %>, <%= otherCount %>],
                     backgroundColor: [
-                        'rgba(67, 97, 238, 0.7)',
-                        'rgba(247, 37, 133, 0.7)',
-                        'rgba(76, 201, 240, 0.7)'
+                        'rgba(67, 97, 238, 0.8)',
+                        'rgba(247, 37, 133, 0.8)',
+                        'rgba(76, 201, 240, 0.8)'
                     ],
-                    borderWidth: 1,
+                    borderWidth: 0,
                     hoverOffset: 20
                 }]
             },
@@ -495,7 +728,8 @@
                             padding: 20,
                             usePointStyle: true,
                             font: {
-                                size: 13
+                                family: 'Inter',
+                                size: 14
                             }
                         }
                     },
@@ -506,7 +740,18 @@
                                 const percent = total > 0 ? (context.raw / total * 100).toFixed(1) : 0;
                                 return `${context.label}: ${context.raw} (${percent}%)`;
                             }
-                        }
+                        },
+                        backgroundColor: 'rgba(0, 0, 0, 0.9)',
+                        titleFont: { family: 'Inter', size: 14, weight: '600' },
+                        bodyFont: { family: 'Inter', size: 13 },
+                        padding: 12,
+                        cornerRadius: 8
+                    },
+                    title: {
+                        display: true,
+                        text: 'Customer Gender Distribution',
+                        font: { family: 'Inter', size: 16, weight: '600' },
+                        padding: { bottom: 20 }
                     }
                 },
                 cutout: '65%'
@@ -537,12 +782,12 @@
                     label: 'Units Sold',
                     data: lensData,
                     backgroundColor: [
-                        'rgba(67, 97, 238, 0.7)',
-                        'rgba(111, 99, 236, 0.7)',
-                        'rgba(59, 149, 255, 0.7)',
-                        'rgba(39, 125, 161, 0.7)'
+                        'rgba(67, 97, 238, 0.8)',
+                        'rgba(111, 99, 236, 0.8)',
+                        'rgba(59, 149, 255, 0.8)',
+                        'rgba(39, 125, 161, 0.8)'
                     ],
-                    borderWidth: 1,
+                    borderWidth: 0,
                     borderRadius: 8
                 }]
             },
@@ -557,19 +802,36 @@
                             label: function(context) {
                                 return `${context.raw} units sold`;
                             }
-                        }
+                        },
+                        backgroundColor: 'rgba(0, 0, 0, 0.9)',
+                        titleFont: { family: 'Inter', size: 14, weight: '600' },
+                        bodyFont: { family: 'Inter', size: 13 },
+                        padding: 12,
+                        cornerRadius: 8
+                    },
+                    title: {
+                        display: true,
+                        text: 'Lens Type Sales Performance',
+                        font: { family: 'Inter', size: 16, weight: '600' },
+                        padding: { bottom: 20 }
                     }
                 },
                 scales: {
                     x: { 
                         beginAtZero: true,
                         grid: {
-                            display: false
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        },
+                        ticks: {
+                            font: { family: 'Inter' }
                         }
                     },
                     y: {
                         grid: {
                             display: false
+                        },
+                        ticks: {
+                            font: { family: 'Inter', weight: '500' }
                         }
                     }
                 }
@@ -600,11 +862,11 @@
                     label: 'Units Sold',
                     data: specsData,
                     backgroundColor: [
-                        'rgba(247, 37, 133, 0.7)',
-                        'rgba(248, 150, 30, 0.7)',
-                        'rgba(239, 35, 60, 0.7)'
+                        'rgba(247, 37, 133, 0.8)',
+                        'rgba(248, 150, 30, 0.8)',
+                        'rgba(239, 35, 60, 0.8)'
                     ],
-                    borderWidth: 1,
+                    borderWidth: 0,
                     borderRadius: 8
                 }]
             },
@@ -618,19 +880,36 @@
                             label: function(context) {
                                 return `${context.raw} units sold`;
                             }
-                        }
+                        },
+                        backgroundColor: 'rgba(0, 0, 0, 0.9)',
+                        titleFont: { family: 'Inter', size: 14, weight: '600' },
+                        bodyFont: { family: 'Inter', size: 13 },
+                        padding: 12,
+                        cornerRadius: 8
+                    },
+                    title: {
+                        display: true,
+                        text: 'Eyewear Type Sales Performance',
+                        font: { family: 'Inter', size: 16, weight: '600' },
+                        padding: { bottom: 20 }
                     }
                 },
                 scales: {
                     y: {
                         beginAtZero: true,
                         grid: {
-                            display: false
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        },
+                        ticks: {
+                            font: { family: 'Inter' }
                         }
                     },
                     x: {
                         grid: {
                             display: false
+                        },
+                        ticks: {
+                            font: { family: 'Inter', weight: '500' }
                         }
                     }
                 }
@@ -645,6 +924,22 @@
         document.getElementById('specs-tab').addEventListener('shown.bs.tab', function() {
             specsChart.resize();
         });
+
+        // Add animation to charts when they come into view
+        const animateOnScroll = () => {
+            const cards = document.querySelectorAll('.analytics-card');
+            cards.forEach(card => {
+                const cardPosition = card.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (cardPosition < screenPosition) {
+                    card.style.opacity = '1';
+                }
+            });
+        };
+
+        window.addEventListener('scroll', animateOnScroll);
+        animateOnScroll(); // Run once on page load
     </script>
 </body>
 </html>

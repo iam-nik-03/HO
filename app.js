@@ -27,14 +27,49 @@ app.use(session({
 }));
 
 // MongoDB connection
-mongoose
-  .connect("mongodb://127.0.0.1:27017/opticalShopDB", {
+// Add this near your other route imports
+const dbSelectionRoutes = require("./routes/dbSelectionRoutes");
+
+// Modify your MongoDB connection to be dynamic
+let currentDB = "opticalShopDB"; // default database
+
+// Create a function to connect to MongoDB
+const connectToDB = (dbName) => {
+  return mongoose.connect(`mongodb://127.0.0.1:27017/${dbName}`, {
     useNewUrlParser: true,
     useUnifiedTopology: true,
-  })
-  .then(() => console.log("Connected to MongoDB"))
+  });
+};
+
+// Initial connection
+connectToDB(currentDB)
+  .then(() => console.log(`Connected to MongoDB: ${currentDB}`))
   .catch((err) => console.error(err));
 
+// Add dbSelection routes before auth routes
+app.use("/", dbSelectionRoutes);
+
+// Make currentDB available to all routes
+app.use((req, res, next) => {
+  req.currentDB = currentDB;
+  next();
+});
+
+// Add a route to change database (protected by auth)
+app.post("/change-database", isAuthenticated, (req, res) => {
+  const newDB = req.body.dbName;
+  mongoose.connection.close()
+    .then(() => connectToDB(newDB))
+    .then(() => {
+      currentDB = newDB;
+      req.session.currentDB = newDB; // Store in session
+      res.redirect("/");
+    })
+    .catch(err => {
+      console.error("Database switch failed:", err);
+      res.redirect("/?error=db_switch_failed");
+    });
+});
 // Auth routes
 app.use("/", authRoutes);
 
@@ -42,7 +77,27 @@ app.use("/", authRoutes);
 app.use(isAuthenticated);
 
 // Home page
-app.get("/", (req, res) => res.render("index"));
+// In your index route handler
+app.get("/", (req, res) => {
+  res.render("index", {
+    currentDB: req.session.currentDB || "opticalShopDB"
+    // ... any other variables you're passing
+  });
+});
+// Add this route before your protected routes
+app.post("/change-database", (req, res) => {
+  const newDB = req.body.dbName;
+  mongoose.connection.close()
+    .then(() => connectToDB(newDB))
+    .then(() => {
+      req.session.currentDB = newDB;
+      res.redirect("/");
+    })
+    .catch(err => {
+      console.error("Database switch failed:", err);
+      res.redirect("/?error=db_switch_failed");
+    });
+});
 
 // Protected routes
 app.use("/", customerRoutes);

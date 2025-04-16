@@ -1,314 +1,68 @@
-<!DOCTYPE html>
-<html lang="en">
+<%- include('header') %>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Optical Shop Management</title>
-  <!-- Bootstrap CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-  <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary-color: #4361ee;
-      --secondary-color: #3f37c9;
-      --accent-color: #4cc9f0;
-      --light-color: #f8f9fa;
-      --dark-color: #212529;
-      --success-color: #38b000;
-      --warning-color: #ffaa00;
-      --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-    }
-
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Navbar Styles */
-    .navbar-brand {
-      font-weight: 700;
-      font-size: 1.5rem;
-      color: var(--primary-color);
-    }
-
-    .navbar {
-      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
-      background-color: white;
-    }
-
-    /* Main Content */
-    .hero-section {
-      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-      color: white;
-      border-radius: 0 0 20px 20px;
-      padding: 2rem 0;
-      margin-bottom: 3rem;
-      box-shadow: 0 10px 30px rgba(67, 97, 238, 0.3);
-    }
-
-    .hero-title {
-      font-weight: 700;
-      font-size: 2.5rem;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    }
-
-    .hero-subtitle {
-      font-weight: 300;
-      opacity: 0.9;
-    }
-
-    /* Cards */
-    .feature-card {
-      border: none;
-      border-radius: 15px;
-      box-shadow: var(--card-shadow);
-      transition: all 0.3s ease;
-      background: white;
-      overflow: hidden;
-      position: relative;
-      z-index: 1;
-    }
-
-    .feature-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 5px;
-      background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
-    }
-
-    .feature-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-    }
-
-    .card-icon {
-      font-size: 2.5rem;
-      color: var(--primary-color);
-      margin-bottom: 1rem;
-    }
-
-    .card-title {
-      font-weight: 600;
-      color: var(--dark-color);
-      margin-bottom: 1.5rem;
-    }
-
-    /* Buttons */
-    .btn-primary {
-      background-color: var(--primary-color);
-      border: none;
-      padding: 12px 24px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      border-radius: 10px;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 10px rgba(67, 97, 238, 0.3);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--secondary-color);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 15px rgba(67, 97, 238, 0.4);
-    }
-
-    .btn-success {
-      background-color: var(--success-color);
-      border: none;
-      border-radius: 10px;
-      padding: 10px 20px;
-      font-weight: 500;
-      transition: all 0.3s ease;
-    }
-
-    .btn-success:hover {
-      background-color: #2d8a00;
-      transform: translateY(-2px);
-    }
-
-    .btn-warning {
-      background-color: var(--warning-color);
-      border: none;
-      border-radius: 10px;
-      padding: 10px 20px;
-      font-weight: 500;
-      transition: all 0.3s ease;
-    }
-
-    .btn-warning:hover {
-      background-color: #e69a00;
-      transform: translateY(-2px);
-    }
-
-    /* Form Elements */
-    .form-control {
-      border: 2px solid #e9ecef;
-      border-radius: 10px;
-      padding: 12px 15px;
-      transition: all 0.3s ease;
-    }
-
-    .form-control:focus {
-      border-color: var(--primary-color);
-      box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
-    }
-
-    .input-group-text {
-      background-color: var(--primary-color);
-      color: white;
-      border: none;
-      border-radius: 10px 0 0 10px !important;
-    }
-
-    /* Footer */
-    .footer {
-      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-      color: white;
-      padding: 1.5rem 0;
-      margin-top: auto;
-      box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
-    }
-
-    .footer p {
-      margin-bottom: 0;
-      font-weight: 300;
-    }
-
-    /* Animations */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .animate {
-      animation: fadeIn 0.6s ease-out forwards;
-    }
-
-    .delay-1 { animation-delay: 0.2s; }
-    .delay-2 { animation-delay: 0.4s; }
-    .delay-3 { animation-delay: 0.6s; }
-
-    /* Responsive Adjustments */
-    @media (max-width: 768px) {
-      .hero-title {
-        font-size: 2rem;
-      }
-      
-      .btn {
-        padding: 10px 18px;
-        font-size: 0.9rem;
-      }
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: #f1f1f1;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: var(--primary-color);
-      border-radius: 10px;
-    }
-
-    /* Floating Action Button */
-    .fab {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background-color: var(--primary-color);
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-      z-index: 100;
-      transition: all 0.3s ease;
-    }
-
-    .fab:hover {
-      transform: scale(1.1);
-      background-color: var(--secondary-color);
-      color: white;
-    }
-  </style>
-</head>
-
-<body>
- 
-  <!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
-  <div class="container">
-    <a class="navbar-brand fw-bold" href="#">
-      <i class="bi bi-eyeglasses me-2"></i>HARSHU OPTICALS
-    </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav me-auto">
-        <li class="nav-item">
-          <a class="nav-link active" href="#"><i class="bi bi-speedometer2 me-1"></i> Dashboard</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#"><i class="bi bi-people me-1"></i> Customers</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/analytics"><i class="bi bi-graph-up me-1"></i> Reports</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#"><i class="bi bi-gear me-1"></i> Settings</a>
-        </li>
-      </ul>
-      <div class="d-flex">
-        <a href="/logout" class="btn btn-outline-danger ms-2">
-          <i class="bi bi-box-arrow-right me-1"></i> Logout
-        </a>
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="container text-center">
+      <!-- Database Selector with Dynamic Heading -->
+      <div class="db-selector-container">
+        <div class="database-selector animate">
+          <form action="/change-database" method="POST" class="m-0">
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-database"></i>
+              </span>
+              <select name="dbName" class="form-select" onchange="this.form.submit()">
+                <option value="opticalShopDB" <%= currentDB === 'opticalShopDB' ? 'selected' : '' %>>
+                  <i class="bi bi-shop me-2"></i> Main Store
+                </option>
+                <option value="opticalShopDBCamp" <%= currentDB === 'opticalShopDBCamp' ? 'selected' : '' %>>
+                  <i class="bi bi-tent me-2"></i> Camp Branch
+                </option>
+                <option value="opticalShopDB_branch2" <%= currentDB === 'opticalShopDB_branch2' ? 'selected' : '' %>>
+                  <i class="bi bi-building me-2"></i> Branch 2
+                </option>
+                <option value="opticalShopDB_test" <%= currentDB === 'opticalShopDB_test' ? 'selected' : '' %>>
+                  <i class="bi bi-flask me-2"></i> Test Environment
+                </option>
+              </select>
+            </div>
+          </form> 
+          <!-- Dynamic Heading -->
+          <div class="database-heading animate delay-1">
+            <% if (currentDB === 'opticalShopDB') { %>
+              <span>Main Store Dashboard</span>
+            <% } else if (currentDB === 'opticalShopDBCamp') { %>
+              <span>Camp Branch Dashboard</span>
+            <% } else if (currentDB === 'opticalShopDB_branch2') { %>
+              <span>Branch 2 Dashboard</span>
+            <% } else { %>
+              <span>Test Environment</span>
+            <% } %>
+          </div>
+        </div>
       </div>
+
+      <h1 class="hero-title animate">Harshu Opticals Inventory</h1>
+      <p class="hero-subtitle animate delay-1">
+        <span class="d-block">Precision Tracking for Frames, Lenses & Customer Records</span>
+        <small class="d-block opacity-75 mt-2">Real-time stock updates • Prescription history • Sales analytics</small>
+      </p>
     </div>
   </div>
-</nav>
- 
-<!-- Hero Section - Inventory Focused -->
-<div class="hero-section">
-  <div class="container text-center">
-    <h1 class="hero-title animate">Harshu Opticals Inventory Management</h1>
-    <p class="hero-subtitle animate delay-1 mb-2">
-      <span class="d-block">Precision Tracking for Frames, Lenses & Customer Records</span>
-      <small class="d-block ">Real-time stock updates • Prescription history • Sales analytics</small>
-    </p>
-  </div>
-</div>>
 
   <!-- Main Content -->
-  <div class="container py-4">
+  <div class="main-container container py-4">
     <!-- Quick Actions -->
-    <div class="row mb-4">
+    <div class="quick-actions row mb-4">
       <div class="col-12 text-center animate delay-1">
-        <a href="/add-customer" class="btn btn-primary btn-lg ">
+        <a href="/add-customer" class="btn btn-primary btn-lg">
           <i class="bi bi-plus-circle me-2"></i>Add New Customer 
         </a>
       </div>
     </div>
 
     <!-- Search Cards -->
-    <div class="row g-4 mb-5">
+    <div class="row g-4 mb-4">
       <!-- Search by Reference -->
       <div class="col-md-6 animate delay-1">
         <div class="feature-card card h-100">
@@ -343,8 +97,8 @@
                   <i class="bi bi-phone"></i>
                 </span>
                 <input type="text" name="mobNumber" class="form-control" placeholder="Enter Phone Number" required 
-                       pattern="\d{10}" maxlength="10" minlength="4" 
-                       oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+                      pattern="\d{10}" maxlength="10" minlength="4" 
+                      oninput="this.value = this.value.replace(/[^0-9]/g, '');">
               </div>
               <button type="submit" class="btn btn-success w-100">
                 <i class="bi bi-search me-2"></i>Search
@@ -394,33 +148,4 @@
     <i class="bi bi-plus"></i>
   </a>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container text-center">
-      <p>&copy; 2024 HARSHU OPTICALS Shop Management System</p>
-      <p class="small">Designed with <i class="bi bi-heart-fill text-danger"></i> for optical professionals</p>
-    </div>
-  </footer>
-
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    // Simple animation trigger
-    document.addEventListener('DOMContentLoaded', function() {
-      const elements = document.querySelectorAll('.animate');
-      elements.forEach(el => {
-        el.style.opacity = '0';
-      });
-      
-      setTimeout(() => {
-        elements.forEach(el => {
-          el.style.opacity = '1';
-        });
-      }, 100);
-    });
-  </script>
-
- 
-  </body>
-
-</html>
+<%- include('footer') %>

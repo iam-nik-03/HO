@@ -6,24 +6,24 @@ const customerSchema = new mongoose.Schema({
   specsType: { type: String },
   lensType: { type: String},
   re_dist: {
-    sph: { type: Number, default: 0 },
-    cyl: { type: Number, default: 0 },
-    axis: { type: Number, default: 0 }
+    sph: { type: Number, },
+    cyl: { type: Number, },
+    axis: { type: Number,  }
   },
   re_near: {
-    sph: { type: Number, default: 0 },
-    cyl: { type: Number, default: 0 },
-    axis: { type: Number, default: 0 }
+    sph: { type: Number,  },
+    cyl: { type: Number, },
+    axis: { type: Number, }
   },
   le_dist: {
-    sph: { type: Number, default: 0 },
-    cyl: { type: Number, default: 0 },
-    axis: { type: Number, default: 0 }
+    sph: { type: Number, },
+    cyl: { type: Number, },
+    axis: { type: Number, }
   },
   le_near: {
-    sph: { type: Number, default: 0 },
-    cyl: { type: Number, default: 0 },
-    axis: { type: Number, default: 0 }
+    sph: { type: Number, },
+    cyl: { type: Number, },
+    axis: { type: Number, }
   },
   mrp: { type: Number, required: true },
   

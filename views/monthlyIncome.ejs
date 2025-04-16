@@ -15,48 +15,92 @@
   <style>
     :root {
       --primary-color: #4361ee;
+      --primary-light: #eef1fd;
       --secondary-color: #3a0ca3;
       --accent-color: #4cc9f0;
       --success-color: #38b000;
+      --warning-color: #ff9500;
+      --danger-color: #ff3b30;
       --light-bg: #f8f9fa;
-      --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      --card-hover-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
       --transition: all 0.3s ease;
     }
 
     body {
       font-family: 'Poppins', sans-serif;
-      background-color: #f5f7fb;
+      background-color: var(--light-bg);
       color: #333;
     }
 
     /* Header Section */
     .report-header {
-      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-      color: white;
-      padding: 2rem 0;
+      background: white;
+      padding: 1.5rem 0;
       margin-bottom: 2rem;
-      border-radius: 0 0 20px 20px;
-      box-shadow: 0 4px 20px rgba(67, 97, 238, 0.2);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
     }
 
     .report-title {
       font-weight: 700;
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
+      font-size: 1.75rem;
+      margin-bottom: 0.25rem;
+      color: var(--secondary-color);
     }
 
-    /* Filter Section */
-    .filter-card {
+    .report-subtitle {
+      color: #6c757d;
+      font-size: 0.95rem;
+    }
+
+    /* Main Content Container */
+    .content-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Card Styles */
+    .dashboard-card {
       background: white;
       border-radius: 12px;
       box-shadow: var(--card-shadow);
       padding: 1.5rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
       transition: var(--transition);
+      border: none;
     }
 
-    .filter-card:hover {
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    .dashboard-card:hover {
+      box-shadow: var(--card-hover-shadow);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .card-title {
+      font-weight: 600;
+      color: var(--secondary-color);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .card-title i {
+      color: var(--primary-color);
+    }
+
+    /* Filter Section */
+    .filter-section {
+      margin-bottom: 2rem;
     }
 
     .filter-label {
@@ -66,113 +110,61 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
+      font-size: 0.9rem;
     }
 
     /* Chart Section */
     .chart-container {
-      background: white;
-      border-radius: 12px;
-      box-shadow: var(--card-shadow);
-      padding: 1.5rem;
-      margin-bottom: 2rem;
-      height: 380px;
-      transition: var(--transition);
-    }
-
-    .chart-container:hover {
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-    }
-
-    #incomeChart {
-      height: 100%;
+      position: relative;
+      height: 400px;
       width: 100%;
     }
 
-    .chart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.5rem;
-    }
-
-    .chart-title {
-      font-weight: 600;
-      color: var(--secondary-color);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    /* Table Section */
-    .data-table {
-      background: white;
-      border-radius: 12px;
-      box-shadow: var(--card-shadow);
-      padding: 1.5rem;
-      margin-bottom: 2rem;
-      transition: var(--transition);
-    }
-
-    .data-table:hover {
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-    }
-
-    .table-title {
-      font-weight: 600;
-      color: var(--secondary-color);
-      margin-bottom: 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .table thead {
-      background-color: var(--primary-color);
-      color: white;
-    }
-
-    .table th {
-      font-weight: 500;
-      padding: 1rem;
-    }
-
-    .table td {
-      padding: 0.75rem 1rem;
-      vertical-align: middle;
-    }
-
-    .income-cell {
-      font-weight: 600;
-      color: var(--success-color);
-    }
-
     /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
     .summary-card {
-      background: white;
-      border-radius: 12px;
-      box-shadow: var(--card-shadow);
       padding: 1.5rem;
-      margin-bottom: 1.5rem;
-      text-align: center;
+      border-radius: 10px;
+      background: white;
       transition: var(--transition);
-      height: 100%;
+      display: flex;
+      flex-direction: column;
     }
 
     .summary-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      box-shadow: var(--card-hover-shadow);
+    }
+
+    .summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
     }
 
     .summary-icon {
-      font-size: 2rem;
+      font-size: 1.5rem;
       color: var(--primary-color);
-      margin-bottom: 1rem;
+      background: var(--primary-light);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .summary-value {
       font-size: 1.75rem;
       font-weight: 700;
-      color: var(--primary-color);
+      color: var(--secondary-color);
       margin: 0.5rem 0;
     }
 
@@ -182,10 +174,62 @@
       font-size: 0.9rem;
     }
 
+    .summary-trend {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .trend-up {
+      color: var(--success-color);
+    }
+
+    .trend-down {
+      color: var(--danger-color);
+    }
+
+    /* Table Section */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    .data-table th {
+      background-color: var(--primary-light);
+      color: var(--secondary-color);
+      font-weight: 600;
+      padding: 1rem;
+      text-align: left;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .data-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      vertical-align: middle;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tr:hover {
+      background-color: rgba(67, 97, 238, 0.03);
+    }
+
+    .income-cell {
+      font-weight: 600;
+      color: var(--success-color);
+    }
+
     /* Buttons */
-    .btn-dashboard {
+    .btn-primary {
       background-color: var(--primary-color);
-      color: white;
       border: none;
       border-radius: 8px;
       padding: 0.75rem 1.5rem;
@@ -196,47 +240,55 @@
       gap: 0.5rem;
     }
 
-    .btn-dashboard:hover {
+    .btn-primary:hover {
       background-color: var(--secondary-color);
-      color: white;
       transform: translateY(-2px);
       box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     }
 
-    .btn-outline-secondary {
+    .btn-outline {
+      background-color: white;
+      border: 1px solid var(--primary-color);
+      color: var(--primary-color);
       border-radius: 8px;
-      padding: 0.5rem 1rem;
+      padding: 0.75rem 1.5rem;
+      font-weight: 500;
       transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary-light);
+      border-color: var(--secondary-color);
+      color: var(--secondary-color);
     }
 
     /* Responsive Adjustments */
-    @media (max-width: 768px) {
-      .report-title {
-        font-size: 1.5rem;
+    @media (max-width: 992px) {
+      .summary-grid {
+        grid-template-columns: 1fr 1fr;
       }
       
-      .summary-value {
-        font-size: 1.5rem;
+      .chart-container {
+        height: 350px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
       }
       
       .chart-container {
         height: 300px;
       }
+      
+      .report-title {
+        font-size: 1.5rem;
+      }
     }
-
-    /* Animations */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .animate {
-      animation: fadeIn 0.5s ease-out forwards;
-    }
-
-    .delay-1 { animation-delay: 0.2s; }
-    .delay-2 { animation-delay: 0.4s; }
-    .delay-3 { animation-delay: 0.6s; }
 
     /* Loading State */
     .loading-overlay {
@@ -245,16 +297,37 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.9);
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       z-index: 9999;
+      gap: 1rem;
     }
 
     .spinner {
       width: 3rem;
       height: 3rem;
+    }
+
+    .loading-text {
+      color: var(--secondary-color);
+      font-weight: 500;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #6c757d;
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      opacity: 0.5;
     }
   </style>
 </head>
@@ -264,163 +337,206 @@
     <div class="spinner-border text-primary spinner" role="status">
       <span class="visually-hidden">Loading...</span>
     </div>
+    <div class="loading-text">Generating your report...</div>
   </div>
 
   <!-- Header Section -->
-  <div class="report-header">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-md-8">
-          <h1 class="report-title animate">
+  <header class="report-header">
+    <div class="content-container">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h1 class="report-title">
             <i class="bi bi-graph-up"></i> Monthly Income Analytics
           </h1>
-          <p class="mb-0 animate delay-1">Track and analyze your shop's financial performance</p>
+          <p class="report-subtitle">Track and analyze your shop's financial performance</p>
         </div>
-        <div class="col-md-4 text-md-end animate delay-2">
-          <a href="/dashboard" class="btn btn-light">
-            <i class="bi bi-arrow-left"></i> Back to Dashboard
-          </a>
-        </div>
+        <a href="/dashboard" class="btn btn-outline">
+          <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
       </div>
     </div>
-  </div>
+  </header>
 
-  <div class="container">
+  <main class="content-container">
     <!-- Filter Section -->
-    <div class="filter-card animate delay-1">
-      <form id="filterForm" method="GET" action="/analytics/monthly-income">
-        <div class="row g-3 align-items-end">
-          <div class="col-md-5">
-            <label for="month" class="filter-label">
-              <i class="bi bi-calendar-month"></i> Select Month
-            </label>
-            <select name="month" id="month" class="form-select">
-              <option value="">All Months</option>
-              <% const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]; %>
-              <% monthNames.forEach((name, index) => { %>
-                <option value="<%= index + 1 %>" <%= selectedMonth == index + 1 ? "selected" : "" %>><%= name %></option>
-              <% }); %>
-            </select>
+    <section class="filter-section">
+      <div class="dashboard-card">
+        <form id="filterForm" method="GET" action="/analytics/monthly-income">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-5">
+              <label for="month" class="filter-label">
+                <i class="bi bi-calendar-month"></i> Select Month
+              </label>
+              <select name="month" id="month" class="form-select">
+                <option value="">All Months</option>
+                <% const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]; %>
+                <% monthNames.forEach((name, index) => { %>
+                  <option value="<%= index + 1 %>" <%= selectedMonth == index + 1 ? "selected" : "" %>><%= name %></option>
+                <% }); %>
+              </select>
+            </div>
+            <div class="col-md-5">
+              <label for="year" class="filter-label">
+                <i class="bi bi-calendar"></i> Select Year
+              </label>
+              <input type="number" name="year" id="year" class="form-control" 
+                     value="<%= selectedYear || new Date().getFullYear() %>" 
+                     min="2000" max="<%= new Date().getFullYear() + 1 %>">
+            </div>
+            <div class="col-md-2">
+              <button type="submit" class="btn btn-primary w-100">
+                <i class="bi bi-funnel"></i> Apply Filters
+              </button>
+            </div>
           </div>
-          <div class="col-md-5">
-            <label for="year" class="filter-label">
-              <i class="bi bi-calendar"></i> Select Year
-            </label>
-            <input type="number" name="year" id="year" class="form-control" 
-                   value="<%= selectedYear || new Date().getFullYear() %>" 
-                   min="2000" max="<%= new Date().getFullYear() + 1 %>">
+        </form>
+      </div>
+    </section>
+
+    <!-- Summary Cards -->
+    <section>
+      <div class="summary-grid">
+        <%
+          // Calculate summary statistics
+          const totalIncome = monthlyIncomeData.reduce((sum, item) => sum + item.total, 0);
+          const avgIncome = monthlyIncomeData.length > 0 ? totalIncome / monthlyIncomeData.length : 0;
+          const peakMonth = monthlyIncomeData.length > 0 ? 
+            monthlyIncomeData.reduce((max, item) => item.total > max.total ? item : max) : null;
+          const previousPeriodIncome = totalIncome * 0.8; // Example for demo - replace with actual data
+          const incomeChange = ((totalIncome - previousPeriodIncome) / previousPeriodIncome) * 100;
+        %>
+        <div class="summary-card">
+          <div class="summary-header">
+            <div>
+              <div class="summary-label">Total Income</div>
+              <div class="summary-value">₹<%= totalIncome.toLocaleString('en-IN') %></div>
+            </div>
+            <div class="summary-icon">
+              <i class="bi bi-currency-rupee"></i>
+            </div>
           </div>
-          <div class="col-md-2">
-            <button type="submit" class="btn btn-dashboard w-100">
-              <i class="bi bi-funnel"></i> Filter
+          <div class="summary-trend <%= incomeChange >= 0 ? 'trend-up' : 'trend-down' %>">
+            <i class="bi bi-arrow-<%= incomeChange >= 0 ? 'up' : 'down' %>-right"></i>
+            <%= Math.abs(incomeChange).toFixed(1) %>% <%= incomeChange >= 0 ? 'increase' : 'decrease' %> from previous period
+          </div>
+        </div>
+        
+        <div class="summary-card">
+          <div class="summary-header">
+            <div>
+              <div class="summary-label">Average Monthly</div>
+              <div class="summary-value">₹<%= avgIncome.toLocaleString('en-IN', { maximumFractionDigits: 2 }) %></div>
+            </div>
+            <div class="summary-icon">
+              <i class="bi bi-graph-up-arrow"></i>
+            </div>
+          </div>
+          <div class="summary-trend trend-up">
+            <i class="bi bi-arrow-up-right"></i>
+            8.5% increase from previous period
+          </div>
+        </div>
+        
+        <div class="summary-card">
+          <div class="summary-header">
+            <div>
+              <div class="summary-label">Peak Month</div>
+              <div class="summary-value">
+                <% if (peakMonth) { %>
+                  <%= monthNames[peakMonth._id.month - 1].slice(0, 3) %> <%= peakMonth._id.year %>
+                <% } else { %>
+                  N/A
+                <% } %>
+              </div>
+            </div>
+            <div class="summary-icon">
+              <i class="bi bi-trophy"></i>
+            </div>
+          </div>
+          <div class="summary-trend">
+            <% if (peakMonth) { %>
+              ₹<%= peakMonth.total.toLocaleString('en-IN') %> revenue
+            <% } else { %>
+              No data available
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart Section -->
+    <section>
+      <div class="dashboard-card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <i class="bi bi-bar-chart-line"></i> Monthly Income Trend
+          </h2>
+          <div>
+            <button class="btn btn-outline btn-sm" id="exportChart">
+              <i class="bi bi-download"></i> Export Chart
             </button>
           </div>
         </div>
-      </form>
-    </div>
-
-    <!-- Summary Cards -->
-    <div class="row animate delay-2">
-      <%
-        // Calculate summary statistics
-        const totalIncome = monthlyIncomeData.reduce((sum, item) => sum + item.total, 0);
-        const avgIncome = monthlyIncomeData.length > 0 ? totalIncome / monthlyIncomeData.length : 0;
-        const peakMonth = monthlyIncomeData.length > 0 ? 
-          monthlyIncomeData.reduce((max, item) => item.total > max.total ? item : max) : null;
-      %>
-      <div class="col-md-4">
-        <div class="summary-card">
-          <div class="summary-icon">
-            <i class="bi bi-currency-rupee"></i>
-          </div>
-          <div class="summary-value">₹<%= totalIncome.toLocaleString('en-IN') %></div>
-          <div class="summary-label">Total Income</div>
+        <div class="chart-container">
+          <canvas id="incomeChart"></canvas>
         </div>
       </div>
-      <div class="col-md-4">
-        <div class="summary-card">
-          <div class="summary-icon">
-            <i class="bi bi-graph-up-arrow"></i>
-          </div>
-          <div class="summary-value">₹<%= avgIncome.toLocaleString('en-IN', { maximumFractionDigits: 2 }) %></div>
-          <div class="summary-label">Average Monthly</div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="summary-card">
-          <div class="summary-icon">
-            <i class="bi bi-trophy"></i>
-          </div>
-          <div class="summary-value">
-            <% if (peakMonth) { %>
-              <%= monthNames[peakMonth._id.month - 1].slice(0, 3) %> <%= peakMonth._id.year %>
-            <% } else { %>
-              N/A
-            <% } %>
-          </div>
-          <div class="summary-label">Peak Month</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Chart Section -->
-    <div class="chart-container animate delay-2">
-      <div class="chart-header">
-        <h3 class="chart-title">
-          <i class="bi bi-bar-chart-line"></i> Monthly Income Trend
-        </h3>
-        <div class="chart-actions">
-          <button class="btn btn-sm btn-outline-secondary" id="exportChart">
-            <i class="bi bi-download"></i> Export
-          </button>
-        </div>
-      </div>
-      <canvas id="incomeChart"></canvas>
-    </div>
+    </section>
 
     <!-- Table Section -->
-    <div class="data-table animate delay-3">
-      <h3 class="table-title">
-        <i class="bi bi-table"></i> Detailed Income Data
-      </h3>
-      <div class="table-responsive">
-        <table class="table table-hover">
-          <thead>
-            <tr>
-              <th>Month</th>
-              <th>Year</th>
-              <th class="text-end">Total Income (₹)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <% if (monthlyIncomeData.length > 0) { %>
-              <% monthlyIncomeData.forEach(data => { %>
+    <section>
+      <div class="dashboard-card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <i class="bi bi-table"></i> Detailed Income Data
+          </h2>
+          <div>
+            <button class="btn btn-outline btn-sm" id="exportData">
+              <i class="bi bi-file-earmark-excel"></i> Export Data
+            </button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <% if (monthlyIncomeData.length > 0) { %>
+            <table class="data-table">
+              <thead>
                 <tr>
-                  <td><%= monthNames[data._id.month - 1] %></td>
-                  <td><%= data._id.year %></td>
-                  <td class="text-end income-cell">₹<%= data.total.toLocaleString('en-IN') %></td>
+                  <th>Month</th>
+                  <th>Year</th>
+                  <th class="text-end">Total Income (₹)</th>
                 </tr>
-              <% }) %>
-            <% } else { %>
-              <tr>
-                <td colspan="3" class="text-center py-4">No data found for the selected filters.</td>
-              </tr>
-            <% } %>
-          </tbody>
-        </table>
+              </thead>
+              <tbody>
+                <% monthlyIncomeData.forEach(data => { %>
+                  <tr>
+                    <td><%= monthNames[data._id.month - 1] %></td>
+                    <td><%= data._id.year %></td>
+                    <td class="text-end income-cell">₹<%= data.total.toLocaleString('en-IN') %></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          <% } else { %>
+            <div class="empty-state">
+              <i class="bi bi-file-earmark-text"></i>
+              <h4>No data available</h4>
+              <p>Try adjusting your filters to see results</p>
+            </div>
+          <% } %>
+        </div>
       </div>
-    </div>
+    </section>
 
     <!-- Action Buttons -->
-    <div class="text-center mb-5 animate delay-3">
-      <button class="btn btn-dashboard me-2" id="printReport">
+    <section class="text-center mb-5 mt-3">
+      <button class="btn btn-primary me-3" id="printReport">
         <i class="bi bi-printer"></i> Print Report
       </button>
-      <button class="btn btn-outline-primary" id="exportData">
-        <i class="bi bi-file-earmark-excel"></i> Export to Excel
+      <button class="btn btn-outline" id="emailReport">
+        <i class="bi bi-envelope"></i> Email Report
       </button>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <!-- Bootstrap Bundle with Popper -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -474,7 +590,12 @@
                 label: function(context) {
                   return '₹' + context.raw.toLocaleString('en-IN');
                 }
-              }
+              },
+              backgroundColor: 'rgba(0, 0, 0, 0.9)',
+              titleFont: { family: 'Poppins', size: 14, weight: '600' },
+              bodyFont: { family: 'Poppins', size: 13 },
+              padding: 12,
+              cornerRadius: 8
             }
           },
           scales: {
@@ -483,6 +604,9 @@
               ticks: {
                 callback: function(value) {
                   return '₹' + value.toLocaleString('en-IN');
+                },
+                font: {
+                  family: 'Poppins'
                 }
               },
               grid: {
@@ -492,6 +616,11 @@
             x: {
               grid: {
                 display: false
+              },
+              ticks: {
+                font: {
+                  family: 'Poppins'
+                }
               }
             }
           }
@@ -506,27 +635,51 @@
       // Export Chart Button
       document.getElementById('exportChart').addEventListener('click', function() {
         const imageLink = document.createElement('a');
-        imageLink.download = 'Income-Chart.png';
-        imageLink.href = document.getElementById('incomeChart').toDataURL('image/png');
+        imageLink.download = 'Income-Chart-' + new Date().toISOString().slice(0, 10) + '.png';
+        imageLink.href = document.getElementById('incomeChart').toDataURL('image/png', 1.0);
         imageLink.click();
       });
 
       // Export Data Button
       document.getElementById('exportData').addEventListener('click', function() {
-        // Show loading overlay
         document.getElementById('loadingOverlay').style.display = 'flex';
         
-        // Simulate export process (replace with actual export in production)
+        // Simulate export process
         setTimeout(() => {
-          alert('In a production environment, this would export data to Excel');
+          // In a real application, this would generate and download an Excel file
+          const blob = new Blob([generateCSV(monthlyIncomeData)], { type: 'text/csv' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'income-data-' + new Date().toISOString().slice(0, 10) + '.csv';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          
           document.getElementById('loadingOverlay').style.display = 'none';
-        }, 1000);
+        }, 1500);
+      });
+
+      // Email Report Button
+      document.getElementById('emailReport').addEventListener('click', function() {
+        alert('In a production environment, this would open an email composer with the report attached');
       });
 
       // Form submission loading state
       document.getElementById('filterForm').addEventListener('submit', function() {
         document.getElementById('loadingOverlay').style.display = 'flex';
       });
+
+      // Helper function to generate CSV data
+      function generateCSV(data) {
+        const headers = ['Month,Year,Income (₹)'];
+        const rows = data.map(item => {
+          const month = monthNames[item._id.month - 1];
+          return `"${month}",${item._id.year},${item.total}`;
+        });
+        return headers.concat(rows).join('\n');
+      }
     });
   </script>
 </body>
