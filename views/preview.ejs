@@ -386,11 +386,21 @@
             <td><%= customer.lensType %></td>
           </tr>
           <tr>
-            <th>MRP</th>
+            <th>Total MRP</th>
             <td>
               <span class="fw-bold text-success">
                 ₹<%= customer.mrp.toLocaleString('en-IN') %>
               </span>
+            </td>
+          </tr>
+          <tr>
+            <th>Payment Breakdown</th>
+            <td>
+              <div class="d-flex flex-column">
+                <span><i class="bi bi-cash"></i> Cash: ₹<%= customer.payments.cash.toLocaleString('en-IN') %></span>
+                <span><i class="bi bi-phone"></i> UPI: ₹<%= customer.payments.upi.toLocaleString('en-IN') %></span>
+                <span><i class="bi bi-credit-card"></i> Card: ₹<%= customer.payments.card.toLocaleString('en-IN') %></span>
+              </div>
             </td>
           </tr>
         </table>

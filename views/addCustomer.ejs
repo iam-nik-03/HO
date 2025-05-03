@@ -392,10 +392,28 @@
         <!-- Pricing -->
         <div class="row">
           <div class="col-md-6">
-            <label for="mrp" class="form-label"><i class="bi bi-tag"></i> <b>MRP</b></label>
+            <label for="mrp" class="form-label"><i class="bi bi-tag"></i> <b>Total MRP</b></label>
             <input type="number" class="form-control" id="mrp" name="mrp" placeholder="Enter amount" required>
           </div>
         </div>
+        
+      >
+        <!-- Payment Breakdown -->
+  <h3 class="section-title mt-4"><i class="bi bi-credit-card"></i> Payment Breakdown</h3>
+  <div class="row">
+    <div class="col-md-4">
+      <label for="cash" class="form-label"><i class="bi bi-cash"></i> Cash</label>
+      <input type="number" class="form-control" id="cash" name="payments[cash]" placeholder="Cash amount" value="0" required>
+    </div>
+    <div class="col-md-4">
+      <label for="upi" class="form-label"><i class="bi bi-phone"></i> UPI</label>
+      <input type="number" class="form-control" id="upi" name="payments[upi]" placeholder="UPI amount" value="0" required>
+    </div>
+    <div class="col-md-4">
+      <label for="card" class="form-label"><i class="bi bi-credit-card"></i> Card</label>
+      <input type="number" class="form-control" id="card" name="payments[card]" placeholder="Card amount" value="0" required>
+    </div>
+  </div>
 
         <!-- Submit Button -->
         <button type="submit" class="btn-submit">
@@ -434,8 +452,33 @@
       sphDropdowns.forEach(dropdown => dropdown.innerHTML = options);
       cylDropdowns.forEach(dropdown => dropdown.innerHTML = options);
     }
+    
   
     document.addEventListener('DOMContentLoaded', populateDropdowns);
+    document.querySelector('form').addEventListener('submit', function(e) {
+  const mrp = parseFloat(document.getElementById('mrp').value);
+  const cash = parseFloat(document.getElementById('cash').value) || 0;
+  const upi = parseFloat(document.getElementById('upi').value) || 0;
+  const card = parseFloat(document.getElementById('card').value) || 0;
+  
+  if (Math.abs((cash + upi + card) - mrp) > 0.01) {
+    e.preventDefault();
+    alert('Payment methods must sum up to the total MRP!');
+  }
+});
+
+// Validate payment totals match MRP
+document.querySelector('form').addEventListener('submit', function(e) {
+    const mrp = parseFloat(document.getElementById('mrp').value);
+    const cash = parseFloat(document.getElementById('cash').value) || 0;
+    const upi = parseFloat(document.getElementById('upi').value) || 0;
+    const card = parseFloat(document.getElementById('card').value) || 0;
+    
+    if (Math.abs((cash + upi + card) - mrp) > 0.01) {
+      e.preventDefault();
+      alert('Payment methods must sum up to the total MRP!');
+    }
+  });
   </script>
 </body>
 </html>

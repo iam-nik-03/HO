@@ -26,6 +26,16 @@ const customerSchema = new mongoose.Schema({
   },
   mrp: { type: Number, required: true },
   
+  // Payment breakdown
+  payments: {
+    cash: { type: Number, default: 0 },
+    upi: { type: Number, default: 0 },
+    card: { type: Number, default: 0 }
+  },
+  
+  // ... rest of your schema ...
+
+  
   // Added gender field
   gender: {
     type: String,
