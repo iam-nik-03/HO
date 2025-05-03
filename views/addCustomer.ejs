@@ -221,7 +221,7 @@
           </div>
           <div class="col-md-6">
             <label for="reference" class="form-label"><i class="bi bi-person-badge"></i> <b>Reference</b></label>
-            <input type="text" class="form-control" id="reference" name="reference" value="ShreeSaiComplex Dadra" placeholder="Reference">
+            <input type="text" class="form-control" id="reference" name="reference" value="MarutiAppartments" placeholder="Reference">
           </div>
         </div>
 
@@ -254,6 +254,7 @@
                 <option value="Wayfarer">Wayfarer</option>
                 <option value="Fancy Dbl Bridge">Fancy Double Bridge</option>
                 <option value="Pre Metal">Pre Metal</option>
+                <option value="Pre Eyones">Pre Eyones</option>
                 <option value="Frameless">Frameless</option>
               </optgroup>
               <optgroup label="Specialty Frames">
@@ -282,6 +283,9 @@
                 <option value="Blue Block">Blue Block</option>
                 <option value="Blue Block Anti-Fog">Blue Block Anti-Fog</option>
                 <option value="BlueBlock+PG">BlueBlock+PG</option>
+                <option value="CRHD YellowFilter">CRHD YellowFilter</option>
+                <option value="CRHD GreenFilter">CRHD GreenFilter</option>
+                <option value="CRHD BlueFilter">CRHD BlueFilter</option>
               </optgroup>
               <optgroup label="Progressive Lenses">
                 <option value="Prog CRHD">Prog CRHD</option>
@@ -416,7 +420,7 @@
       
       // Generate positive values from +0.25 to +15.00
       for (let i = 0.25; i <= 15.00; i += 0.25) {
-        options += `<option value="${i.toFixed(2)}">+${i.toFixed(2)}</option>`;
+        options += `<option value="${i.toFixed(2)}">${i.toFixed(2)}</option>`;
       }
       
       return options;

@@ -1,4 +1,4 @@
-<%- include('header') %>
+<%- include('Layout/header') %>
 
   <!-- Hero Section -->
   <div class="hero-section">
@@ -21,7 +21,7 @@
                 <option value="opticalShopDB_branch2" <%= currentDB === 'opticalShopDB_branch2' ? 'selected' : '' %>>
                   <i class="bi bi-building me-2"></i> Branch 2
                 </option>
-                <option value="opticalShopDB_test" <%= currentDB === 'opticalShopDB_test' ? 'selected' : '' %>>
+                <option value="opticalShop" <%= currentDB === 'opticalShop' ? 'selected' : '' %>>
                   <i class="bi bi-flask me-2"></i> Test Environment
                 </option>
               </select>
@@ -148,4 +148,4 @@
     <i class="bi bi-plus"></i>
   </a>
 
-<%- include('footer') %>
+<%- include('Layout/footer') %>

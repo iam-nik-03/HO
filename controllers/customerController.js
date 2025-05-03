@@ -1,8 +1,7 @@
 const Customer = require('../models/Customer');
-const xlsx = require('xlsx');
-const excel = require('exceljs');
-const moment = require('moment');
 
+const moment = require('moment');
+const ExcelJS = require('exceljs');
 
 const path = require('path');
 // Add new customer
@@ -152,9 +151,6 @@ exports.searchByReference = async (req, res) => {
 };
 
 
-
-
-const ExcelJS = require('exceljs');
 
 exports.exportCustomers = async (req, res) => {
   try {
