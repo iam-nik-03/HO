@@ -221,7 +221,7 @@
           </div>
           <div class="col-md-6">
             <label for="reference" class="form-label"><i class="bi bi-person-badge"></i> <b>Reference</b></label>
-            <input type="text" class="form-control" id="reference" name="reference" value="MarutiAppartments" placeholder="Reference">
+            <input type="text" class="form-control" id="reference" name="reference" value="Gurukrupa Residency" placeholder="Reference">
           </div>
         </div>
 
@@ -278,15 +278,25 @@
                 <option value="CR Hardcoat">CR Hardcoat</option>
                 <option value="CRPG">CRPG</option>
               </optgroup>
+              
               <optgroup label="Anti-Reflective & Blue Light">
                 <option value="Anti-Clare">Anti-Glare</option>
                 <option value="Blue Block">Blue Block</option>
+                <option value="BlueBlock Drive+">BlueBlock Drive+</option>
                 <option value="Blue Block Anti-Fog">Blue Block Anti-Fog</option>
                 <option value="BlueBlock+PG">BlueBlock+PG</option>
                 <option value="CRHD YellowFilter">CRHD YellowFilter</option>
                 <option value="CRHD GreenFilter">CRHD GreenFilter</option>
                 <option value="CRHD BlueFilter">CRHD BlueFilter</option>
               </optgroup>
+              <optgroup label="Premium Lenses ">
+                <option value="Mari-blue BlueBlock">Mari-blue BlueBlock</option>
+                <option value="BlueBlock BlueCoating">BlueBlock BlueCoating</option>
+                <option value="BlueBlock BlueCoating + CRPG ">BlueBlock BlueCoating + CRPG </option>
+                <option value="CRPG HD">CRPG HD</option>
+
+              </optgroup>
+
               <optgroup label="Progressive Lenses">
                 <option value="Prog CRHD">Prog CRHD</option>
                 <option value="Prog CRPG">Prog CRPG</option>
@@ -474,7 +484,7 @@ document.querySelector('form').addEventListener('submit', function(e) {
     const upi = parseFloat(document.getElementById('upi').value) || 0;
     const card = parseFloat(document.getElementById('card').value) || 0;
     
-    if (Math.abs((cash + upi + card) - mrp) > 0.01) {
+    if (Math.abs((cash + upi + card) - mrp) ) {
       e.preventDefault();
       alert('Payment methods must sum up to the total MRP!');
     }
