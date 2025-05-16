@@ -317,6 +317,16 @@
                 <option value="Scratch-Resistant" <%= customer.specsType === 'Scratch-Resistant' ? 'selected' : '' %>>Scratch-Resistant</option>
                 <option value="Premium CAcetate" <%= customer.specsType === 'Premium CAcetate' ? 'selected' : '' %>>Premium CAcetate</option>
               </optgroup>
+              <optgroup label="Models">
+    <option value="IKON Hexa 4005-54-18" <%= customer.model === 'IKON Hexa 4005-54-18' ? 'selected' : '' %>>IKON Hexa 4005-54-18</option>
+    <option value="IKON Round 400650-18" <%= customer.model === 'IKON Round 400650-18' ? 'selected' : '' %>>IKON Round 400650-18</option>
+    <option value="OREO Kid M-704-46-18-140" <%= customer.model === 'OREO Kid M-704-46-18-140' ? 'selected' : '' %>>OREO Kid M-704-46-18-140</option>
+    <option value="OREO Crystal Hexa 336-52" <%= customer.model === 'OREO Crystal Hexa 336-52' ? 'selected' : '' %>>OREO Crystal Hexa 336-52</option>
+    <option value="OREO OCateye M-326-48-18-\\140" <%= customer.model === 'OREO OCateye M-326-48-18-\\140' ? 'selected' : '' %>>OREO OCateye M-326-48-18-\140</option>
+    <option value="Butler O 8309-48" <%= customer.model === 'Butler O 8309-48' ? 'selected' : '' %>>Butler O 8309-48</option>
+    <option value="Butler SQ 8320-52" <%= customer.model === 'Butler SQ 8320-52' ? 'selected' : '' %>>Butler SQ 8320-52</option>
+</optgroup>
+
               <optgroup label="Shape-Based Styles">
                 <option value="Rectangular" <%= customer.specsType === 'Rectangular' ? 'selected' : '' %>>Rectangular</option>
                 <option value="Square" <%= customer.specsType === 'Square' ? 'selected' : '' %>>Square</option>
@@ -357,8 +367,11 @@
               <optgroup label="Anti-Reflective & Blue Light">
                 <option value="Anti-Clare" <%= customer.lensType === 'Anti-Clare' ? 'selected' : '' %>>Anti-Glare</option>
                 <option value="Blue Block" <%= customer.lensType === 'Blue Block' ? 'selected' : '' %>>Blue Block</option>
+                <option value="Blue Block Mari-Blue" <%= customer.lensType === 'Blue Block Mari-Blue' ? 'selected' : '' %>>Blue Block Mari-Blue</option>
+
                 <option value="Blue Block Anti-Fog" <%= customer.lensType === 'Blue Block Anti-Fog' ? 'selected' : '' %>>Blue Block Anti-Fog</option>
                 <option value="BlueBlock+PG" <%= customer.lensType === 'BlueBlock+PG' ? 'selected' : '' %>>BlueBlock+PG</option>
+
               </optgroup>
               <optgroup label="Progressive Lenses">
                 <option value="Prog CRHD" <%= customer.lensType === 'Prog CRHD' ? 'selected' : '' %>>Prog CRHD</option>
