@@ -460,6 +460,10 @@
                 <th>Reference</th>
                 <td><i class="bi bi-link-45deg"></i> <%= customer.reference %></td>
               </tr>
+              <tr>
+                <th>Created At</th>
+                <td><i class="bi bi-calendar-event"></i> <%= new Date(customer.createdAt.$date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }) %></td>
+              </tr>
             </table>
 
             <div style="text-align: center;">
@@ -473,7 +477,6 @@
                 <th>Cyl</th>
                 <th>Axis</th>
               </tr>
-              <!-- Right Eye Distance -->
               <tr>
                 <td rowspan="2"><i class="bi bi-eye-fill" style="color: var(--secondary);"></i> Right Eye</td>
                 <td>Distance</td>
@@ -481,14 +484,12 @@
                 <td><%= customer.re_dist.cyl %></td>
                 <td><%= customer.re_dist.axis %></td>
               </tr>
-              <!-- Right Eye Near -->
               <tr>
                 <td>Near</td>
                 <td><%= customer.re_near.sph %></td>
                 <td><%= customer.re_near.cyl %></td>
                 <td><%= customer.re_near.axis %></td>
               </tr>
-              <!-- Left Eye Distance -->
               <tr>
                 <td rowspan="2"><i class="bi bi-eye-fill" style="color: var(--primary);"></i> Left Eye</td>
                 <td>Distance</td>
@@ -496,7 +497,6 @@
                 <td><%= customer.le_dist.cyl %></td>
                 <td><%= customer.le_dist.axis %></td>
               </tr>
-              <!-- Left Eye Near -->
               <tr>
                 <td>Near</td>
                 <td><%= customer.le_near.sph %></td>
@@ -520,12 +520,10 @@
     </div>
   </div>
 
-  <!-- Hidden Form for Full Data Export -->
   <form id="exportForm" action="/export" method="POST" style="display: none;">
     <input type="hidden" id="customersData" name="customersData">
   </form>
 
-  <!-- Hidden Form for Reduced Data Export -->
   <form id="exportReducedForm" action="/exportReduced" method="POST" style="display: none;">
     <input type="hidden" id="reducedCustomersData" name="reducedCustomersData">
   </form>
@@ -564,7 +562,7 @@
         re_near: customer.re_near,
         le_dist: customer.le_dist,
         le_near: customer.le_near,
-        createdAt: customer.createdAt
+        createdAt: customer.createdAt // Keep createdAt for reduced data
       }));
 
       const reducedCustomersData = document.getElementById('reducedCustomersData');
