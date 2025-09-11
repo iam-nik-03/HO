@@ -322,6 +322,8 @@
     <option value="IKON Round 400650-18" <%= customer.model === 'IKON Round 400650-18' ? 'selected' : '' %>>IKON Round 400650-18</option>
     <option value="OREO Kid M-704-46-18-140" <%= customer.model === 'OREO Kid M-704-46-18-140' ? 'selected' : '' %>>OREO Kid M-704-46-18-140</option>
     <option value="OREO Crystal Hexa 336-52" <%= customer.model === 'OREO Crystal Hexa 336-52' ? 'selected' : '' %>>OREO Crystal Hexa 336-52</option>
+    <option value="OREO Crystal Rect 335-50" <%= customer.model === 'OREO Crystal Rect 335-50' ? 'selected' : '' %>>OREO Crystal Rect 335-50</option>
+
     <option value="OREO OCateye M-326-48-18-\\140" <%= customer.model === 'OREO OCateye M-326-48-18-\\140' ? 'selected' : '' %>>OREO OCateye M-326-48-18-\140</option>
     <option value="Butler O 8309-48" <%= customer.model === 'Butler O 8309-48' ? 'selected' : '' %>>Butler O 8309-48</option>
     <option value="Butler SQ 8320-52" <%= customer.model === 'Butler SQ 8320-52' ? 'selected' : '' %>>Butler SQ 8320-52</option>
@@ -359,9 +361,11 @@
           
           <div class="col-md-6 mb-3">
             <label for="lensType" class="form-label"><i class="bi bi-circle-square"></i> Lens Type</label>
-            <select class="form-select" id="lensType" name="lensType" required>
+            <select class="form-select" id="lensType" name="lensType" >
               <option value="" disabled <%= !customer.lensType ? 'selected' : '' %>>Select Lens Type</option>
               <optgroup label="Standard Lenses">
+                <option value="Glass" <%= customer.lensType === 'Glass' ? 'selected' : '' %>>Glass</option>
+                <option value="Glass PG" <%= customer.lensType === 'Glass PG' ? 'selected' : '' %>>Glass PG</option>
                 <option value="CR Hardcoat" <%= customer.lensType === 'CR Hardcoat' ? 'selected' : '' %>>CR Hardcoat</option>
                 <option value="CRPG" <%= customer.lensType === 'CRPG' ? 'selected' : '' %>>CRPG</option>
               </optgroup>
@@ -369,10 +373,20 @@
                 <option value="Anti-Clare" <%= customer.lensType === 'Anti-Clare' ? 'selected' : '' %>>Anti-Glare</option>
                 <option value="Blue Block" <%= customer.lensType === 'Blue Block' ? 'selected' : '' %>>Blue Block</option>
                 <option value="Blue Block Mari-Blue" <%= customer.lensType === 'Blue Block Mari-Blue' ? 'selected' : '' %>>Blue Block Mari-Blue</option>
+                <option value="BlueCut+NightDrive Ori-Vision" <%= customer.lensType === 'BlueCut+NightDrive Ori-Vision' ? 'selected' : '' %>>BlueCut+NightDrive Ori-Vision</option>
                 <option value="Blue Block Driving+" <%= customer.lensType === 'Blue Block Driving+' ? 'selected' : '' %>>Blue Block Driving+</option>
 
                 <option value="Blue Block Anti-Fog" <%= customer.lensType === 'Blue Block Anti-Fog' ? 'selected' : '' %>>Blue Block Anti-Fog</option>
                 <option value="BlueBlock+PG" <%= customer.lensType === 'BlueBlock+PG' ? 'selected' : '' %>>BlueBlock+PG</option>
+
+              </optgroup>
+               <optgroup label="Hi-Index Lenses">
+                <option value="1.61 ARC" <%= customer.lensType === '1.61 ARC' ? 'selected' : '' %>>1.61 ARC</option>
+                <option value="1.67 ARC" <%= customer.lensType === '1.67 ARC' ? 'selected' : '' %>>1.67 ARC</option>
+                <option value="1.61 BlueBlock" <%= customer.lensType === '1.61 BlueBlock' ? 'selected' : '' %>>1.61 BlueBlock</option>
+                <option value="1.67 BlueBlock" <%= customer.lensType === '1.67 BlueBlock' ? 'selected' : '' %>>1.67 BlueBlock</option>
+                <option value="1.71 BlueBlock" <%= customer.lensType === '1.71 BlueBlock' ? 'selected' : '' %>>1.71 BlueBlock</option>
+                
 
               </optgroup>
               <optgroup label="Progressive Lenses">
